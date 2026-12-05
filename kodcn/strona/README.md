@@ -42,14 +42,19 @@ Gdy GUS opublikuje opisową wersję CN 2027, zmień nazwę pliku w `00_pobierz_n
 - Typowe pytania przy kodach: `src/lib/pytania-kodow.ts`.
 - Strony pytań: `src/pages/pytania/`.
 
-## Wdrożenie na Cloudflare Pages
+## Wdrożenie na Cloudflare (Worker ze statycznymi plikami)
 
-1. Załóż repozytorium git dla całego katalogu `handel_strona` i wypchnij je na GitHub.
-2. W Cloudflare Pages: nowy projekt z repozytorium, katalog główny `kodcn/strona`, polecenie budowania `npm run build`, katalog wyjściowy `dist`, zmienna `NODE_VERSION=22` lub nowsza.
+1. Repozytorium: github.com/m-dadej/kodcn (cały katalog `handel_strona`).
+2. W Cloudflare: Workers & Pages → Create → Import a repository. Ustawienia budowania:
+   - katalog główny (Root directory / Path): `kodcn/strona`
+   - polecenie budowania: `npm run build` (nie `npm run dane`: tego folderu z danymi nie ma w repozytorium)
+   - polecenie wdrożenia: `npx wrangler deploy` (czyta `wrangler.jsonc`)
+   - zmienna budowania `NODE_VERSION=24` (Astro wymaga Node ≥ 22.23.4)
+   - nazwa Workera taka sama jak `name` w `wrangler.jsonc` (`kodcn`)
 3. Podłącz domenę kodcn.pl (najpierw trzeba ją kupić).
 4. Dodaj domenę w Google Search Console i Bing Webmaster Tools, zgłoś `https://kodcn.pl/sitemap-index.xml`.
 
-Limity Cloudflare Pages: do 20 000 plików na wdrożenie (teraz ok. 11 200) i 25 MiB na plik. `public/_headers` ustawia cache dla fontów, skryptów i plików JSON.
+Limity statycznych plików Workera: do 20 000 plików na wdrożenie (teraz ok. 11 200) i 25 MiB na plik. `public/_headers` ustawia cache dla fontów, skryptów i plików JSON.
 
 ## Struktura
 

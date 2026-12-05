@@ -1,0 +1,11 @@
+// Wdrożenie jako Cloudflare Worker ze statycznymi plikami (bez kodu po stronie serwera).
+// Nazwa musi być taka sama jak nazwa Workera w panelu Cloudflare.
+{
+  "name": "kodcn",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
