@@ -1,0 +1,86 @@
+---
+// Strona pozycji HS4: pełna tabela podpozycji i kodów CN z eksportem i importem Polski.
+import Uklad from '../layouts/Uklad.astro';
+import Okruszki from './Okruszki.astro';
+import { META, sumaDla, type Pozycja } from '../lib/dane';
+import { fmtKod, krotki, tekst, zl, odm, data, podziel } from '../lib/format';
+import { okruszkiLD, graf } from '../lib/schema';
+import { KONFIG } from '../config';
+
+interface Props { p: Pozycja }
+const { p } = Astro.props;
+const dzial = p.dzial;
+const R = META.handelRok;
+const pln = (eur: number) => eur * META.kurs;
+const suma = sumaDla(p.kody);
+const nowe = p.kody.filter(k => k.nowy);
+const liczbaPP = p.podpozycje.filter(x => x.kody.length).length;
+
+const sciezka = [{ nazwa: 'Kody CN', url: '/' }, { nazwa: `Dział ${dzial.k}`, url: dzial.url ?? undefined }, { nazwa: `Pozycja ${p.k}` }];
+const tytul = `Pozycja ${p.k}: ${krotki(p.nazwa, 70)}, kody CN | kodcn.pl`;
+const opis = `Kody CN pozycji ${p.k}: ${krotki(p.nazwa, 100)}. ${p.kody.length} ${odm(p.kody.length, ['kod', 'kody', 'kodów'])} z opisami, eksport i import Polski w ${R}.`;
+
+type Wiersz = { kod: string; opis: string; wyl?: string; url?: string; poziom: 1 | 2; e?: number; i?: number; stary?: boolean; nowy?: boolean };
+const wiersze: Wiersz[] = [];
+for (const pp of p.podpozycje) {
+  const dzieci = [...pp.kody, ...pp.wygasle].sort((a, b) => a.k.localeCompare(b.k));
+  const jedyny = dzieci.length === 1 && dzieci[0].k === pp.k + '00' ? dzieci[0] : null;
+  const wiersz = (c: typeof dzieci[number], poziom: 1 | 2): Wiersz => ({
+    kod: c.k, opis: podziel(c.opis).glowny, wyl: podziel(c.opis).wyl, url: c.url, poziom, e: c.handel?.e?.w, i: c.handel?.i?.w,
+    stary: c.typ === 'wygasly', nowy: c.typ === 'kod' && c.nowy,
+  });
+  if (jedyny) { wiersze.push(wiersz(jedyny, 1)); continue; }
+  const s = sumaDla(pp.kody);
+  wiersze.push({ kod: pp.k, opis: krotki(pp.nazwa, 150), poziom: 1, e: s.e || undefined, i: s.i || undefined });
+  for (const c of dzieci) wiersze.push(wiersz(c, 2));
+}
+const jsonld = graf(okruszkiLD(sciezka), {
+  '@type': 'DefinedTerm', termCode: p.k, name: tekst(p.nazwa), url: new URL(p.url, KONFIG.domena).href,
+  inDefinedTermSet: { '@type': 'DefinedTermSet', name: `Nomenklatura Scalona (CN) ${META.rok}`, url: KONFIG.domena + '/' },
+});
+---
+<Uklad tytul={tytul} opis={opis} jsonld={jsonld}>
+<div class="wrap">
+  <Okruszki sciezka={sciezka} />
+  <div class="page full">
+    <article class="main">
+      <section>
+        <h1><span class="h1k">Pozycja {p.k}</span><span class="h1d">{krotki(p.nazwa, 110)}</span></h1>
+        <p class="lead" style="margin-top:14px">{tekst(p.nazwa)}.</p>
+        <p>Dział <a href={dzial.url!}>{dzial.k}</a>: {dzial.krotka.toLowerCase()}. Pozycja dzieli się na {liczbaPP} {odm(liczbaPP, ['podpozycję', 'podpozycje', 'podpozycji'])} HS (6 cyfr, wspólne dla świata) i {p.kody.length} {odm(p.kody.length, ['kod', 'kody', 'kodów'])} CN (8 cyfr, podział unijny).</p>
+        <dl class="keys">
+          <div><dt>Kodów CN {META.rok}</dt><dd>{p.kody.length}</dd></div>
+          <div><dt>Zmiany w 2027</dt>{nowe.length || p.wygasle.length ? <dd class="red">{nowe.length} {odm(nowe.length, ['nowy', 'nowe', 'nowych'])}</dd> : <dd>brak</dd>}</div>
+          <div><dt>Eksport Polski, {R}</dt><dd>{suma.e ? zl(pln(suma.e)) : <small>brak danych</small>}</dd></div>
+          <div><dt>Import Polski, {R}</dt><dd>{suma.i ? zl(pln(suma.i)) : <small>brak danych</small>}</dd></div>
+        </dl>
+        {p.wygasle.length > 0 && (
+          <div class="warn"><p><b>Zmiany od 1 stycznia 2027.</b> Wygasa {p.wygasle.length} {odm(p.wygasle.length, ['kod', 'kody', 'kodów'])}: {p.wygasle.map((w, i) => <Fragment>{i > 0 && ', '}<a href={w.url}>{fmtKod(w.k)}</a></Fragment>)}. W ich miejsce wchodzą nowe kody, oznaczone w tabeli. <a href="/konwerter-2026-2027/">Sprawdź swoje kody w konwerterze</a>.</p></div>
+        )}
+      </section>
+
+      <section>
+        <h2>Wszystkie kody pozycji {p.k}</h2>
+        <div class="scroll"><table class="tar">
+          <thead><tr><th>Kod</th><th>Opis</th><th class="n">Eksport {R}</th><th class="n hide-s">Import {R}</th></tr></thead>
+          <tbody>
+            {wiersze.map(w => (
+              <tr class:list={[{ old: w.stary }]}>
+                <td class="code">{w.url ? <a href={w.url}>{fmtKod(w.kod)}</a> : fmtKod(w.kod)}</td>
+                <td class:list={[{ d1: w.poziom === 1, d2: w.poziom === 2 }]}>{w.poziom === 1 ? '– ' : '– – '}{w.opis}{w.wyl && <span class="mute"> {w.wyl}</span>}{w.stary && <Fragment> <span class="b gone">do 2026</span></Fragment>}{w.nowy && <Fragment> <span class="b new">nowy 2027</span></Fragment>}</td>
+                <td class="n">{w.e ? zl(pln(w.e)) : '–'}</td>
+                <td class="n hide-s">{w.i ? zl(pln(w.i)) : '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p class="note">Długie wyłączenia „z wył. …” są skrócone. Pełne brzmienie jest na stronie każdego kodu. Wartości: Eurostat Comext, rok {R}, w złotych po średnim kursie NBP. Nowe kody 2027 nie mają jeszcze danych.</p>
+      </section>
+
+      <section class="src">
+        <p><b>Źródło:</b> Nomenklatura Scalona (CN) {META.rok} (Eurostat Comext), polskie opisy GUS. Stan na {data(META.migawka)}. To informacja, a nie wiążąca klasyfikacja. <a href="/o-danych/">Skąd są dane</a>.</p>
+      </section>
+    </article>
+  </div>
+</div>
+</Uklad>

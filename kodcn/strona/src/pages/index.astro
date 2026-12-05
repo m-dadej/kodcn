@@ -1,0 +1,132 @@
+---
+import Uklad from '../layouts/Uklad.astro';
+import Anatomia from '../components/Anatomia.astro';
+import { KONFIG } from '../config';
+import { META, sekcje, kody, wygasle, zmiany2027, typZmiany } from '../lib/dane';
+import { fmtKod, odm, krotki } from '../lib/format';
+import { graf } from '../lib/schema';
+
+const nowe = [...kody.values()].filter(k => k.nowy).length;
+const wyg = wygasle.size;
+const zmiany = zmiany2027();
+const PRZYKLADY: [string, string][] = [
+  ['85076000', 'akumulatory litowo-jonowe: osobno pojedyncze ogniwa'],
+  ['02013000', 'wołowina bez kości: osobno najlepsze elementy'],
+  ['73089059', 'konstrukcje stalowe: osobno fundamenty turbin wiatrowych'],
+  ['85499900', 'odpady elektroniczne: osobno magnesy i dyski twarde'],
+];
+const przyklady = PRZYKLADY.map(([k, o]) => ({ z: wygasle.get(k)!, o })).filter(x => x.z);
+const NAZWA_TYPU = { split: 'podział', merge: 'połączenie', chg: 'nowy numer' };
+
+const POPULARNE = ['94036010', '84713000', '85171300', '85414300', '87116010', '09012100', '44013100'];
+const popularne = POPULARNE.map(k => kody.get(k)).filter(k => k !== undefined);
+const PYTANIA = [
+  ['PKWiU', '/pytania/kod-cn-a-pkwiu/', 'Kod CN a PKWiU: czym się różnią?'],
+  ['Faktura', '/pytania/kod-cn-na-fakturze/', 'Czy kod CN musi być na fakturze?'],
+  ['HS i TARIC', '/pytania/kod-cn-hs-taric/', 'Czym różni się kod CN od HS i TARIC?'],
+  ['Zmiany', '/pytania/zmiany-kodow-cn/', 'Jak często zmieniają się kody CN?'],
+  ['Szukanie', '/pytania/jak-znalezc-kod-cn/', 'Jak znaleźć kod CN towaru?'],
+  ['Pewność', '/pytania/kto-ustala-kod-cn/', 'Kto wiążąco ustala kod towaru?'],
+];
+const jsonld = graf({
+  '@type': 'WebSite', name: 'kodcn.pl', url: KONFIG.domena + '/', inLanguage: 'pl',
+  potentialAction: { '@type': 'SearchAction', target: KONFIG.domena + '/?q={q}', 'query-input': 'required name=q' },
+});
+---
+<Uklad tytul="Kody CN 2027 po polsku: wyszukiwarka i konwerter 2026 → 2027 | kodcn.pl" opis={`Znajdź kod CN towaru po kodzie, nazwie albo zwykłym słowie. ${kody.size.toLocaleString('pl-PL')} kodów Nomenklatury Scalonej ${META.rok} z polskimi opisami, konwerter 2026 → 2027 i dane o handlu Polski.`} szukajWNaglowku={false} jsonld={jsonld}>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Znajdź kod CN towaru</h1>
+    <p class="sub">Szukaj po kodzie, urzędowej nazwie albo zwykłym słowie z faktury. {kody.size.toLocaleString('pl-PL')} kodów CN {META.rok} z polskimi opisami.</p>
+    <div class="big" role="search"><label class="sr" for="q">Kod CN albo nazwa towaru</label><input id="q" type="search" autocomplete="off" placeholder="np. stół do jadalni, 9403, pellet" aria-controls="res"></div>
+    <div class="chips"><button type="button">stół do jadalni</button><button type="button">laptop</button><button type="button">kawa palona</button><button type="button">panele fotowoltaiczne</button><button type="button">pomidory</button><button type="button">8507</button></div>
+    <div class="rcard" id="popularne"><div class="rhead"><span>Najczęściej sprawdzane</span></div><ul class="res">
+      {popularne.map(k => <li><a href={k.url}><span class="code">{fmtKod(k.k)}</span><span class="t"><span class="d">{k.synonimy[0] ? k.synonimy[0][0].toUpperCase() + k.synonimy[0].slice(1) : krotki(k.opis, 80)}</span><span class="m">{krotki(k.opis, 90)}</span></span></a></li>)}
+    </ul></div>
+    <div class="rcard" id="rcard" hidden><div class="rhead"><span>Wyniki według CN {META.rok}</span><span id="rcount"></span></div><ul class="res" id="res" aria-live="polite"></ul></div>
+  </div>
+  <aside class="side27" aria-labelledby="h27">
+    <h2 id="h27">CN 2027 od 1 stycznia</h2>
+    <p>Co roku 1 stycznia wchodzi nowa wersja Nomenklatury Scalonej. W 2027 jest {nowe} {odm(nowe, ['nowy kod', 'nowe kody', 'nowych kodów'])}, a {wyg} {odm(wyg, ['kod wygasa', 'kody wygasają', 'kodów wygasa'])}.</p>
+    <ul>
+      {przyklady.map(({ z, o }) => {
+        const t = typZmiany(z);
+        return <li><a class="code" href={z.url}>{fmtKod(z.k)}</a><span class="arrow">→</span>{z.na.map(n => <span class="code">{fmtKod(n)}</span>)}<span class:list={['b', t]}>{NAZWA_TYPU[t]}</span><small>{o}</small></li>;
+      })}
+    </ul>
+    <div class="btns"><a class="btn" href="/konwerter-2026-2027/">Sprawdź swoje kody</a><a class="btn ghost" href="/zmiany-cn-2027/">Wszystkie zmiany</a></div>
+    <p class="note">Duża zmiana będzie rok później: 1 stycznia 2028 wchodzi nowa wersja systemu HS (HS 2028).</p>
+  </aside>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Jak czytać kod CN</h2>
+  <Anatomia kod="94036010" poziomy={[
+    { etykieta: '94 dział', opis: 'Meble, materace, oświetlenie' },
+    { etykieta: '9403 pozycja', opis: 'Meble i ich części, gdzie indziej niesklasyfikowane' },
+    { etykieta: '9403 60 podpozycja HS', opis: 'Pozostałe meble drewniane' },
+    { etykieta: '9403 60 10 kod CN', opis: 'Meble drewniane do pokoju stołowego i salonu', url: kody.get('94036010')?.url },
+  ]} />
+  <div class="lvls">
+    <div><h3>HS: 6 cyfr</h3><p>System Zharmonizowany Światowej Organizacji Celnej. Pierwsze sześć cyfr jest takie samo w ponad 200 krajach, także w Chinach i USA.</p></div>
+    <div><h3>CN: 8 cyfr</h3><p>Nomenklatura Scalona Unii Europejskiej. Dwie ostatnie cyfry dzielą towar dokładniej. Tego kodu używa się w Intrastacie, w stawkach VAT na towary i w zgłoszeniu wywozowym.</p></div>
+    <div><h3>TARIC: 10 cyfr</h3><p>Rozszerzenie CN o środki unijne: cła preferencyjne, antydumpingowe, kontyngenty i zakazy. Podaje się go w zgłoszeniu przywozowym.</p></div>
+  </div>
+</div></section>
+
+<section class="band tintb" id="dzialy"><div class="wrap">
+  <h2>Przeglądaj według działów</h2>
+  <p class="mute">Kody CN dzielą się na {sekcje.length} sekcji i 97 działów. Dział 77 jest zarezerwowany i pusty.</p>
+  <div class="secs">
+    {sekcje.map(s => (
+      <div class="sec"><h3><span>{s.nr}</span>{s.krotka}</h3><ul>
+        {s.dzialy.map(d => (
+          <Fragment>
+            {d.url
+              ? <li><span class="code">{d.k}</span><a href={d.url}>{d.krotka}</a></li>
+              : <li class="res77"><span class="code">{d.k}</span><span>{d.krotka} (brak kodów)</span></li>}
+            {d.k === '76' && <li class="res77"><span class="code">77</span><span>Zarezerwowany</span></li>}
+          </Fragment>
+        ))}
+      </ul></div>
+    ))}
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Pytania o kody CN</h2>
+    <ul class="plain">
+      {PYTANIA.map(([t, u, p]) => <li><span class="mute">{t}</span><a href={u}>{p}</a></li>)}
+    </ul>
+  </div>
+  <div>
+    <h2>Lista kodów CN 2027</h2>
+    <p>Wszystkie kody z polskimi opisami, jednostkami i kodami z 2026 w jednym pliku. Bez rejestracji.</p>
+    <div class="btns"><a class="btn" href="/pliki/kody-cn-2027.xlsx" download>Excel (.xlsx)</a><a class="btn ghost" href="/pliki/kody-cn-2027.csv" download>CSV</a><a class="btn ghost" href="/lista-kodow-cn-2027/">Opis pliku</a></div>
+  </div>
+</div></section>
+
+</Uklad>
+
+<script>
+  import { podlacz } from '../scripts/szukaj';
+  import { odm } from '../lib/format';
+  const input = document.getElementById('q') as HTMLInputElement;
+  const karta = document.getElementById('rcard')!;
+  const licznik = document.getElementById('rcount')!;
+  const uruchom = podlacz(input, document.getElementById('res')!, {
+    limit: 30,
+    poWyniku: (razem, q) => {
+      karta.hidden = !q.trim();
+      document.getElementById('popularne')!.hidden = !!q.trim();
+      licznik.textContent = razem ? `${razem} ${odm(razem, ['wynik', 'wyniki', 'wyników'])}` : '';
+    },
+  });
+  document.querySelectorAll<HTMLButtonElement>('.chips button').forEach(b => b.addEventListener('click', () => {
+    input.value = b.textContent ?? ''; uruchom(); input.focus();
+  }));
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) { input.value = q; uruchom(); }
+</script>

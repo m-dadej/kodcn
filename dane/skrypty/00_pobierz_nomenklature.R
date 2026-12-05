@@ -1,0 +1,41 @@
+# Pobiera nomenklaturę CN, jednostki i tabele przejść (Eurostat Comext) oraz polskie opisy (GUS)
+# do dane/surowe/RRRR-MM-DD/. Istniejących plików nie nadpisuje. Zapisuje sumy kontrolne MD5.
+#
+# Uruchomienie: Rscript dane/skrypty/00_pobierz_nomenklature.R
+# Co roku po publikacji nowej CN (koniec października) sprawdź nazwy plików GUS poniżej.
+
+args <- commandArgs(trailingOnly = FALSE)
+DANE <- dirname(dirname(normalizePath(sub("^--file=", "", args[grep("^--file=", args)]))))
+source(file.path(DANE, "skrypty", "wspolne.R"))
+
+COMEXT <- "https://ec.europa.eu/eurostat/api/dissemination/files?file=comext%2FCOMEXT_METADATA%2FCLASSIFICATIONS_AND_RELATIONS"
+GUS <- "https://stat.gov.pl/download/gfx/portalinformacyjny/pl/defaultstronaopisowa"
+
+pliki <- list(
+  list("eurostat", "CN.txt",                 paste0(COMEXT, "%2FCLASSIFICATIONS%2FENGLISH%2FCN.txt")),
+  list("eurostat", "CN_2027.txt",            paste0(COMEXT, "%2FCLASSIFICATIONS%2FENGLISH%2FCN_2027.txt")),
+  list("eurostat", "CN_New_2027.txt",        paste0(COMEXT, "%2FCLASSIFICATIONS%2FENGLISH%2FCN_New_2027.txt")),
+  list("eurostat", "CN_Close_2027.txt",      paste0(COMEXT, "%2FCLASSIFICATIONS%2FENGLISH%2FCN_Close_2027.txt")),
+  list("eurostat", "CN_SECTIONS.txt",        paste0(COMEXT, "%2FCLASSIFICATIONS%2FENGLISH%2FCN_SECTIONS.txt")),
+  list("eurostat", "CN8-PRED-SUCC.txt",      paste0(COMEXT, "%2FRELATIONS%2FCN8-PRED-SUCC.txt")),
+  list("eurostat", "CN8-SUPPL_UNIT.txt",     paste0(COMEXT, "%2FRELATIONS%2FCN8-SUPPL_UNIT.txt")),
+  list("eurostat", "CN8-SU.txt",             paste0(COMEXT, "%2FRELATIONS%2FCN8-SU.txt")),
+  list("eurostat", "CN_SECTIONS-CHAPTERS.txt", paste0(COMEXT, "%2FRELATIONS%2FCN_SECTIONS-CHAPTERS.txt")),
+  # GUS: polskie opisy samodzielne CN 2026 i klucz przejścia 2025/2026. Wersji 2027 jeszcze nie ma (5.12.2026).
+  list("gus", "opisowa_wersja_cn2026.xls", paste0(GUS, "/5857/1/1/zal._1_opisowa_wersja_cn2026.xls")),
+  list("gus", "cn2025_cn2026_klucz.xls",   paste0(GUS, "/5858/1/1/zal._2_cn2025tocn2026-klucze_przejscia.xls"))
+)
+
+cel <- file.path(SUROWE, DZIS)
+for (p in pliki) {
+  plik <- file.path(cel, p[[1]], p[[2]])
+  if (file.exists(plik)) { message("jest już: ", plik); next }
+  dir.create(dirname(plik), recursive = TRUE, showWarnings = FALSE)
+  download.file(p[[3]], plik, mode = "wb", quiet = TRUE)
+  message("pobrano: ", plik, " (", round(file.size(plik) / 1024), " KB)")
+}
+
+wszystkie <- list.files(cel, recursive = TRUE, full.names = TRUE)
+wszystkie <- wszystkie[!grepl("SUMY_MD5", wszystkie)]
+sumy <- data.table(plik = sub(paste0(cel, "/"), "", wszystkie, fixed = TRUE), md5 = unname(tools::md5sum(wszystkie)))
+fwrite(sumy, file.path(cel, "SUMY_MD5.csv"))

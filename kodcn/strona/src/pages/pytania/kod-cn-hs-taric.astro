@@ -1,0 +1,33 @@
+---
+import Artykul from '../../components/Artykul.astro';
+import Anatomia from '../../components/Anatomia.astro';
+import { kody } from '../../lib/dane';
+---
+<Artykul tytul="Kod CN, HS i TARIC: czym się różnią? 6, 8 i 10 cyfr | kodcn.pl" opis="HS to 6 cyfr wspólnych dla świata, CN dodaje 2 cyfry unijne, a TARIC kolejne 2 z cłami i środkami UE. Przykład, różnice i który kod do czego." sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Pytania', url: '/pytania/' }, { nazwa: 'CN, HS i TARIC' }]} spis={[['odpowiedz', 'Odpowiedź'], ['przyklad', 'Przykład'], ['do-czego', 'Który kod do czego']]} nav="pytania" inne>
+  <section id="odpowiedz" class="prose">
+    <h1>Czym różni się kod CN od HS i TARIC?</h1>
+    <p class="lead" style="margin-top:14px">To trzy poziomy tego samego kodu. HS to 6 cyfr wspólnych dla ponad 200 krajów. CN dodaje 2 cyfry unijne (razem 8), a TARIC kolejne 2 (razem 10) z cłami preferencyjnymi, antydumpingowymi, kontyngentami i zakazami.</p>
+  </section>
+  <section id="przyklad">
+    <h2>Przykład: meble drewniane do salonu</h2>
+    <Anatomia kod="94036010" poziomy={[
+      { etykieta: '94', opis: 'dział: meble, materace, oświetlenie' },
+      { etykieta: '9403', opis: 'pozycja: meble i ich części' },
+      { etykieta: '9403 60 = HS', opis: 'pozostałe meble drewniane; tak samo w Chinach i USA' },
+      { etykieta: '9403 60 10 = CN', opis: 'do pokoju stołowego i salonu; podział unijny', url: kody.get('94036010')?.url },
+    ]} />
+    <p style="margin-top:18px">Kod TARIC tego towaru to zwykle 9403 60 10 00: dwie ostatnie cyfry „00” oznaczają, że TARIC nie dzieli go dalej. Przy niektórych towarach TARIC ma dalsze podziały, np. dla ceł antydumpingowych na konkretne wyroby.</p>
+  </section>
+  <section id="do-czego">
+    <h2>Który kod do czego</h2>
+    <div class="scroll"><table class="tar stack">
+      <thead><tr><th>Kod</th><th>Cyfr</th><th>Kto prowadzi</th><th>Do czego</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Kod"><b>HS</b></td><td data-l="Cyfr">6</td><td data-l="Kto prowadzi">Światowa Organizacja Celna</td><td data-l="Do czego">Wspólny język celny świata; podstawa CN i taryf innych krajów</td></tr>
+        <tr><td data-l="Kod"><b>CN</b></td><td data-l="Cyfr">8</td><td data-l="Kto prowadzi">Unia Europejska</td><td data-l="Do czego">Intrastat, zgłoszenie wywozowe, stawki VAT na towary, akcyza, statystyka handlu</td></tr>
+        <tr><td data-l="Kod"><b>TARIC</b></td><td data-l="Cyfr">10</td><td data-l="Kto prowadzi">Komisja Europejska</td><td data-l="Do czego">Zgłoszenie przywozowe: cła, preferencje, kontyngenty, zakazy</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">W Polsce taryfę TARIC z polskimi opisami udostępnia Ministerstwo Finansów w <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>.</p>
+  </section>
+</Artykul>

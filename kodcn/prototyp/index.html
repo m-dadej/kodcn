@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototyp kodcn.pl</title>
+<meta name="description" content="Wyszukiwarka kodów CN po polsku: po kodzie, nazwie i zwykłych słowach. Strona każdego kodu, konwerter CN 2026 → 2027 i dane o handlu Polski.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="7" height="3.4" rx="1" fill="#8fc4c6"/><rect x="2" y="8.8" width="12" height="3.4" rx="1" fill="#b9dcdd"/><rect x="2" y="14.6" width="17" height="3.4" rx="1" fill="#dff0f0"/><rect x="2" y="20.4" width="22" height="3.4" rx="1" fill="#fff"/></svg>kodcn.pl</a>
+  <nav class="nav" aria-label="Główne"><a href="#dzialy">Działy</a><a href="konwerter-2026-2027.html">Konwerter 2026 → 2027</a><a href="pytania-kod-cn-a-pkwiu.html">Pytania</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Znajdź kod CN towaru</h1>
+    <p class="sub">Szukaj po kodzie, urzędowej nazwie albo zwykłym słowie z faktury.</p>
+    <div class="big"><label class="sr" for="q">Kod CN albo nazwa towaru</label><input id="q" type="search" value="stół" autocomplete="off" placeholder="np. stół do jadalni, 9403, pellet"></div>
+    <div class="chips"><button type="button">stół do jadalni</button><button type="button">krzesło biurowe</button><button type="button">kawa palona</button><button type="button">panele fotowoltaiczne</button><button type="button">9403</button></div>
+    <div class="rcard" id="rcard"><div class="rhead"><span>Wyniki według CN 2026</span><span id="rcount"></span></div><ul class="res" id="res"></ul></div>
+    <p class="note">Prototyp: wyszukiwarka zna około 70 przykładowych kodów, a działające strony mają kody 9403 60 10 i 9403 90 30.</p>
+  </div>
+  <aside class="side27" aria-labelledby="h27">
+    <h2 id="h27">HS 2027 od 1 stycznia</h2>
+    <p>Co pięć lat Światowa Organizacja Celna zmienia system HS, a Unia razem z nim kody CN. Część kodów dostaje nowy numer albo dzieli się na kilka.</p>
+    <ul>
+      <li><span class="code">8541 43 00</span><span class="arrow">→</span><span class="code">8541 43 10</span><span class="code">8541 43 90</span><span class="b split">podział</span></li>
+      <li><span class="code">3304 99 00</span><span class="arrow">→</span><span class="code">3304 99 50</span><span class="b chg">nowy numer</span></li>
+      <li><span class="code">3923 21 00</span><span class="code">3923 29 10</span><span class="arrow">→</span><span class="code">3923 20 00</span><span class="b merge">połączenie</span></li>
+      <li><span class="code">9403 60 10</span><span class="arrow">→</span><span class="code">9403 60 10</span><span class="b same">bez zmian</span></li>
+    </ul>
+    <a class="btn" href="konwerter-2026-2027.html">Sprawdź swoje kody</a>
+    <p class="note">Przejścia na tej liście są przykładowe.</p>
+  </aside>
+</div></section>
+
+<section class="band"><div class="wrap how">
+  <div>
+    <h2>Jak czytać kod CN</h2>
+    <div class="anat" aria-label="Kod 9403 60 10: dział 94, pozycja 9403, podpozycja 9403 60, kod CN 9403 60 10">
+      <span class="dg">94</span><span class="dg">03</span><span class="dg">60</span><span class="dg">10</span><span></span>
+      <i class="br" style="grid-column:1/2;color:var(--l1)"></i><span class="lab"><b>94</b> dział<small>Meble, materace, oświetlenie</small></span>
+      <i class="br" style="grid-column:1/3;color:var(--l2)"></i><span class="lab"><b>9403</b> pozycja<small>Pozostałe meble i ich części</small></span>
+      <i class="br" style="grid-column:1/4;color:var(--l3)"></i><span class="lab"><b>9403 60</b> podpozycja HS<small>Pozostałe meble drewniane</small></span>
+      <i class="br" style="grid-column:1/5;color:var(--l4)"></i><span class="lab"><b>9403 60 10</b> kod CN<small>Jadalnia i pokój dzienny</small></span>
+    </div>
+  </div>
+  <div class="lvls">
+    <div><h3>HS: 6 cyfr</h3><p>System Zharmonizowany Światowej Organizacji Celnej. Pierwsze sześć cyfr jest takie samo w ponad 200 krajach, także w Chinach i USA.</p></div>
+    <div><h3>CN: 8 cyfr</h3><p>Nomenklatura Scalona Unii Europejskiej. Dwie ostatnie cyfry dzielą towar dokładniej. Tego kodu używa się w Intrastacie, w stawkach VAT na towary i w zgłoszeniu wywozowym.</p></div>
+    <div><h3>TARIC: 10 cyfr</h3><p>Rozszerzenie CN o środki unijne: cła preferencyjne, antydumpingowe, kontyngenty i zakazy. Podaje się go w zgłoszeniu przywozowym.</p></div>
+  </div>
+</div></section>
+
+<section class="band tintb" id="dzialy"><div class="wrap">
+  <h2>Przeglądaj według działów</h2>
+  <p class="mute">Kody CN są podzielone na 21 sekcji i 97 działów. W prototypie działa dział 94.</p>
+  <div class="secs" id="secs"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Najczęściej sprawdzane</h2>
+    <ul class="plain" id="pop"></ul>
+  </div>
+  <div>
+    <h2>Pytania o kody CN</h2>
+    <ul class="plain">
+      <li><span class="mute">PKWiU</span><a href="pytania-kod-cn-a-pkwiu.html">Kod CN a PKWiU: czym się różnią?</a></li>
+      <li><span class="mute">Faktura</span><a href="pytania-kod-cn-a-pkwiu.html#faktura">Czy kod CN musi być na fakturze?</a></li>
+      <li><span class="mute">HS i TARIC</span><a href="pytania-kod-cn-a-pkwiu.html#hs-taric">Czym różni się kod CN od HS i TARIC?</a></li>
+      <li><span class="mute">Zmiany</span><a href="pytania-kod-cn-a-pkwiu.html#zmiany">Jak często zmieniają się kody CN?</a></li>
+      <li><span class="mute">Pewność</span><a href="pytania-kod-cn-a-pkwiu.html#wiazaco">Kto wiążąco ustala kod towaru?</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div><a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="7" height="3.4" rx="1" fill="#8fc4c6"/><rect x="2" y="8.8" width="12" height="3.4" rx="1" fill="#b9dcdd"/><rect x="2" y="14.6" width="17" height="3.4" rx="1" fill="#dff0f0"/><rect x="2" y="20.4" width="22" height="3.4" rx="1" fill="#fff"/></svg>kodcn.pl</a>
+    <p style="margin-top:12px">Kody Nomenklatury Scalonej (CN) po polsku: wyszukiwarka, strona każdego kodu i konwerter 2026 → 2027. Dla księgowych, importerów i eksporterów.</p>
+    <p>To informacja, a nie wiążąca klasyfikacja. Wiążąco kod ustala urząd: WIT dla ceł, WIS dla VAT.</p></div>
+  <div><h3>Serwis</h3><ul><li><a href="index.html">Wyszukiwarka kodów</a></li><li><a href="index.html#dzialy">Działy</a></li><li><a href="konwerter-2026-2027.html">Konwerter 2026 → 2027</a></li><li><a href="pytania-kod-cn-a-pkwiu.html">Pytania o kody CN</a></li><li>Atlas Handlu: dane o handlu Polski</li></ul></div>
+  <div><h3>Źródła</h3><ul><li><a href="https://ext-isztar4.mf.gov.pl/">ISZTAR4, taryfa celna (MF)</a></li><li><a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka">Wyszukiwarka WIS (KIS)</a></li><li><a href="https://trade.ec.europa.eu/access-to-markets/pl/content/nomenklatura-scalona-0">Nomenklatura Scalona (KE)</a></li><li>Eurostat Comext: dane o handlu</li></ul></div>
+  <p class="bot">Prototyp kodcn.pl z 5 grudnia 2026. Opisy według CN 2026; liczby handlowe i przejścia 2027 są przykładowe.</p>
+</div></footer>
+
+<script src="dane.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

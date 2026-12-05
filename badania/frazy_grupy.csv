@@ -1,0 +1,60 @@
+fraza,grupa,jezyk
+eksport polski,A_ogolne,pl
+import polski,A_ogolne,pl
+co polska eksportuje,A_ogolne,pl
+największe towary eksportowe polski,A_ogolne,pl
+struktura eksportu polski,A_ogolne,pl
+bilans handlowy polski,A_ogolne,pl
+handel zagraniczny polski,A_ogolne,pl
+główni partnerzy handlowi polski,A_ogolne,pl
+eksport do niemiec,B_kraje,pl
+eksport do usa,B_kraje,pl
+eksport do ukrainy,B_kraje,pl
+import z chin,B_kraje,pl
+import z chin statystyki,B_kraje,pl
+handel polska chiny,B_kraje,pl
+eksport do indii,B_kraje,pl
+eksport mebli z polski,C_produkty_eksport,pl
+eksport jabłek,C_produkty_eksport,pl
+eksport drobiu,C_produkty_eksport,pl
+eksport wieprzowiny,C_produkty_eksport,pl
+eksport zboża z polski,C_produkty_eksport,pl
+eksport samochodów z polski,C_produkty_eksport,pl
+eksport kosmetyków,C_produkty_eksport,pl
+eksport baterii,C_produkty_eksport,pl
+eksport papierosów,C_produkty_eksport,pl
+eksport sprzętu agd,C_produkty_eksport,pl
+eksport węgla,C_produkty_eksport,pl
+eksport mleka w proszku,C_produkty_eksport,pl
+import nawozów,D_produkty_import,pl
+import zboża z ukrainy,D_produkty_import,pl
+import ropy do polski,D_produkty_import,pl
+import paneli fotowoltaicznych,D_produkty_import,pl
+import stali,D_produkty_import,pl
+import kawy do polski,D_produkty_import,pl
+kody cn,E_kody_cla_regulacje,pl
+wyszukiwarka kodów cn,E_kody_cla_regulacje,pl
+kod hs,E_kody_cla_regulacje,pl
+taryfa celna,E_kody_cla_regulacje,pl
+cn 2027,E_kody_cla_regulacje,pl
+hs 2028,E_kody_cla_regulacje,pl
+cła usa na towary z ue,E_kody_cla_regulacje,pl
+cbam,E_kody_cla_regulacje,pl
+eudr,E_kody_cla_regulacje,pl
+sankcje na rosję lista towarów,E_kody_cla_regulacje,pl
+dane handlu zagranicznego,F_dane_narzedzia,pl
+statystyki eksportu,F_dane_narzedzia,pl
+gus handel zagraniczny,F_dane_narzedzia,pl
+comext eurostat,F_dane_narzedzia,pl
+trade map,F_dane_narzedzia,pl
+oec world,F_dane_narzedzia,pl
+rynki eksportowe,F_dane_narzedzia,pl
+gdzie eksportować,F_dane_narzedzia,pl
+poland exports,G_angielskie,en
+poland top exports,G_angielskie,en
+poland imports,G_angielskie,en
+poland trade balance,G_angielskie,en
+poland export data,G_angielskie,en
+polish furniture manufacturers,G_angielskie,en
+polish food exporters,G_angielskie,en
+poland exports to us,G_angielskie,en

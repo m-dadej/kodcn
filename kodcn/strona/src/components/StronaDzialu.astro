@@ -1,0 +1,60 @@
+---
+// Strona działu (2 cyfry): lista pozycji HS4 z liczbą kodów i obrotami Polski.
+import Uklad from '../layouts/Uklad.astro';
+import Okruszki from './Okruszki.astro';
+import { META, sumaDla, type Dzial } from '../lib/dane';
+import { fmtKod, krotki, tekst, zl, odm, data } from '../lib/format';
+import { okruszkiLD, graf } from '../lib/schema';
+
+interface Props { d: Dzial }
+const { d } = Astro.props;
+const R = META.handelRok;
+const pln = (eur: number) => eur * META.kurs;
+const wszystkie = d.pozycje.flatMap(p => p.kody);
+const suma = sumaDla(wszystkie);
+const nowe = wszystkie.filter(k => k.nowy);
+const wyg = d.pozycje.flatMap(p => p.wygasle);
+const sciezka = [{ nazwa: 'Kody CN', url: '/' }, { nazwa: `Dział ${d.k}` }];
+const tytul = `Dział ${d.k}: ${d.krotka}, kody CN ${META.rok} | kodcn.pl`;
+const opis = `Kody CN działu ${d.k} (${d.krotka.toLowerCase()}): ${d.pozycje.length} ${odm(d.pozycje.length, ['pozycja', 'pozycje', 'pozycji'])} i ${d.liczbaKodow} ${odm(d.liczbaKodow, ['kod', 'kody', 'kodów'])} z polskimi opisami oraz handel Polski w ${R}.`;
+---
+<Uklad tytul={tytul} opis={opis} jsonld={graf(okruszkiLD(sciezka))}>
+<div class="wrap">
+  <Okruszki sciezka={sciezka} />
+  <div class="page full">
+    <article class="main">
+      <section>
+        <h1><span class="h1k">Dział {d.k}</span><span class="h1d">{d.krotka}</span></h1>
+        <p class="lead" style="margin-top:14px">{tekst(d.nazwa)}. Sekcja {d.sekcja.nr}: {d.sekcja.krotka.toLowerCase()}.</p>
+        <dl class="keys">
+          <div><dt>Pozycji (4 cyfry)</dt><dd>{d.pozycje.length}</dd></div>
+          <div><dt>Kodów CN {META.rok}</dt><dd>{d.liczbaKodow}</dd></div>
+          <div><dt>Eksport Polski, {R}</dt><dd>{suma.e ? zl(pln(suma.e)) : <small>brak danych</small>}</dd></div>
+          <div><dt>Import Polski, {R}</dt><dd>{suma.i ? zl(pln(suma.i)) : <small>brak danych</small>}</dd></div>
+        </dl>
+        {(nowe.length > 0 || wyg.length > 0) && (
+          <div class="warn"><p><b>Zmiany od 1 stycznia 2027:</b> {nowe.length} {odm(nowe.length, ['nowy kod', 'nowe kody', 'nowych kodów'])}, {wyg.length} {odm(wyg.length, ['kod wygasa', 'kody wygasają', 'kodów wygasa'])} ({wyg.map((w, i) => <Fragment>{i > 0 && ', '}<a href={w.url}>{fmtKod(w.k)}</a></Fragment>)}). <a href="/zmiany-cn-2027/">Wszystkie zmiany CN 2027</a>.</p></div>
+        )}
+      </section>
+      <section>
+        <h2>Pozycje działu {d.k}</h2>
+        <ul class="heads">
+          {d.pozycje.map(p => {
+            const s = sumaDla(p.kody);
+            return (
+              <li>
+                <a class="code" href={p.url}>{p.k}</a>
+                <div><h3><a href={p.url}>{krotki(p.nazwa, 150)}</a></h3><p>{p.kody.length} {odm(p.kody.length, ['kod', 'kody', 'kodów'])} CN{p.kody.some(k => k.nowy) ? ', w tym nowe w 2027' : ''}</p></div>
+                <div class="v">{s.e ? <Fragment><b>{zl(pln(s.e))}</b>eksport {R}</Fragment> : <Fragment>brak eksportu</Fragment>}</div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section class="src">
+        <p><b>Źródło:</b> Nomenklatura Scalona (CN) {META.rok} (Eurostat Comext), polskie opisy GUS, handel: Eurostat Comext {R}. Stan na {data(META.migawka)}. <a href="/o-danych/">Skąd są dane</a>.</p>
+      </section>
+    </article>
+  </div>
+</div>
+</Uklad>

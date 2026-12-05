@@ -1,0 +1,40 @@
+---
+import Artykul from '../../components/Artykul.astro';
+import { kody } from '../../lib/dane';
+const stol = kody.get('94036010')!;
+const sypialnia = kody.get('94035000')!;
+---
+<Artykul tytul="Kod CN a PKWiU: czym się różnią i którego użyć? | kodcn.pl" opis="Kod CN opisuje towar w handlu i cłach UE, PKWiU to polska klasyfikacja wyrobów i usług GUS. Porównanie, przykłady i który kod do czego: VAT, Intrastat, cło, ryczałt." sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Pytania', url: '/pytania/' }, { nazwa: 'Kod CN a PKWiU' }]} spis={[['odpowiedz', 'Odpowiedź'], ['porownanie', 'Porównanie'], ['kiedy', 'Którego kodu potrzebujesz']]} nav="pytania" inne>
+  <section id="odpowiedz">
+    <h1>Kod CN a PKWiU: czym się różnią?</h1>
+    <p class="lead" style="margin-top:14px">Kod CN opisuje towar w handlu i cłach Unii Europejskiej, a PKWiU to polska klasyfikacja wyrobów i usług prowadzona przez GUS. Ten sam stół do jadalni ma kod CN 9403 60 10 i symbol PKWiU 31.09.12.0, a każdy z nich służy do czego innego.</p>
+    <div class="vs">
+      <div class="c"><div class="t">Kod CN, Unia Europejska</div><a href={stol.url} class="code">9403 60 10</a><p>Meble drewniane do pokoju stołowego i salonu. CN odróżnia je od mebli do sypialni (<a href={sypialnia.url}>9403 50 00</a>).</p></div>
+      <div class="c p"><div class="t">PKWiU, GUS</div><span class="code">31.09.12.0</span><p>Meble drewniane do sypialni, jadalni i pokoju dziennego. PKWiU łączy te pomieszczenia w jednym symbolu.</p></div>
+    </div>
+  </section>
+  <section id="porownanie">
+    <h2>Porównanie</h2>
+    <div class="scroll"><table class="tar cmp stack">
+      <thead><tr><th></th><th>Kod CN</th><th>PKWiU</th></tr></thead>
+      <tbody>
+        <tr><td>Kto prowadzi</td><td data-l="Kod CN">Unia Europejska, na podstawie systemu HS Światowej Organizacji Celnej</td><td data-l="PKWiU">Główny Urząd Statystyczny</td></tr>
+        <tr><td>Co opisuje</td><td data-l="Kod CN">Tylko towary</td><td data-l="PKWiU">Wyroby i usługi</td></tr>
+        <tr><td>Budowa</td><td data-l="Kod CN">8 cyfr, np. 9403 60 10</td><td data-l="PKWiU">do 7 cyfr z kropkami, np. 31.09.12.0</td></tr>
+        <tr><td>Zmiany</td><td data-l="Kod CN">Co roku, od 1 stycznia</td><td data-l="PKWiU">Nowa wersja co kilka lat</td></tr>
+        <tr><td>Do czego</td><td data-l="Kod CN">Cła, Intrastat, statystyka handlu, stawki VAT na towary, akcyza, część oznaczeń GTU</td><td data-l="PKWiU">Statystyka GUS, stawki VAT na usługi, ryczałt, niektóre przepisy podatkowe</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section id="kiedy">
+    <h2>Którego kodu potrzebujesz</h2>
+    <ul class="plain w">
+      <li><span class="mute">Intrastat</span><span>Kod CN, 8 cyfr.</span></li>
+      <li><span class="mute">Import spoza UE</span><span>Kod TARIC, 10 cyfr, który zaczyna się od kodu CN.</span></li>
+      <li><span class="mute">Eksport poza UE</span><span>Kod CN, 8 cyfr.</span></li>
+      <li><span class="mute">Stawka VAT</span><span>Dla towaru kod CN, dla usługi PKWiU.</span></li>
+      <li><span class="mute">Ryczałt</span><span>PKWiU.</span></li>
+    </ul>
+    <p style="margin-top:16px">Między PKWiU a CN nie ma prostego przeliczenia jeden do jednego. GUS publikuje klucze powiązań między klasyfikacjami, ale przy wielu symbolach trzeba wybrać kod według opisu towaru.</p>
+  </section>
+</Artykul>

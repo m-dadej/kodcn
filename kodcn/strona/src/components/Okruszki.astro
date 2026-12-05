@@ -1,0 +1,12 @@
+---
+interface Props { sciezka: { nazwa: string; url?: string }[] }
+const { sciezka } = Astro.props;
+---
+<nav class="crumbs" aria-label="Ścieżka">
+  {sciezka.map((s, i) => (
+    <Fragment>
+      {i > 0 && <span aria-hidden="true">›</span>}
+      {s.url && i < sciezka.length - 1 ? <a href={s.url}>{s.nazwa}</a> : <span aria-current={i === sciezka.length - 1 ? 'page' : undefined}>{s.nazwa}</span>}
+    </Fragment>
+  ))}
+</nav>

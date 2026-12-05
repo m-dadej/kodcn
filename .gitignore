@@ -1,0 +1,19 @@
+# Zależności i wyniki budowania
+node_modules/
+dist/
+.astro/
+
+# Dane: surowe pliki trafią do magazynu R2/B2 (dane/PLAN.md), a wyniki da się odtworzyć skryptami R.
+# Strona kodcn.pl ma własną kopię potrzebnych danych w kodcn/strona/src/dane (npm run dane).
+dane/surowe/
+dane/wyjscie/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini

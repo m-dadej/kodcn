@@ -1,0 +1,18 @@
+{
+  "name": "kodcn-strona",
+  "description": "kodcn.pl: kody CN po polsku (strona statyczna, Astro)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dane": "node skrypty/przygotuj-dane.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sprawdz": "node skrypty/sprawdz.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/libre-caslon-text": "^5.3.0",
+    "astro": "^7.4.14"
+  }
+}

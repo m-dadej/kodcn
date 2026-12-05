@@ -1,0 +1,17 @@
+---
+// Kod rozłożony na pary cyfr z nawiasami, które nazywają każdy poziom: dział, pozycja, podpozycja HS, kod CN.
+interface Poziom { etykieta: string; opis: string; url?: string | null }
+interface Props { kod: string; poziomy: Poziom[]; maly?: boolean }
+const { kod, poziomy, maly = false } = Astro.props;
+const pary = [kod.slice(0, 2), kod.slice(2, 4), kod.slice(4, 6), kod.slice(6, 8)];
+const opisDostepny = poziomy.map(p => `${p.etykieta}: ${p.opis}`).join('; ');
+---
+<div class:list={['anat', { sm: maly }]} role="img" aria-label={opisDostepny}>
+  {pary.map(p => <span class="dg" aria-hidden="true">{p}</span>)}<span></span>
+  {poziomy.map((p, i) => (
+    <Fragment>
+      <i class="br" style={`grid-column:1/${i + 2};color:var(--l${i + 1})`}></i>
+      <span class="lab" aria-hidden="true">{p.url ? <a href={p.url}><b>{p.etykieta}</b></a> : <b>{p.etykieta}</b>}<small>{p.opis}</small></span>
+    </Fragment>
+  ))}
+</div>

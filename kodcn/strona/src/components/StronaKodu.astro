@@ -1,0 +1,184 @@
+---
+// Strona kodu CN8: obowiązującego w 2027 albo wygasającego z końcem 2026.
+import Uklad from '../layouts/Uklad.astro';
+import Okruszki from './Okruszki.astro';
+import Anatomia from './Anatomia.astro';
+import RamkaDanych from './RamkaDanych.astro';
+import { KONFIG } from '../config';
+import { META, kody, wygasle, jednostki, dowolnyKod, czyIndeksowac, pochodzenie, podobne, typZmiany, type Kod, type Wygasly } from '../lib/dane';
+import { fmtKod, krotki, tekst, zl, data, odm, podziel } from '../lib/format';
+import { okruszkiLD, graf } from '../lib/schema';
+import { PYTANIA_KODOW } from '../lib/pytania-kodow';
+
+interface Props { k: Kod | Wygasly }
+const { k } = Astro.props;
+const wyg = k.typ === 'wygasly' ? k : null;
+const kod = k.typ === 'kod' ? k : null;
+const f = fmtKod(k.k);
+const pozycja = k.pozycja, dzial = pozycja.dzial, pp = k.podpozycja;
+const R = META.handelRok;
+
+const krotkiOpis = krotki(k.opis, 90);
+const tytul = `Kod CN ${f}: ${krotki(k.opis, 64)}${wyg ? ' (do 2026)' : ''} | kodcn.pl`;
+const eksport = k.handel?.e ? zl(k.handel.e.w * META.kurs) : null;
+const opisMeta = wyg
+  ? `${f} to kod CN obowiązujący do 31 grudnia 2026. Od 2027 zastępuje go ${wyg.na.map(fmtKod).join(' i ')}. Opis, następcy i dane o handlu Polski.`
+  : `${f} to kod CN: ${krotki(k.opis, 110)}. ${kod?.nowy ? 'Nowy kod od 2027. ' : ''}Jednostka, zmiany kodu i dane o handlu Polski${eksport ? ` (eksport ${R}: ${eksport})` : ''}.`;
+
+const sciezka = [
+  { nazwa: 'Kody CN', url: '/' },
+  { nazwa: `Dział ${dzial.k}`, url: dzial.url ?? undefined },
+  { nazwa: pozycja.k, url: pozycja.url },
+  { nazwa: f },
+];
+
+// pierwsze zdanie: odpowiedź, co to za kod
+const zMalej = (s: string) => (/^[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+const pelny = tekst(k.opis);
+
+// drzewo: pozycja HS4, jej podpozycje HS6, a w bieżącej podpozycji kody CN8 (z wygasającymi)
+type Wiersz = { kod: string; opis: string; wyl?: string; url?: string; poziom: 0 | 1 | 2; tu?: boolean; stary?: boolean; nowy?: boolean; ile?: number };
+const opisWiersza = (s: string) => { const { glowny, wyl } = podziel(s); return { opis: glowny, wyl }; };
+const wiersze: Wiersz[] = [{ kod: pozycja.k, opis: krotki(pozycja.nazwa, 140), url: pozycja.url, poziom: 0 }];
+for (const p of pozycja.podpozycje) {
+  const dzieci = [...p.kody, ...p.wygasle].sort((a, b) => a.k.localeCompare(b.k));
+  const jedyny = dzieci.length === 1 && dzieci[0].k === p.k + '00' ? dzieci[0] : null;
+  if (jedyny) {
+    wiersze.push({ kod: jedyny.k, ...opisWiersza(jedyny.opis), url: jedyny.url, poziom: 1, tu: jedyny.k === k.k, stary: jedyny.typ === 'wygasly', nowy: jedyny.typ === 'kod' && jedyny.nowy });
+    continue;
+  }
+  wiersze.push({ kod: p.k, opis: krotki(p.nazwa, 140), poziom: 1, ile: p === pp ? undefined : p.kody.length });
+  if (p === pp) for (const c of dzieci) wiersze.push({ kod: c.k, ...opisWiersza(c.opis), url: c.url, poziom: 2, tu: c.k === k.k, stary: c.typ === 'wygasly', nowy: c.typ === 'kod' && c.nowy });
+}
+
+// historia kodu
+const rokOd = +k.od.slice(0, 4);
+const poch = kod ? pochodzenie(kod) : null;
+const nastepcy = wyg ? wyg.na.map(c => kody.get(c)!).filter(Boolean) : [];
+const typ = wyg ? typZmiany(wyg) : null;
+
+const pytania = (PYTANIA_KODOW[k.k] ?? []).map(q => ({
+  p: q.p,
+  o: q.o.replace(/\[\[(\d{8})\]\]/g, (_, c) => { const x = dowolnyKod(c); return x ? `<a href="${x.url}">${fmtKod(c)}</a>` : fmtKod(c); }),
+}));
+const podobneKody = podobne(k);
+const ju = k.ju ? { skrot: k.ju, nazwa: jednostki.get(k.ju) ?? '' } : null;
+const taric = `https://ec.europa.eu/taxation_customs/dds2/taric/measures.jsp?Lang=pl&Taric=${k.k}00&SimDate=${wyg ? '20261231' : '20270101'}`;
+
+const jsonld = graf(
+  okruszkiLD(sciezka),
+  {
+    '@type': 'DefinedTerm', termCode: k.k, name: tekst(k.opis), url: new URL(k.url, KONFIG.domena).href,
+    ...(k.synonimy.length ? { alternateName: k.synonimy } : {}),
+    inDefinedTermSet: { '@type': 'DefinedTermSet', name: wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`, url: KONFIG.domena + '/' },
+  },
+);
+const spis = [['kod', 'Kod i opis'], ['drzewo', 'Miejsce w taryfie'], ['dane', 'Dane o handlu'], ['zmiany', 'Historia kodu'], ...(pytania.length ? [['pytania', 'Typowe pytania']] : []), ['podobne', 'Podobne kody']];
+---
+<Uklad tytul={tytul} opis={opisMeta} noindex={!czyIndeksowac(k.k)} jsonld={jsonld}>
+<div class="wrap">
+  <Okruszki sciezka={sciezka} />
+  <div class="page">
+    <article class="main">
+      <section id="kod">
+        <h1><span class="h1k">Kod CN {f}</span><span class="h1d">{krotkiOpis}</span></h1>
+        {wyg ? (
+          <p class="lead" style="margin-top:14px"><b>{f}</b> to kod CN, który obowiązuje do <b>31 grudnia 2026</b>. Od 1 stycznia 2027 {nastepcy.length > 1 ? `dzieli się na ${nastepcy.length} ${odm(nastepcy.length, ['kod', 'kody', 'kodów'])}` : 'zastępuje go kod'} {nastepcy.map((n, i) => <Fragment>{i > 0 && (i === nastepcy.length - 1 ? ' i ' : ', ')}<a href={n.url}>{fmtKod(n.k)}</a></Fragment>)}.</p>
+        ) : (
+          <p class="lead" style="margin-top:14px"><b>{f}</b> to kod Nomenklatury Scalonej (CN) dla towaru: {zMalej(pelny)}.</p>
+        )}
+        {wyg && (
+          <div class="swap">
+            <div class="c old"><span class="code">{f}</span><p>do 31 grudnia 2026</p><p>{krotki(k.opis, 110)}</p></div>
+            <div class="ar" aria-hidden="true">→</div>
+            <div class="c new">{nastepcy.map(n => <Fragment><a href={n.url}><span class="code">{fmtKod(n.k)}</span></a><p>{krotki(n.opis, 110)}</p></Fragment>)}</div>
+          </div>
+        )}
+        {wyg && <p>Pełny opis do końca 2026: {pelny}.</p>}
+        <p>Należy do pozycji <a href={pozycja.url}>{pozycja.k}</a> ({zMalej(krotki(pozycja.nazwa, 100))}) w dziale {dzial.url ? <a href={dzial.url}>{dzial.k}</a> : dzial.k} ({dzial.krotka.toLowerCase()}).</p>
+        {k.synonimy.length > 0 && <ul class="syn"><li class="k">Potocznie:</li>{k.synonimy.map(s => <li>{s}</li>)}</ul>}
+
+        <Anatomia maly kod={k.k} poziomy={[
+          { etykieta: `Dział ${dzial.k}`, opis: dzial.krotka, url: dzial.url },
+          { etykieta: `Pozycja ${pozycja.k}`, opis: krotki(pozycja.nazwa, 70), url: pozycja.url },
+          { etykieta: `Podpozycja ${fmtKod(pp.k)}`, opis: `${krotki(pp.nazwa, 60)}; 6 cyfr wspólnych dla świata (HS)` },
+          { etykieta: `Kod CN ${f}`, opis: k.k.endsWith('00') && pp.kody.length + pp.wygasle.length === 1 ? 'Unia nie dzieli dalej tej podpozycji' : 'podział unijny, 2 ostatnie cyfry' },
+        ]} />
+
+        <dl class="keys">
+          <div><dt>Jednostka uzupełniająca</dt><dd>{ju ? <Fragment>{ju.skrot}{' '}<small>{ju.nazwa}</small></Fragment> : <Fragment>brak{' '}<small>tylko kg</small></Fragment>}</dd></div>
+          <div><dt>Od 1 stycznia 2027</dt>{wyg ? <dd class="red">wygasa</dd> : kod?.nowy ? <dd class="red">nowy kod</dd> : <dd>bez zmian</dd>}</div>
+          <div><dt>{wyg ? 'Obowiązuje' : 'Obowiązuje od'}</dt><dd class="nw">{wyg ? <Fragment>{rokOd}–2026</Fragment> : rokOd}</dd></div>
+          <div><dt>Eksport Polski, {R}</dt><dd>{eksport ?? <small>{kod?.nowy ? 'nowy kod, dane od 2027' : 'brak danych'}</small>}</dd></div>
+        </dl>
+        <p class="note">Stawkę cła, 10-cyfrowy kod TARIC i środki dla kraju pochodzenia sprawdzisz w <a href={taric} rel="noopener">TARIC (Komisja Europejska)</a> albo w <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>.</p>
+        {kod?.zr === 'robocze' && (
+          <div class="warn"><p><b>Opis roboczy.</b> To nasze tłumaczenie angielskiego tekstu CN 2027. Gdy GUS opublikuje polską wersję opisową CN 2027, podmienimy go na tekst urzędowy.</p></div>
+        )}
+      </section>
+
+      <section id="drzewo">
+        <h2>Miejsce w taryfie</h2>
+        <p>Pozycja {pozycja.k} dzieli się na {pozycja.podpozycje.filter(p => p.kody.length).length} {odm(pozycja.podpozycje.filter(p => p.kody.length).length, ['podpozycję', 'podpozycje', 'podpozycji'])} HS i {pozycja.kody.length} {odm(pozycja.kody.length, ['kod', 'kody', 'kodów'])} CN. Poniżej rozwinięta podpozycja {fmtKod(pp.k)}.</p>
+        <div class="scroll"><table class="tar">
+          <thead><tr><th>Kod</th><th>Opis</th></tr></thead>
+          <tbody>
+            {wiersze.map(w => (
+              <tr class:list={[{ h: w.poziom === 0, here: w.tu, old: w.stary }]}>
+                <td class="code">{w.url && !w.tu ? <a href={w.url}>{fmtKod(w.kod)}</a> : fmtKod(w.kod)}</td>
+                <td class:list={[{ d1: w.poziom === 1, d2: w.poziom === 2 }]}>{w.poziom > 0 && (w.poziom === 1 ? '– ' : '– – ')}{w.opis}{w.wyl && <span class="mute"> {w.wyl}</span>}{w.ile ? <span class="mute"> ({w.ile} {odm(w.ile, ['kod', 'kody', 'kodów'])})</span> : ''}{w.stary && <Fragment> <span class="b gone">do 2026</span></Fragment>}{w.nowy && <Fragment> <span class="b new">nowy 2027</span></Fragment>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p class="note">Długie wyłączenia „z wył. …” są skrócone. Pełne brzmienie jest na stronie każdego kodu.</p>
+      </section>
+
+      <section id="dane"><RamkaDanych k={k} /></section>
+
+      <section id="zmiany">
+        <h2>Historia kodu</h2>
+        <ul class="evts">
+          {rokOd <= 1988
+            ? <li><b class="n">1988</b><span>Kod obowiązuje nieprzerwanie od 1988 roku, czyli od pierwszej wersji Nomenklatury Scalonej.</span></li>
+            : poch
+              ? <li><b>{kod!.odZmiany}</b><span>Od 1 stycznia {kod!.odZmiany}: {poch.tekst} {poch.kody.map((c, i) => <Fragment>{i > 0 && ', '}{dowolnyKod(c) ? <a href={dowolnyKod(c)!.url}>{fmtKod(c)}</a> : <span class="code">{fmtKod(c)}</span>}</Fragment>)}.</span></li>
+              : <li><b class="n">{rokOd}</b><span>Kod obowiązuje od 1 stycznia {rokOd}.</span></li>}
+          {wyg ? (
+            <li><b>2027</b><span>Wygasa z końcem 2026. {typ === 'split' ? 'Dzieli się na' : typ === 'merge' ? 'Łączy się z innymi kodami w' : 'Nowy numer:'} {nastepcy.map((n, i) => <Fragment>{i > 0 && ', '}<a href={n.url}>{fmtKod(n.k)}</a></Fragment>)}. Sprawdź w <a href="/konwerter-2026-2027/">konwerterze</a>, który kod wybrać.</span></li>
+          ) : !kod?.nowy && (
+            <li><b class="n">2027</b><span>W CN 2027 bez zmian. <a href="/zmiany-cn-2027/">Zobacz, które kody się zmieniają</a>.</span></li>
+          )}
+          <li><b class="n">2028</b><span>1 stycznia 2028 wchodzi nowa wersja systemu HS (HS 2028), więc zmian kodów CN będzie więcej. Listę Komisja Europejska opublikuje jesienią 2027.</span></li>
+        </ul>
+      </section>
+
+      {pytania.length > 0 && (
+        <section id="pytania">
+          <h2>Typowe pytania</h2>
+          {pytania.map((q, i) => <details class="qa" open={i === 0}><summary>{q.p}</summary><div><p set:html={q.o} /></div></details>)}
+        </section>
+      )}
+
+      <section id="podobne">
+        <h2>Podobne kody</h2>
+        <ul class="plain">
+          {podobneKody.map(c => <li><a class="code" href={c.url}>{fmtKod(c.k)}</a><span>{krotki(c.opis, 130)}</span></li>)}
+        </ul>
+        <p style="margin-top:14px"><a href={pozycja.url}>Wszystkie kody pozycji {pozycja.k} →</a></p>
+      </section>
+
+      <section id="zrodla" class="src">
+        <p><b>Źródło:</b> {wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`}, załącznik I do rozporządzenia Rady (EWG) nr 2658/87; lista kodów i przejść: Eurostat Comext. Opis: {kod?.zr === 'robocze' ? 'tłumaczenie robocze z angielskiego' : 'GUS, opisowa wersja Nomenklatury Scalonej 2026'}. Dane o handlu: Eurostat Comext. Stan na {data(META.migawka)}.</p>
+        <p>To informacja, a nie wiążąca klasyfikacja. Przy wątpliwościach sprawdź <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a> albo poproś o WIT (cła) lub WIS (VAT, <a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka" rel="noopener">wyszukiwarka KIS</a>). <a href="/o-danych/">Skąd są dane</a>.</p>
+      </section>
+    </article>
+
+    <aside class="aside">
+      <nav class="toc" aria-label="Na tej stronie">{spis.map(([id, n]) => <a href={`#${id}`}>{n}</a>)}</nav>
+      {KONFIG.sponsor && <div class="spons"><p class="mute">Partner kodcn.pl</p></div>}
+      {KONFIG.reklamy && <div class="ad">Reklama</div>}
+    </aside>
+  </div>
+</div>
+</Uklad>

@@ -1,0 +1,75 @@
+---
+import Artykul from '../components/Artykul.astro';
+import { META, kody, wygasle, zmiany2027, typZmiany, dzialy } from '../lib/dane';
+import { fmtKod, krotki, odm, zl } from '../lib/format';
+
+const grupy = zmiany2027();
+const nowe = [...kody.values()].filter(k => k.nowy);
+const dzialyZmian = [...new Set(grupy.map(g => g.z.k.slice(0, 2)))].map(k => dzialy.get(k)!);
+const NAZWA = { split: 'podział', merge: 'połączenie', chg: 'nowy numer' };
+const R = META.handelRok;
+---
+<Artykul
+  tytul="Zmiany kodów CN od 1 stycznia 2027: nowe i wygasające kody | kodcn.pl"
+  opis={`Lista zmian w Nomenklaturze Scalonej od 1 stycznia 2027: ${nowe.length} nowych kodów CN, ${wygasle.size} wygasa. Stare i nowe kody z opisami oraz zapowiedź HS 2028.`}
+  sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Zmiany CN 2027' }]}
+  spis={[['lista', 'Lista zmian'], ['dzialy', 'Których działów dotyczą'], ['hs2028', 'HS 2028'], ['co-zrobic', 'Co zrobić']]}
+  nav="zmiany">
+  <section>
+    <h1>Zmiany kodów CN od 1 stycznia 2027</h1>
+    <p class="lead" style="margin-top:14px">Od 1 stycznia 2027 obowiązuje Nomenklatura Scalona {META.rok}. To zwykła coroczna aktualizacja: {wygasle.size} {odm(wygasle.size, ['kod wygasa', 'kody wygasają', 'kodów wygasa'])}, a w ich miejsce wchodzi {nowe.length} {odm(nowe.length, ['nowy kod', 'nowe kody', 'nowych kodów'])}. Pozostałe {(kody.size - nowe.length).toLocaleString('pl-PL')} kodów się nie zmienia.</p>
+    <dl class="keys">
+      <div><dt>Nowe kody</dt><dd class="red">{nowe.length}</dd></div>
+      <div><dt>Wygasające kody</dt><dd class="red">{wygasle.size}</dd></div>
+      <div><dt>Bez zmian</dt><dd>{(kody.size - nowe.length).toLocaleString('pl-PL')}</dd></div>
+      <div><dt>Działy ze zmianami</dt><dd>{dzialyZmian.length}</dd></div>
+    </dl>
+  </section>
+
+  <section id="lista">
+    <h2>Lista zmian</h2>
+    <p>Każdy wiersz to kod, który wygasa z końcem 2026, i kody, które go zastępują. Wartość to eksport i import Polski pod starym kodem w {R}: pokazuje, ile handlu dotyczy zmiana.</p>
+    <div class="scroll"><table class="tar stack zm">
+      <thead><tr><th>Kod do 2026</th><th>Kody od 2027</th><th>Zmiana</th><th class="n">Handel {R}</th></tr></thead>
+      <tbody class="out">
+        {grupy.map(({ z, na }) => {
+          const t = typZmiany(z);
+          const obrot = (z.handel?.e?.w ?? 0) + (z.handel?.i?.w ?? 0);
+          return (
+            <tr>
+              <td data-l="Kod do 2026"><div><a class="code" href={z.url}>{fmtKod(z.k)}</a><span class="od">{krotki(z.opis, 110)}</span></div></td>
+              <td data-l="Kody od 2027"><div>{na.map(n => <Fragment><a class="code" href={n.url}>{fmtKod(n.k)}</a><span class="od">{krotki(n.opis, 110)}</span></Fragment>)}</div></td>
+              <td data-l="Zmiana"><div><span class:list={['b', t]}>{NAZWA[t]}</span></div></td>
+              <td data-l={`Handel ${R}`} class="n"><div>{obrot ? zl(obrot * META.kurs) : '–'}</div></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table></div>
+    <p class="note">Opisy nowych kodów to na razie nasze robocze tłumaczenie z angielskiego; podmienimy je, gdy GUS opublikuje polską wersję opisową CN 2027. Źródło listy: Eurostat Comext.</p>
+  </section>
+
+  <section id="dzialy">
+    <h2>Których działów dotyczą zmiany</h2>
+    <ul class="plain">
+      {dzialyZmian.map(d => <li><a class="code" href={d.url!}>Dział {d.k}</a><span>{d.krotka}: {grupy.filter(g => g.z.k.startsWith(d.k)).map(g => fmtKod(g.z.k)).join(', ')}</span></li>)}
+    </ul>
+  </section>
+
+  <section id="hs2028">
+    <h2>Rok później: HS 2028</h2>
+    <p>Większa zmiana przyjdzie 1 stycznia 2028. Wtedy wchodzi nowa wersja Systemu Zharmonizowanego Światowej Organizacji Celnej (HS 2028), wspólnych sześciu pierwszych cyfr kodu. Unia przeniesie ją do Nomenklatury Scalonej 2028, więc zmieni się dużo więcej kodów niż w 2027.</p>
+    <p>Komisja Europejska opublikuje CN 2028 do końca października 2027. Konwerter 2027 → 2028 przygotujemy, gdy tylko Eurostat udostępni tabelę przejść.</p>
+  </section>
+
+  <section id="co-zrobic">
+    <h2>Co zrobić przed 1 stycznia 2027</h2>
+    <ol class="prose">
+      <li>Sprawdź kody z kartoteki towarów w <a href="/konwerter-2026-2027/">konwerterze</a>. Wklej całą kolumnę naraz.</li>
+      <li>Przy podziale wybierz nowy kod według opisu towaru. Pomoże strona każdego nowego kodu.</li>
+      <li>Zmień kody w programie księgowym, magazynowym i w szablonach dokumentów od 1 stycznia 2027. Zgłoszenia Intrastat i celne za styczeń 2027 wypełnia się już nowymi kodami.</li>
+      <li>Jeśli masz Wiążącą Informację Taryfową (WIT) na kod, który wygasa, sprawdź, czy nadal obowiązuje: zmiana nomenklatury może ją unieważnić.</li>
+    </ol>
+    <div class="btns" style="margin-top:16px"><a class="btn" href="/pliki/kody-cn-2027.xlsx" download>Lista kodów CN 2027 (Excel)</a><a class="btn ghost" href="/pliki/kody-cn-2027.csv" download>CSV</a></div>
+  </section>
+</Artykul>

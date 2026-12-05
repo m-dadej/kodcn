@@ -1,0 +1,29 @@
+---
+import Artykul from '../../components/Artykul.astro';
+import { kody, wygasle } from '../../lib/dane';
+const nowe = [...kody.values()].filter(k => k.nowy).length;
+---
+<Artykul tytul="Jak często zmieniają się kody CN? CN 2027 i HS 2028 | kodcn.pl" opis={`Kody CN zmieniają się co roku od 1 stycznia. W 2027: ${nowe} nowych kodów i ${wygasle.size} wygasa. Większa zmiana przyjdzie z HS 2028 od 1 stycznia 2028.`} sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Pytania', url: '/pytania/' }, { nazwa: 'Zmiany kodów CN' }]} spis={[['odpowiedz', 'Odpowiedź'], ['cykl', 'Coroczny cykl'], ['hs', 'Zmiany systemu HS'], ['co-robic', 'Co robić']]} nav="pytania" inne>
+  <section id="odpowiedz" class="prose">
+    <h1>Jak często zmieniają się kody CN?</h1>
+    <p class="lead" style="margin-top:14px">Co roku. Nowa wersja Nomenklatury Scalonej obowiązuje od 1 stycznia. Zwykle zmienia się kilkadziesiąt kodów; więcej zmian jest co kilka lat, gdy Światowa Organizacja Celna wydaje nową wersję systemu HS. Następna, HS 2028, wchodzi 1 stycznia 2028.</p>
+  </section>
+  <section id="cykl" class="prose">
+    <h2>Coroczny cykl</h2>
+    <p>Komisja Europejska co roku zmienia załącznik I do rozporządzenia Rady (EWG) nr 2658/87, w którym jest cała Nomenklatura Scalona. Rozporządzenie wykonawcze ukazuje się w Dzienniku Urzędowym UE najpóźniej do końca października i obowiązuje od 1 stycznia następnego roku.</p>
+    <p>W CN 2027 wygasa {wygasle.size} kodów, a wchodzi {nowe} nowych. Dotyczy to m.in. akumulatorów litowo-jonowych, złomu aluminium, magnesów trwałych i fundamentów turbin wiatrowych. <a href="/zmiany-cn-2027/">Pełna lista zmian CN 2027</a>.</p>
+  </section>
+  <section id="hs" class="prose">
+    <h2>Zmiany systemu HS</h2>
+    <p>Pierwsze 6 cyfr kodu CN to kod HS Światowej Organizacji Celnej. Organizacja zmienia system co kilka lat: ostatnie wersje to HS 2017 i HS 2022. Następna, HS 2028, wchodzi 1 stycznia 2028. Unia przeniesie ją do CN 2028, więc zmieni się dużo więcej kodów niż w zwykłym roku.</p>
+  </section>
+  <section id="co-robic" class="prose">
+    <h2>Co robić przy zmianie kodów</h2>
+    <ol>
+      <li>Przed 1 stycznia sprawdź kody z kartoteki towarów w <a href="/konwerter-2026-2027/">konwerterze</a>.</li>
+      <li>Przy podziale kodu wybierz nowy według opisu towaru.</li>
+      <li>Od 1 stycznia używaj nowych kodów w Intrastacie, zgłoszeniach celnych i fakturach.</li>
+      <li>Sprawdź, czy Twoja Wiążąca Informacja Taryfowa (WIT) nadal obowiązuje: zmiana nomenklatury może ją unieważnić.</li>
+    </ol>
+  </section>
+</Artykul>

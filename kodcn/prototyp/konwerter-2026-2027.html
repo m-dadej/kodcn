@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konwerter kodów CN 2026 → 2027 | kodcn.pl</title>
+<meta name="description" content="Wklej kody CN z faktur albo kartoteki i sprawdź, które zmieniają się od 1 stycznia 2027 (HS 2027). Podziały, połączenia i nowe numery.">
+<link rel="canonical" href="https://kodcn.pl/konwerter-2026-2027/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="7" height="3.4" rx="1" fill="#8fc4c6"/><rect x="2" y="8.8" width="12" height="3.4" rx="1" fill="#b9dcdd"/><rect x="2" y="14.6" width="17" height="3.4" rx="1" fill="#dff0f0"/><rect x="2" y="20.4" width="22" height="3.4" rx="1" fill="#fff"/></svg>kodcn.pl</a>
+  <div class="hs"><label class="sr" for="hq">Szukaj kodu CN</label><input id="hq" type="search" placeholder="Kod albo nazwa towaru" autocomplete="off"><div class="drop" id="hdrop" hidden><ul class="res"></ul></div></div>
+  <nav class="nav" aria-label="Główne"><a href="index.html#dzialy">Działy</a><a href="konwerter-2026-2027.html" aria-current="page">Konwerter 2026 → 2027</a><a href="pytania-kod-cn-a-pkwiu.html">Pytania</a></nav>
+</div></header>
+
+<main class="wrap" style="padding-block:28px 48px">
+  <h1>Konwerter kodów CN 2026 → 2027</h1>
+  <p class="lead" style="margin-top:12px">Wklej kody z faktur, umów albo kartoteki towarów, po jednym w wierszu. Zobaczysz, które zostają bez zmian, a które od 1 stycznia 2027 mają nowy numer albo dzielą się na kilka.</p>
+  <p class="note">Prototyp: przejścia są przykładowe. Docelowo tabela korelacji CN 2026–2027 Komisji Europejskiej.</p>
+
+  <div class="conv">
+    <div class="panel">
+      <div class="seg" role="radiogroup" aria-label="Kierunek">
+        <input type="radio" name="dir" id="d1" value="fwd" checked><label for="d1">2026 → 2027</label>
+        <input type="radio" name="dir" id="d2" value="bwd"><label for="d2">2027 → 2026</label>
+      </div>
+      <label class="t" for="cin">Twoje kody</label>
+      <textarea id="cin" spellcheck="false">9403 60 10
+8541.43.00
+33049900
+3923 21 00
+3923 29 10
+9403 90 30
+8471 30 00
+1234 56 78</textarea>
+      <p class="note" style="margin:-6px 0 0">Spacje, kropki i myślniki nie przeszkadzają. Możesz też rozdzielić kody przecinkami.</p>
+      <div class="btns">
+        <button type="button" class="btn" id="ccopy">Kopiuj wynik do Excela</button>
+        <button type="button" class="btn ghost" id="cex">Przykład</button>
+        <button type="button" class="btn ghost" id="cclr">Wyczyść</button>
+      </div>
+      <div class="ok" id="cok" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <div class="scroll"><table class="tar stack">
+        <thead><tr><th id="cha">Kod 2026</th><th id="chb">Kod 2027</th><th>Zmiana</th><th>Opis</th></tr></thead>
+        <tbody class="out" id="cout"></tbody>
+      </table></div>
+    </div>
+  </div>
+</main>
+
+<section class="band tintb"><div class="wrap">
+  <h2>Jak czytać wynik</h2>
+  <div class="defs">
+    <div><span class="b same">bez zmian</span><p>Kod i zakres towarów zostają. Nic nie musisz zmieniać.</p></div>
+    <div><span class="b chg">nowy numer</span><p>Te same towary, inny numer. Zamień kod w kartotece od 1 stycznia 2027.</p></div>
+    <div><span class="b split">podział</span><p>Jeden stary kod dzieli się na kilka. Wybierz nowy kod według opisu towaru, nie automatycznie.</p></div>
+    <div><span class="b merge">połączenie</span><p>Kilka starych kodów łączy się w jeden. Dawne rozróżnienie znika.</p></div>
+    <div><span class="b gone">kod wygasł wcześniej</span><p>Kod nie obowiązywał już w 2026. Konwerter podaje, na jaki przeszedł.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Lista kodów CN 2027 do pobrania</h2>
+    <p>Wszystkie kody CN 2027 z polskimi opisami i odpowiadającymi im kodami z 2026, w jednym pliku. Bez rejestracji, do wykorzystania w programie księgowym albo kartotece.</p>
+    <div class="btns"><span class="btn">Excel (.xlsx)</span><span class="btn ghost">CSV</span></div>
+    <p class="note">W prototypie pliki nie są jeszcze generowane.</p>
+  </div>
+  <div>
+    <h2>Skąd te dane</h2>
+    <p>Komisja Europejska co roku publikuje nową Nomenklaturę Scaloną, która obowiązuje od 1 stycznia, oraz tabelę korelacji między starymi i nowymi kodami. W 2027 zmian jest więcej niż zwykle, bo wchodzi też nowa wersja systemu HS.</p>
+    <p class="src">Wynik to informacja, a nie wiążąca klasyfikacja. Przy podziale kodu sprawdź opis w <a href="https://ext-isztar4.mf.gov.pl/">ISZTAR4</a>.</p>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div><a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="7" height="3.4" rx="1" fill="#8fc4c6"/><rect x="2" y="8.8" width="12" height="3.4" rx="1" fill="#b9dcdd"/><rect x="2" y="14.6" width="17" height="3.4" rx="1" fill="#dff0f0"/><rect x="2" y="20.4" width="22" height="3.4" rx="1" fill="#fff"/></svg>kodcn.pl</a>
+    <p style="margin-top:12px">Kody Nomenklatury Scalonej (CN) po polsku: wyszukiwarka, strona każdego kodu i konwerter 2026 → 2027. Dla księgowych, importerów i eksporterów.</p>
+    <p>To informacja, a nie wiążąca klasyfikacja. Wiążąco kod ustala urząd: WIT dla ceł, WIS dla VAT.</p></div>
+  <div><h3>Serwis</h3><ul><li><a href="index.html">Wyszukiwarka kodów</a></li><li><a href="index.html#dzialy">Działy</a></li><li><a href="konwerter-2026-2027.html">Konwerter 2026 → 2027</a></li><li><a href="pytania-kod-cn-a-pkwiu.html">Pytania o kody CN</a></li><li>Atlas Handlu: dane o handlu Polski</li></ul></div>
+  <div><h3>Źródła</h3><ul><li><a href="https://ext-isztar4.mf.gov.pl/">ISZTAR4, taryfa celna (MF)</a></li><li><a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka">Wyszukiwarka WIS (KIS)</a></li><li><a href="https://trade.ec.europa.eu/access-to-markets/pl/content/nomenklatura-scalona-0">Nomenklatura Scalona (KE)</a></li><li>Eurostat Comext: dane o handlu</li></ul></div>
+  <p class="bot">Prototyp kodcn.pl z 5 grudnia 2026. Opisy według CN 2026; liczby handlowe i przejścia 2027 są przykładowe.</p>
+</div></footer>
+
+<script src="dane.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

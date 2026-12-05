@@ -1,0 +1,24 @@
+---
+import Artykul from '../../components/Artykul.astro';
+---
+<Artykul tytul="Czy kod CN musi być na fakturze? VAT, KSeF, JPK | kodcn.pl" opis="Ustawa o VAT nie wymaga kodu CN na fakturze, ale kod bywa potrzebny przy stawce VAT, oznaczeniach GTU w JPK_VAT, Intrastacie i zgłoszeniu celnym. KSeF ma na niego pole." sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Pytania', url: '/pytania/' }, { nazwa: 'Kod CN na fakturze' }]} spis={[['odpowiedz', 'Odpowiedź'], ['kiedy', 'Kiedy kod się przydaje'], ['jak', 'Jak go zapisać']]} nav="pytania" inne>
+  <section id="odpowiedz" class="prose">
+    <h1>Czy kod CN musi być na fakturze?</h1>
+    <p class="lead" style="margin-top:14px">Zwykle nie. Ustawa o VAT nie wymienia kodu CN wśród obowiązkowych elementów faktury (art. 106e). Kod przydaje się jednak w wielu miejscach obok faktury, a struktura e-faktury w KSeF ma na niego osobne, nieobowiązkowe pole.</p>
+  </section>
+  <section id="kiedy" class="prose">
+    <h2>Kiedy kod CN się przydaje</h2>
+    <ul>
+      <li><b>Stawka VAT na towar.</b> Od 1 lipca 2020 stawki obniżone dla towarów są przypisane do kodów CN. Kod nie musi być na fakturze, ale od niego zależy, jaką stawkę wpisać.</li>
+      <li><b>Oznaczenia GTU w JPK_VAT.</b> Część grup towarów jest zdefiniowana kodami CN, np. GTU_07 obejmuje pojazdy i części samochodowe o kodach CN 8701–8708.</li>
+      <li><b>Intrastat.</b> W zgłoszeniu podaje się 8-cyfrowy kod CN każdego towaru.</li>
+      <li><b>Zgłoszenie celne.</b> W eksporcie poza UE podaje się kod CN, w imporcie 10-cyfrowy kod TARIC.</li>
+      <li><b>KSeF.</b> Struktura e-faktury ma przy pozycji pole na kod CN. Wypełnienie go jest dobrowolne, ale ułatwia odbiorcy księgowanie.</li>
+    </ul>
+  </section>
+  <section id="jak" class="prose">
+    <h2>Jak zapisać kod CN</h2>
+    <p>Pełny kod ma 8 cyfr. Urzędowo zapisuje się go ze spacjami (9403 60 10), w programach zwykle bez nich (94036010); oba zapisy oznaczają to samo. Nie skracaj kodu do 4 albo 6 cyfr, jeśli chodzi o stawkę VAT albo Intrastat.</p>
+    <p>Kody zmieniają się od 1 stycznia każdego roku. Jeśli trzymasz je w kartotece towarów, sprawdź je w <a href="/konwerter-2026-2027/">konwerterze 2026 → 2027</a>.</p>
+  </section>
+</Artykul>

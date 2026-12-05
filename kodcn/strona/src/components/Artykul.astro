@@ -1,0 +1,46 @@
+---
+// Układ strony z treścią (pytania, opisy): okruszki, treść, spis na marginesie, inne pytania na końcu.
+import Uklad from '../layouts/Uklad.astro';
+import Okruszki from './Okruszki.astro';
+import { okruszkiLD, graf } from '../lib/schema';
+import { META } from '../lib/dane';
+import { data } from '../lib/format';
+
+interface Props {
+  tytul: string;
+  opis: string;
+  sciezka: { nazwa: string; url?: string }[];
+  spis?: [string, string][];
+  nav?: 'pytania' | 'zmiany';
+  inne?: boolean;
+}
+const { tytul, opis, sciezka, spis = [], nav, inne = false } = Astro.props;
+const PYTANIA = [
+  ['/pytania/kod-cn-a-pkwiu/', 'Kod CN a PKWiU: czym się różnią?'],
+  ['/pytania/kod-cn-na-fakturze/', 'Czy kod CN musi być na fakturze?'],
+  ['/pytania/kod-cn-hs-taric/', 'Czym różni się kod CN od HS i TARIC?'],
+  ['/pytania/zmiany-kodow-cn/', 'Jak często zmieniają się kody CN?'],
+  ['/pytania/jak-znalezc-kod-cn/', 'Jak znaleźć kod CN towaru?'],
+  ['/pytania/kto-ustala-kod-cn/', 'Kto wiążąco ustala kod towaru?'],
+].filter(([u]) => u !== Astro.url.pathname);
+---
+<Uklad tytul={tytul} opis={opis} nav={nav} jsonld={graf(okruszkiLD(sciezka))}>
+<div class="wrap">
+  <Okruszki sciezka={sciezka} />
+  <div class:list={['page', { full: !spis.length }]}>
+    <article class="main">
+      <slot />
+      {inne && (
+        <section>
+          <h2>Inne pytania o kody CN</h2>
+          <ul class="plain">{PYTANIA.map(([u, p]) => <li><span class="mute">Pytanie</span><a href={u}>{p}</a></li>)}</ul>
+        </section>
+      )}
+      <section class="src">
+        <p>Aktualizacja: {data(META.migawka)}. To informacja ogólna, a nie porada podatkowa ani wiążąca klasyfikacja.</p>
+      </section>
+    </article>
+    {spis.length > 0 && <aside class="aside"><nav class="toc" aria-label="Na tej stronie">{spis.map(([id, n]) => <a href={`#${id}`}>{n}</a>)}</nav></aside>}
+  </div>
+</div>
+</Uklad>

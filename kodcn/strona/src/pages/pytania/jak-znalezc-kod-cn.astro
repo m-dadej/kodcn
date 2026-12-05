@@ -1,0 +1,33 @@
+---
+import Artykul from '../../components/Artykul.astro';
+---
+<Artykul tytul="Jak znaleźć kod CN towaru? Krok po kroku | kodcn.pl" opis="Jak ustalić kod CN towaru: szukanie po nazwie, materiał i przeznaczenie, wyłączenia w opisach, ogólne reguły interpretacji i bazy WIT oraz WIS." sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Pytania', url: '/pytania/' }, { nazwa: 'Jak znaleźć kod CN' }]} spis={[['odpowiedz', 'Odpowiedź'], ['kroki', 'Krok po kroku'], ['reguly', 'Reguły interpretacji'], ['pomoc', 'Gdzie szukać pomocy']]} nav="pytania" inne>
+  <section id="odpowiedz" class="prose">
+    <h1>Jak znaleźć kod CN towaru?</h1>
+    <p class="lead" style="margin-top:14px">Zacznij od wyszukiwarki: wpisz nazwę towaru albo zwykłe słowo z faktury. Potem sprawdź, czy opis kodu pasuje do materiału i przeznaczenia towaru, i przeczytaj wyłączenia „z wył. …”. Przy wątpliwościach pomogą ogólne reguły interpretacji i bazy wiążących decyzji.</p>
+    <p><a class="btn" href="/">Szukaj kodu</a></p>
+  </section>
+  <section id="kroki" class="prose">
+    <h2>Krok po kroku</h2>
+    <ol>
+      <li><b>Nazwij towar dokładnie.</b> Z czego jest zrobiony, do czego służy, czy jest gotowym wyrobem, częścią, czy surowcem.</li>
+      <li><b>Znajdź dział.</b> Nomenklatura idzie od surowców do wyrobów: zwierzęta i rośliny na początku, maszyny, pojazdy i meble na końcu. Często decyduje materiał (np. dział 39 tworzywa, 73 wyroby ze stali), a dla wyrobów gotowych przeznaczenie (np. 84 maszyny, 94 meble).</li>
+      <li><b>Wybierz pozycję i podpozycję.</b> Na stronie pozycji widzisz wszystkie kody naraz. Opisy są samodzielne, więc nie trzeba czytać nadrzędnych poziomów.</li>
+      <li><b>Przeczytaj wyłączenia.</b> Dopisek „(z wył. …)” mówi, czego kod nie obejmuje. To najczęstsza przyczyna pomyłek.</li>
+      <li><b>Sprawdź jednostkę i dane.</b> Jednostka uzupełniająca i średnia cena za kg na stronie kodu pomagają ocenić, czy to właściwy kod.</li>
+    </ol>
+  </section>
+  <section id="reguly" class="prose">
+    <h2>Ogólne reguły interpretacji</h2>
+    <p>Nomenklatura Scalona ma sześć ogólnych reguł interpretacji (ORI). O klasyfikacji decyduje przede wszystkim brzmienie pozycji oraz uwagi do sekcji i działów (reguła 1). Pozostałe reguły rozstrzygają m.in., jak klasyfikować wyroby niekompletne, mieszaniny i zestawy oraz co zrobić, gdy towar pasuje do kilku pozycji. Pełny tekst jest we wstępie do Nomenklatury Scalonej.</p>
+  </section>
+  <section id="pomoc" class="prose">
+    <h2>Gdzie szukać pomocy</h2>
+    <ul>
+      <li><a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>: taryfa celna z polskimi opisami, uwagami i środkami.</li>
+      <li><a href="https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp?Lang=pl" rel="noopener">Baza EBTI</a>: Wiążące Informacje Taryfowe wydane w całej Unii; można szukać po opisie towaru.</li>
+      <li><a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka" rel="noopener">Wyszukiwarka WIS</a>: decyzje Krajowej Informacji Skarbowej o stawkach VAT, z kodami CN.</li>
+      <li>Wiążąco kod ustala urząd: <a href="/pytania/kto-ustala-kod-cn/">WIT albo WIS</a>.</li>
+    </ul>
+  </section>
+</Artykul>

@@ -1,0 +1,99 @@
+---
+// Ramka z danymi o handlu Polski dla kodu: eksport i import w ostatnim roku, 3 główne kraje, cena za kg.
+import { KONFIG } from '../config';
+import { META, kraj, wygasle, slug, type Kod, type Wygasly, type Strumien } from '../lib/dane';
+import { fmtKod, zl, udzial, zmianaRR, zlKg, masa, liczba, liczba1 } from '../lib/format';
+
+interface Props { k: Kod | Wygasly }
+const { k } = Astro.props;
+const R = META.handelRok;
+const pln = (eur: number) => eur * META.kurs;
+
+// Nowy kod 2027 nie ma jeszcze danych: pokazujemy kod 2026, z którego powstał.
+const poprzednie = k.typ === 'kod' && k.nowy ? k.poprzednie.map(c => wygasle.get(c)).filter((w): w is Wygasly => !!w) : [];
+const zrodlo = k.handel ? k : poprzednie.length === 1 ? poprzednie[0] : null;
+const h = zrodlo?.handel;
+
+// „1,5 raza”, ale „2 razy” i „11 razy”.
+function razy(r: number): string {
+  const z = r >= 10 ? Math.round(r) : Math.round(r * 10) / 10;
+  return Number.isInteger(z) ? `${liczba(z)} razy` : `${liczba1(z)} raza`;
+}
+function zdanie(): string {
+  const e = h?.e?.w ?? 0, i = h?.i?.w ?? 0;
+  if (e && i) {
+    const r = e / i;
+    if (r >= 1.5) return `Polska sprzedaje za granicę ${razy(r)} więcej, niż kupuje.`;
+    if (r <= 1 / 1.5) return `Polska kupuje za granicą ${razy(1 / r)} więcej, niż sprzedaje.`;
+    return 'Eksport i import mają podobną wartość.';
+  }
+  if (e) return `W danych za ${R} jest tylko eksport.`;
+  if (i) return `W danych za ${R} jest tylko import.`;
+  return '';
+}
+const aktualizacja = META.comext.replace(/^(\d\d)\/(\d\d)\/(\d\d).*/, '$1.$2.20$3');
+
+function strumien(s: Strumien | undefined) {
+  if (!s) return null;
+  const zmiana = s.wp ? zmianaRR(s.w, s.wp) : null;
+  return {
+    wartosc: zl(pln(s.w)),
+    zmiana,
+    top: s.top.map(([c, v]) => ({ kraj: kraj(c), udzial: v / s.w })),
+    kg: s.kg ? { cena: zlKg(pln(s.w), s.kg), masa: masa(s.kg) } : null,
+  };
+}
+const kolumny = [{ nazwa: 'Eksport', s: strumien(h?.e) }, { nazwa: 'Import', s: strumien(h?.i) }];
+const tekstZdania = zdanie();
+const atlas = KONFIG.atlas.wlaczony ? KONFIG.atlas.url(k.k, slug(k.k)) : null;
+---
+<div class="data">
+  {zrodlo && h ? (
+    <Fragment>
+      <h2>{zrodlo === k ? `Polska i ten kod w ${R}` : `Polska i kod ${fmtKod(zrodlo.k)} w ${R}`}</h2>
+      {zrodlo !== k && <p style="margin:0 0 6px">Kod {fmtKod(k.k)} obowiązuje od 2027, więc nie ma jeszcze danych. Liczby dotyczą kodu <a href={zrodlo.url}>{fmtKod(zrodlo.k)}</a>, z którego powstał. Ten kod obejmował też towary, które od 2027 mają inny kod.</p>}
+      {tekstZdania && <p class="mute" style="margin:0">{tekstZdania}</p>}
+      <div class="dgrid">
+        {kolumny.map(({ nazwa, s }) => (
+          <div>
+            <div class="mute">{nazwa}</div>
+            {s ? (
+              <Fragment>
+                <div class="fig1">{s.wartosc}{s.zmiana?.tekst && <small class={s.zmiana.klasa}>{s.zmiana.tekst}</small>}</div>
+                {s.top.length > 0 && (
+                  <ul class="bars" aria-label={`Główne kraje: ${nazwa.toLowerCase()}`}>
+                    {s.top.map(t => <li><span>{t.kraj}</span><i style={`width:${Math.max(1, Math.round(t.udzial * 100))}%`}></i><span>{udzial(t.udzial)}</span></li>)}
+                  </ul>
+                )}
+                {s.kg && <div class="kg">Średnio <b>{s.kg.cena}</b>, razem {s.kg.masa}</div>}
+              </Fragment>
+            ) : <div class="fig0">brak w danych</div>}
+          </div>
+        ))}
+      </div>
+      {atlas && <div class="atl"><span>Dane miesięczne, wszystkie kraje i ceny w czasie</span><a class="btn" href={atlas}>Pełne dane w Atlasie Handlu →</a></div>}
+      <p class="note">Eurostat Comext, rok {R}, stan na {aktualizacja}. W złotych po średnim kursie NBP z {R} r. (1 EUR = {String(META.kurs).replace('.', ',')} zł). Udział kraju to część wartości eksportu albo importu. Cena za kg to wartość podzielona przez masę netto.</p>
+    </Fragment>
+  ) : poprzednie.length > 1 ? (
+    <Fragment>
+      <h2>Handel Polski: kody, z których powstał</h2>
+      <p style="margin:0">Kod {fmtKod(k.k)} obowiązuje od 2027 i nie ma jeszcze danych. Powstał z {poprzednie.length} kodów 2026. Każdy z nich obejmował też towary, które od 2027 mają inny kod.</p>
+      <div class="scroll"><table class="tar">
+        <thead><tr><th>Kod 2026</th><th class="n">Eksport {R}</th><th class="n">Import {R}</th></tr></thead>
+        <tbody>
+          {poprzednie.map(p => (
+            <tr><td class="code"><a href={p.url}>{fmtKod(p.k)}</a></td>
+              <td class="n">{p.handel?.e ? zl(pln(p.handel.e.w)) : '–'}</td>
+              <td class="n">{p.handel?.i ? zl(pln(p.handel.i.w)) : '–'}</td></tr>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="note">Eurostat Comext, rok {R}, stan na {aktualizacja}. W złotych po średnim kursie NBP z {R} r.</p>
+    </Fragment>
+  ) : (
+    <Fragment>
+      <h2>Polska i ten kod w {R}</h2>
+      <p style="margin:0">W danych Eurostatu za {R} nie ma eksportu ani importu Polski pod tym kodem. Handel mógł nie wystąpić albo dane są poufne.</p>
+    </Fragment>
+  )}
+</div>

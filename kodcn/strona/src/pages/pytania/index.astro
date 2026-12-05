@@ -1,0 +1,19 @@
+---
+import Artykul from '../../components/Artykul.astro';
+const PYTANIA = [
+  ['/pytania/kod-cn-a-pkwiu/', 'Kod CN a PKWiU: czym się różnią?', 'Dwie różne klasyfikacje: unijna dla towarów i polska dla wyrobów i usług.'],
+  ['/pytania/kod-cn-na-fakturze/', 'Czy kod CN musi być na fakturze?', 'Kiedy kod jest potrzebny: VAT, JPK, Intrastat, cło, KSeF.'],
+  ['/pytania/kod-cn-hs-taric/', 'Czym różni się kod CN od HS i TARIC?', '6, 8 i 10 cyfr: który kod do czego.'],
+  ['/pytania/zmiany-kodow-cn/', 'Jak często zmieniają się kody CN?', 'Co roku od 1 stycznia; większe zmiany przy nowym HS, następna w 2028.'],
+  ['/pytania/jak-znalezc-kod-cn/', 'Jak znaleźć kod CN towaru?', 'Krok po kroku: materiał, przeznaczenie, wyłączenia i reguły interpretacji.'],
+  ['/pytania/kto-ustala-kod-cn/', 'Kto wiążąco ustala kod towaru?', 'WIT dla ceł, WIS dla VAT i co to oznacza w praktyce.'],
+];
+---
+<Artykul tytul="Pytania o kody CN: PKWiU, faktura, HS, TARIC, zmiany | kodcn.pl" opis="Odpowiedzi na typowe pytania o kody CN: różnica z PKWiU, kod na fakturze, HS i TARIC, zmiany kodów, jak znaleźć kod i kto ustala go wiążąco." sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Pytania' }]} nav="pytania">
+  <section>
+    <h1>Pytania o kody CN</h1>
+    <ul class="heads">
+      {PYTANIA.map(([u, p, o], i) => <li><span class="code">{i + 1}</span><div><h3><a href={u}>{p}</a></h3><p>{o}</p></div><span></span></li>)}
+    </ul>
+  </section>
+</Artykul>

@@ -1,0 +1,76 @@
+---
+import Uklad from '../layouts/Uklad.astro';
+import { META, kody, wygasle } from '../lib/dane';
+import { data } from '../lib/format';
+const nowe = [...kody.values()].filter(k => k.nowy).length;
+---
+<Uklad tytul="Konwerter kodów CN 2026 → 2027 i z powrotem | kodcn.pl" opis={`Wklej kody CN z faktur albo kartoteki i sprawdź, czy od 1 stycznia 2027 się zmieniają. ${nowe} nowych kodów, ${wygasle.size} wygasa. Działa też dla starszych kodów.`} nav="konwerter">
+<main class="wrap" style="padding-block:28px 48px">
+  <h1>Konwerter kodów CN 2026 → 2027</h1>
+  <p class="lead" style="margin-top:12px">Wklej kody z faktur, umów albo kartoteki towarów, po jednym w wierszu. Zobaczysz, które zostają bez zmian, a które od 1 stycznia 2027 dzielą się na kilka albo mają nowy numer.</p>
+  <p class="note">Tabela przejść: Eurostat Comext (CN8-PRED-SUCC), stan na {data(META.migawka)}. Rozpoznaje też kody, które wygasły wcześniej, np. z 2022.</p>
+
+  <div class="conv">
+    <div class="panel">
+      <fieldset class="seg">
+        <legend class="sr">Kierunek</legend>
+        <input type="radio" name="dir" id="d1" value="fwd" checked><label for="d1">2026 → 2027</label>
+        <input type="radio" name="dir" id="d2" value="bwd"><label for="d2">2027 → 2026</label>
+      </fieldset>
+      <label class="t" for="cin">Twoje kody</label>
+      <textarea id="cin" spellcheck="false">8507 60 00
+9403.60.10
+0201 30 00
+7602 00 19
+0702 00 00
+8541 40 90
+8471 30 00 00
+1234 56 78</textarea>
+      <p class="note" style="margin:-6px 0 0">Spacje, kropki i myślniki nie przeszkadzają. Możesz też rozdzielić kody przecinkami. Kod TARIC (10 cyfr) też zadziała.</p>
+      <div class="btns">
+        <button type="button" class="btn" id="ccopy">Kopiuj wynik do Excela</button>
+        <button type="button" class="btn ghost" id="cex">Przykład</button>
+        <button type="button" class="btn ghost" id="cclr">Wyczyść</button>
+      </div>
+      <div class="ok" id="cok" aria-live="polite"></div>
+    </div>
+
+    <div>
+      <div class="sum" id="sum" aria-live="polite"></div>
+      <div class="scroll"><table class="tar stack">
+        <thead><tr><th id="cha">Kod 2026</th><th id="chb">Kod 2027</th><th>Zmiana</th><th>Opis</th></tr></thead>
+        <tbody class="out" id="cout"></tbody>
+      </table></div>
+    </div>
+  </div>
+</main>
+
+<section class="band tintb"><div class="wrap">
+  <h2>Jak czytać wynik</h2>
+  <div class="defs">
+    <div><span class="b same">bez zmian</span><p>Kod i zakres towarów zostają. Nic nie musisz zmieniać.</p></div>
+    <div><span class="b split">podział</span><p>Jeden stary kod dzieli się na kilka. Wybierz nowy kod według opisu towaru, nie automatycznie.</p></div>
+    <div><span class="b merge">połączenie</span><p>Kilka starych kodów (albo ich części) łączy się w jeden.</p></div>
+    <div><span class="b chg">nowy numer</span><p>Te same towary, inny numer. Zamień kod w kartotece od 1 stycznia 2027.</p></div>
+    <div><span class="b gone">wygasł wcześniej</span><p>Kod nie obowiązywał już w 2026. Konwerter podaje, jakie kody odpowiadają mu dziś.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Lista kodów CN 2027 do pobrania</h2>
+    <p>Wszystkie kody CN 2027 z polskimi opisami i odpowiadającymi im kodami z 2026, w jednym pliku. Bez rejestracji, do programu księgowego albo kartoteki.</p>
+    <div class="btns"><a class="btn" href="/pliki/kody-cn-2027.xlsx" download>Excel (.xlsx)</a><a class="btn ghost" href="/pliki/kody-cn-2027.csv" download>CSV</a></div>
+  </div>
+  <div>
+    <h2>Skąd te dane</h2>
+    <p>Komisja Europejska co roku, najpóźniej do końca października, publikuje nową Nomenklaturę Scaloną, która obowiązuje od 1 stycznia. Eurostat prowadzi tabelę przejść między kodami z kolejnych lat; z niej korzysta konwerter.</p>
+    <p class="src">Wynik to informacja, a nie wiążąca klasyfikacja. Przy podziale kodu sprawdź opis w <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>. <a href="/zmiany-cn-2027/">Wszystkie zmiany CN 2027</a>.</p>
+  </div>
+</div></section>
+</Uklad>
+
+<script>
+  import { uruchomKonwerter } from '../scripts/konwerter';
+  uruchomKonwerter();
+</script>

@@ -1,0 +1,45 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Artykul from '../components/Artykul.astro';
+import { META, kody } from '../lib/dane';
+import { data, liczba1 } from '../lib/format';
+
+const rozmiar = (plik: string) => {
+  try { return `${liczba1(fs.statSync(path.resolve(process.cwd(), 'public/pliki', plik)).size / 1024 / 1024)} MB`; } catch { return ''; }
+};
+const nowe = [...kody.values()].filter(k => k.nowy).length;
+---
+<Artykul
+  tytul="Lista kodów CN 2027 do pobrania (Excel, CSV) z polskimi opisami | kodcn.pl"
+  opis={`Pobierz wszystkie ${kody.size.toLocaleString('pl-PL')} kodów Nomenklatury Scalonej 2027 z polskimi opisami, jednostkami uzupełniającymi i kodami z 2026. Excel i CSV, bez rejestracji.`}
+  sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Lista kodów CN 2027' }]}>
+  <section>
+    <h1>Lista kodów CN 2027 do pobrania</h1>
+    <p class="lead" style="margin-top:14px">Wszystkie {kody.size.toLocaleString('pl-PL')} kodów Nomenklatury Scalonej {META.rok} w jednym pliku: z polskimi opisami, jednostką uzupełniającą i informacją, które kody zmieniają się od 1 stycznia 2027. Bez rejestracji.</p>
+    <div class="btns" style="margin-top:20px">
+      <a class="btn" href="/pliki/kody-cn-2027.xlsx" download>Excel (.xlsx, {rozmiar('kody-cn-2027.xlsx')})</a>
+      <a class="btn ghost" href="/pliki/kody-cn-2027.csv" download>CSV ({rozmiar('kody-cn-2027.csv')})</a>
+    </div>
+    <p class="note">Stan na {data(META.migawka)}. CSV: separator średnik, kodowanie UTF-8, otwiera się w Excelu z polskimi znakami.</p>
+  </section>
+  <section>
+    <h2>Co jest w pliku</h2>
+    <div class="scroll"><table class="tar">
+      <thead><tr><th>Kolumna</th><th>Zawartość</th></tr></thead>
+      <tbody>
+        <tr><td><b>Kod CN 2027</b></td><td>8 cyfr w zapisie urzędowym ze spacjami, np. 9403 60 10</td></tr>
+        <tr><td><b>Opis</b></td><td>Polski opis samodzielny (GUS), czytelny bez nadrzędnych pozycji</td></tr>
+        <tr><td><b>Jednostka uzupełniająca</b></td><td>Np. p/st (sztuki), l, m²; puste, gdy wystarcza masa netto</td></tr>
+        <tr><td><b>Zmiana w 2027</b></td><td>„bez zmian” albo „nowy kod” ({nowe} kodów, które wchodzą od 1 stycznia 2027)</td></tr>
+        <tr><td><b>Kody CN 2026</b></td><td>Ten sam kod albo, dla nowych kodów, kody z 2026, z których powstały</td></tr>
+        <tr><td><b>Źródło opisu</b></td><td>„GUS 2026” albo „tłumaczenie robocze” (nowe kody, do czasu publikacji tekstu urzędowego)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Źródła i zasady użycia</h2>
+    <p>Lista kodów i jednostek: Eurostat Comext. Opisy: GUS, opisowa wersja Nomenklatury Scalonej 2026. Plik możesz wykorzystać w programie księgowym, kartotece albo sklepie; podaj źródło: „kodcn.pl na podstawie danych Eurostatu i GUS”.</p>
+    <p>Wiążący jest tekst Nomenklatury Scalonej opublikowany w Dzienniku Urzędowym UE. Szczegóły: <a href="/o-danych/">skąd są dane</a>.</p>
+  </section>
+</Artykul>

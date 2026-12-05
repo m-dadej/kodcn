@@ -1,0 +1,30 @@
+---
+import Artykul from '../../components/Artykul.astro';
+---
+<Artykul tytul="Kto wiążąco ustala kod CN towaru? WIT i WIS | kodcn.pl" opis="Wiążąco kod towaru ustala urząd: dla ceł organy celne w Wiążącej Informacji Taryfowej (WIT), dla VAT Dyrektor KIS w Wiążącej Informacji Stawkowej (WIS)." sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Pytania', url: '/pytania/' }, { nazwa: 'Kto ustala kod CN' }]} spis={[['odpowiedz', 'Odpowiedź'], ['wit', 'WIT: cła'], ['wis', 'WIS: VAT'], ['kodcn', 'A kodcn.pl?']]} nav="pytania" inne>
+  <section id="odpowiedz" class="prose">
+    <h1>Kto wiążąco ustala kod towaru?</h1>
+    <p class="lead" style="margin-top:14px">Za kod w swoich dokumentach odpowiada sam przedsiębiorca. Jeśli chce mieć pewność, może poprosić urząd o decyzję: dla ceł organy celne wydają Wiążącą Informację Taryfową (WIT), dla VAT Dyrektor Krajowej Informacji Skarbowej wydaje Wiążącą Informację Stawkową (WIS).</p>
+  </section>
+  <section id="wit" class="prose">
+    <h2>WIT: Wiążąca Informacja Taryfowa</h2>
+    <ul>
+      <li>Dotyczy klasyfikacji towaru do celów celnych (kod CN, TARIC).</li>
+      <li>Obowiązuje w całej Unii Europejskiej przez 3 lata, wiąże urzędy i jej posiadacza.</li>
+      <li>Traci ważność m.in. wtedy, gdy zmiana nomenklatury sprawia, że przestaje być zgodna z przepisami, dlatego przy zmianie kodów warto ją sprawdzić.</li>
+      <li>Wydane decyzje można przeszukać w <a href="https://ec.europa.eu/taxation_customs/dds2/ebti/ebti_consultation.jsp?Lang=pl" rel="noopener">bazie EBTI</a>.</li>
+    </ul>
+  </section>
+  <section id="wis" class="prose">
+    <h2>WIS: Wiążąca Informacja Stawkowa</h2>
+    <ul>
+      <li>Dotyczy stawki VAT: urząd klasyfikuje towar (według CN) albo usługę (według PKWiU) i podaje stawkę.</li>
+      <li>Wydaje ją Dyrektor Krajowej Informacji Skarbowej.</li>
+      <li>Wydane decyzje są w <a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka" rel="noopener">wyszukiwarce WIS</a>; to dobre źródło przykładów klasyfikacji podobnych towarów.</li>
+    </ul>
+  </section>
+  <section id="kodcn" class="prose">
+    <h2>A kodcn.pl?</h2>
+    <p>kodcn.pl pomaga znaleźć kod i pokazuje oficjalne opisy, ale nie wydaje decyzji. Informacje tutaj nie są wiążącą klasyfikacją. Przy wątpliwościach sprawdź <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>, bazy decyzji albo złóż wniosek o WIT lub WIS.</p>
+  </section>
+</Artykul>

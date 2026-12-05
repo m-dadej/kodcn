@@ -1,0 +1,37 @@
+kod;opis
+02013010;Polędwica, antrykot, łata, rostbef i krzyżowa (tenderloin, rib steak, flank steak, sirloin, rump steak) z bydła, bez kości, świeże lub schłodzone
+02013090;Mięso z bydła bez kości, świeże lub schłodzone (z wył. polędwicy, antrykotu, łaty, rostbefu i krzyżowej)
+39076110;Poli(tereftalan etylenu) w postaci płatków, o liczbie lepkościowej >= 78 ml/g
+39076190;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej >= 78 ml/g (z wył. w postaci płatków)
+39076910;Poli(tereftalan etylenu) w postaci płatków, o liczbie lepkościowej < 78 ml/g
+39076990;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej < 78 ml/g (z wył. w postaci płatków)
+44014920;Kora, nieaglomerowana
+44014930;Drewniane odpady produkcyjne, ścinki, skrawki i pozostałości, nieaglomerowane (z wył. trocin i kory)
+44039110;Kłody tartaczne z dębu (Quercus spp.), nawet pozbawione kory lub bieli, lub zgrubnie obrobione
+44039190;"Drewno z dębu (Quercus spp.), surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. kłód tartacznych, zgrubnie przyciętego drewna na laski, parasolki, trzonki narzędzi itp.; drewna w postaci podkładów kolejowych, drewna ciętego na deski lub belki itp.; malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)"
+44039310;Kłody tartaczne z buku (Fagus spp.), których najmniejszy wymiar przekroju poprzecznego wynosi >= 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione
+44039390;"Drewno z buku (Fagus spp.), surowe, którego najmniejszy wymiar przekroju poprzecznego wynosi >= 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. kłód tartacznych, drewna w postaci podkładów kolejowych, drewna ciętego na deski lub belki itp.; drewna malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)"
+72044111;Wióry z toczenia, wiórkowania, dłutowania, frezowania, piłowania i pilnikowania, z żeliwa lub stali, nawet w wiązkach, zawierające łącznie >= 5 % masy neodymu lub prazeodymu (z wył. wiórów z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali)
+72044119;Wióry z toczenia, wiórkowania, dłutowania, frezowania, piłowania i pilnikowania, z żeliwa lub stali, nawet w wiązkach (z wył. wiórów z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali oraz zawierających łącznie >= 5 % masy neodymu lub prazeodymu)
+73089053;Rurowe stalowe fundamenty jednopalowe (monopile) do turbin wiatrowych i ich sekcje
+73089058;Konstrukcje i części konstrukcji, z żeliwa lub stali, wyłącznie lub zasadniczo z arkusza, gdzie indziej niesklasyfikowane
+76020020;Odpady produkcyjne i złom produkcyjny z aluminium
+76020030;Złom z używanych aluminiowych puszek po napojach
+76020040;Złom z używanych aluminiowych kół (felg)
+76020050;Rozdrobnione (strzępione) odpady i złom aluminium, zawierające >= 95 % masy aluminium i <= 1,5 % masy krzemu we frakcji aluminiowej
+76020060;Rozdrobnione (strzępione) odpady i złom aluminium (z wył. zawierających >= 95 % masy aluminium i <= 1,5 % masy krzemu we frakcji aluminiowej)
+76020070;Odpady i złom aluminium, zawierające <= 1,5 % masy krzemu we frakcji aluminiowej (z wył. odpadów produkcyjnych, puszek po napojach, kół oraz odpadów rozdrobnionych)
+76020080;Odpady i złom aluminium, zawierające > 1,5 % masy krzemu we frakcji aluminiowej (z wył. odpadów produkcyjnych, puszek po napojach, kół oraz odpadów rozdrobnionych)
+85030030;Zespoły gondoli turbin wiatrowych
+85030092;Części nadające się wyłącznie lub głównie do silników elektrycznych i prądnic, zespołów prądotwórczych oraz przetwornic jednotwornikowych, gdzie indziej niesklasyfikowane, z żeliwa lub staliwa
+85030097;Części nadające się wyłącznie lub głównie do silników elektrycznych i prądnic, zespołów prądotwórczych oraz przetwornic jednotwornikowych, gdzie indziej niesklasyfikowane (z wył. części z żeliwa lub staliwa)
+85051120;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu, zawierające łącznie >= 5 % masy neodymu lub prazeodymu (z wył. uchwytów, zacisków i podobnych urządzeń przytrzymujących)
+85051130;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu, zawierające >= 5 % masy samaru (z wył. uchwytów, zacisków i podobnych urządzeń przytrzymujących)
+85051180;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu (z wył. zawierających łącznie >= 5 % masy neodymu lub prazeodymu albo >= 5 % masy samaru oraz uchwytów, zacisków i podobnych urządzeń przytrzymujących)
+85076010;Pojedyncze ogniwa akumulatorów litowo-jonowych, niepołączone, bez dodatkowej obudowy, elektroniki ani elementów pomocniczych wymienionych w uwadze 3 do działu 85 (z wył. zużytych)
+85076090;Akumulatory litowo-jonowe (z wył. zużytych oraz niepołączonych pojedynczych ogniw bez dodatkowej obudowy, elektroniki ani elementów pomocniczych wymienionych w uwadze 3 do działu 85)
+85499910;Odpady i złom magnesów trwałych lub rozmagnesowanych magnesów trwałych oraz ich części, zawierające łącznie >= 5 % masy neodymu, prazeodymu lub samaru
+85499920;Odpady i złom wirników i części wirników z magnesami trwałymi lub rozmagnesowanymi magnesami trwałymi, zawierającymi łącznie >= 5 % masy neodymu, prazeodymu lub samaru
+85499930;Odpady i złom napędów dysków twardych
+85499990;Odpady i złom elektryczne i elektroniczne, gdzie indziej niesklasyfikowane
+854390;Części maszyn i urządzeń elektrycznych, mających indywidualne funkcje, gdzie indziej w dziale 85 niesklasyfikowane

@@ -1,0 +1,87 @@
+---
+import '../style/global.css';
+import Logo from '../components/Logo.astro';
+import { KONFIG } from '../config';
+import { META } from '../lib/dane';
+import { data } from '../lib/format';
+
+interface Props {
+  tytul: string;
+  opis: string;
+  noindex?: boolean;
+  jsonld?: object;
+  /** Na stronie głównej wyszukiwarka jest w treści, więc w nagłówku jej nie ma. */
+  szukajWNaglowku?: boolean;
+  nav?: 'konwerter' | 'pytania' | 'zmiany';
+}
+const { tytul, opis, noindex = false, jsonld, szukajWNaglowku = true, nav } = Astro.props;
+const kanoniczny = new URL(Astro.url.pathname, KONFIG.domena).href;
+const biezacy = (n: Props['nav']) => (nav === n ? 'page' : undefined);
+---
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{tytul}</title>
+<meta name="description" content={opis}>
+<link rel="canonical" href={kanoniczny}>
+{noindex && <meta name="robots" content="noindex, follow">}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonty/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonty/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b5d63">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kodcn.pl">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content={tytul}>
+<meta property="og:description" content={opis}>
+<meta property="og:url" content={kanoniczny}>
+{jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><Logo />kodcn.pl</a>
+  {szukajWNaglowku && (
+    <div class="hs" role="search">
+      <label class="sr" for="hq">Szukaj kodu CN</label>
+      <input id="hq" type="search" placeholder="Kod albo nazwa towaru" autocomplete="off" aria-controls="hres" aria-expanded="false">
+      <div class="drop" id="hdrop" hidden><ul class="res" id="hres" aria-live="polite"></ul></div>
+    </div>
+  )}
+  <nav class="nav" aria-label="Główne">
+    <a href="/#dzialy">Działy</a>
+    <a href="/konwerter-2026-2027/" aria-current={biezacy('konwerter')}>Konwerter 2026 → 2027</a>
+    <a href="/zmiany-cn-2027/" aria-current={biezacy('zmiany')}>Zmiany 2027</a>
+    <a href="/pytania/" aria-current={biezacy('pytania')}>Pytania</a>
+  </nav>
+</div></header>
+
+<div id="tresc"><slot /></div>
+
+<footer class="foot"><div class="wrap">
+  <div><a class="logo" href="/"><Logo />kodcn.pl</a>
+    <p style="margin-top:12px">Kody Nomenklatury Scalonej (CN) po polsku: wyszukiwarka, strona każdego kodu, konwerter 2026 → 2027 i dane o handlu Polski. Dla księgowych, importerów i eksporterów.</p>
+    <p>To informacja, a nie wiążąca klasyfikacja. Wiążąco kod ustala urząd: WIT dla ceł, WIS dla VAT.</p></div>
+  <div><h2>Serwis</h2><ul>
+    <li><a href="/">Wyszukiwarka kodów</a></li>
+    <li><a href="/#dzialy">Działy</a></li>
+    <li><a href="/konwerter-2026-2027/">Konwerter 2026 → 2027</a></li>
+    <li><a href="/zmiany-cn-2027/">Zmiany w CN 2027</a></li>
+    <li><a href="/lista-kodow-cn-2027/">Lista kodów CN 2027 (Excel, CSV)</a></li>
+    <li><a href="/pytania/">Pytania o kody CN</a></li>
+    <li><a href="/o-danych/">Skąd są dane</a></li>
+  </ul></div>
+  <div><h2>Źródła</h2><ul>
+    <li><a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4, taryfa celna (MF)</a></li>
+    <li><a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka" rel="noopener">Wyszukiwarka WIS (KIS)</a></li>
+    <li><a href="https://ec.europa.eu/eurostat/web/international-trade-in-goods/database" rel="noopener">Eurostat: handel towarami</a></li>
+    <li><a href="https://stat.gov.pl/Klasyfikacje/" rel="noopener">GUS: klasyfikacje</a></li>
+  </ul></div>
+  <p class="bot">Nomenklatura: {META.wersja}, stan na {data(META.migawka)}. Dane o handlu: Eurostat Comext, rok {META.handelRok}.</p>
+</div></footer>
+
+{szukajWNaglowku && <script>import { podlaczNaglowek } from '../scripts/szukaj'; podlaczNaglowek();</script>}
+</body>
+</html>

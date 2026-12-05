@@ -1,0 +1,23 @@
+---
+// Jedna trasa dla działów (94-meble), pozycji (9403-…), kodów CN8 (94036010-…) i kodów wygasających z końcem 2026.
+import StronaDzialu from '../components/StronaDzialu.astro';
+import StronaPozycji from '../components/StronaPozycji.astro';
+import StronaKodu from '../components/StronaKodu.astro';
+import { dzialy, pozycje, kody, wygasle } from '../lib/dane';
+
+export function getStaticPaths() {
+  const sciezka = (url: string) => url.slice(1, -1);
+  return [
+    ...[...dzialy.values()].filter(d => d.url).map(d => ({ params: { strona: sciezka(d.url!) }, props: { typ: 'dzial' as const, k: d.k } })),
+    ...[...pozycje.values()].map(p => ({ params: { strona: sciezka(p.url) }, props: { typ: 'pozycja' as const, k: p.k } })),
+    ...[...kody.values()].map(k => ({ params: { strona: sciezka(k.url) }, props: { typ: 'kod' as const, k: k.k } })),
+    ...[...wygasle.values()].map(k => ({ params: { strona: sciezka(k.url) }, props: { typ: 'wygasly' as const, k: k.k } })),
+  ];
+}
+
+const { typ, k } = Astro.props;
+---
+{typ === 'dzial' && <StronaDzialu d={dzialy.get(k)!} />}
+{typ === 'pozycja' && <StronaPozycji p={pozycje.get(k)!} />}
+{typ === 'kod' && <StronaKodu k={kody.get(k)!} />}
+{typ === 'wygasly' && <StronaKodu k={wygasle.get(k)!} />}
