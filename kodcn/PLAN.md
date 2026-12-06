@@ -121,15 +121,17 @@ Pośrednio: ruch przekazany do atlashandlu.pl.
 ## 11. Harmonogram
 
 ### Grudzień 2026
-- [ ] Kupić domenę kodcn.pl (opcjonalnie kodycn.pl i kody-cn.pl jako zabezpieczenie).
+- [x] Kupić domenę kodcn.pl (OVH, 5 grudnia 2026; opcjonalnie kodycn.pl i kody-cn.pl jako zabezpieczenie).
 - [ ] Sprawdzić konkurencję w Ahrefs: trudność frazy „kod cn”, ruch etax.pl, klasyfikacje.gofin.pl, kodycelne.pl, pkwiu-cn.pl i celna24.pl oraz ich najpopularniejsze strony.
 - [x] Szablon strony kodu i wyszukiwarki (strona zbudowana 5 grudnia 2026, czeka na wdrożenie).
 
 ### Styczeń 2027 (start)
 - [x] Konwerter kodów CN 2026 → 2027 (gotowy, czeka na wdrożenie).
 - [x] Pierwsza fala: strony HS4 i najczęściej wyszukiwanych kodów CN8, z ramką danych (1912 stron w mapach witryny, pozostałe z `noindex`).
-- [ ] Wdrożenie na Cloudflare Pages i podpięcie domeny.
-- [ ] Search Console, Bing Webmaster Tools, zgłoszenie map witryny.
+- [x] Wdrożenie na Cloudflare i podpięcie domeny (6 grudnia 2026; Worker ze statycznymi plikami, opis w `strona/README.md`).
+- [x] Search Console, Bing Webmaster Tools, zgłoszenie map witryny (6 grudnia 2026).
+- [ ] Przekierowania http → https i www → kodcn.pl, wyłączenie adresu workers.dev.
+- [ ] Sprawdzić po tygodniu raport „Strony” w Search Console (czy mapy witryny zostały odczytane).
 - [ ] Podmienić robocze tłumaczenia 35 nowych kodów na tekst GUS, gdy ukaże się opisowa wersja CN 2027.
 
 ### Luty–kwiecień 2027
