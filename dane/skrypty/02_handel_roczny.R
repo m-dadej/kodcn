@@ -21,12 +21,12 @@ katalog <- file.path(SUROWE, DZIS, "comext")
 dir.create(katalog, recursive = TRUE, showWarnings = FALSE)
 
 pobierz <- function(url, plik) {
-  if (file.exists(plik)) return(fread(plik, colClasses = list(character = c("partner", "product"))))
+  if (file.exists(plik)) return(fread(plik, colClasses = list(character = c("partner", "product")), na.strings = ""))
   for (proba in 1:3) {
     tmp <- tempfile(fileext = ".csv")
     ok <- tryCatch({ download.file(url, tmp, mode = "wb", quiet = TRUE); TRUE }, error = function(e) FALSE)
     if (ok && file.size(tmp) > 0) {
-      d <- fread(tmp, colClasses = list(character = c("partner", "product")))
+      d <- fread(tmp, colClasses = list(character = c("partner", "product")), na.strings = "")
       if ("OBS_VALUE" %in% names(d)) {
         fwrite(d, plik, compress = "gzip")
         return(d)

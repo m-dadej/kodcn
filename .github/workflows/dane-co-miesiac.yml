@@ -1,0 +1,66 @@
+# Comiesięczna aktualizacja danych Comext (dane/README.md): pobiera pliki zbiorcze Eurostatu, przelicza do Parquet
+# okresy, które się zmieniły, i wysyła je do magazynu R2 (tylko aktualne dane, w darmowym limicie).
+#
+# Sekrety repozytorium (Settings → Secrets and variables → Actions):
+#   MAGAZYN_ENDPOINT, MAGAZYN_KLUCZ_ID, MAGAZYN_KLUCZ, MAGAZYN_KOSZYK.
+# Gdy coś wymaga przeglądu (zmiana formatu u źródła, błąd pobierania), przebieg kończy się błędem
+# i GitHub wysyła e-mail. To, co udało się przeliczyć, i tak trafia do magazynu.
+
+name: Dane co miesiąc
+
+on:
+  schedule:
+    - cron: "0 5 20 * *"   # 20. dnia miesiąca, 5:00 UTC; Comext publikuje dane w połowie miesiąca
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dane
+  cancel-in-progress: false
+
+jobs:
+  comext:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      MAGAZYN_ENDPOINT: ${{ secrets.MAGAZYN_ENDPOINT }}
+      MAGAZYN_KLUCZ_ID: ${{ secrets.MAGAZYN_KLUCZ_ID }}
+      MAGAZYN_KLUCZ: ${{ secrets.MAGAZYN_KLUCZ }}
+      MAGAZYN_KOSZYK: ${{ secrets.MAGAZYN_KOSZYK }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sprawdzenie sekretów
+        run: |
+          for z in MAGAZYN_ENDPOINT MAGAZYN_KLUCZ_ID MAGAZYN_KLUCZ MAGAZYN_KOSZYK; do
+            if [ -z "${!z}" ]; then echo "::error::Brak sekretu $z (instrukcja: dane/README.md)"; exit 1; fi
+          done
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Pakiety
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libarchive-dev
+          Rscript -e 'install.packages(c("data.table", "jsonlite", "xml2", "curl", "archive", "DBI", "duckdb"))'
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+
+      - name: Spis z magazynu
+        run: bash dane/skrypty/magazyn.sh pobierz-spis
+
+      - name: Comext
+        id: comext
+        continue-on-error: true
+        run: Rscript dane/skrypty/03_comext.R
+
+      - name: Wysyłka do magazynu
+        run: bash dane/skrypty/magazyn.sh wyslij
+
+      - name: Wynik
+        if: steps.comext.outcome == 'failure'
+        run: |
+          echo "::error::03_comext.R zakończył się błędem: przejrzyj log"
+          exit 1

@@ -17,7 +17,7 @@
 
 | Folder | Projekt | Rola | Start | Plan |
 |---|---|---|---|---|
-| `dane/` | Archiwum i przetwarzanie danych | Wspólne źródło danych dla obu stron | Teraz (grudzień 2026) | [dane/PLAN.md](dane/PLAN.md) |
+| `dane/` | Pobieranie i przetwarzanie danych | Wspólne źródło danych dla obu stron | Teraz (grudzień 2026) | [dane/PLAN.md](dane/PLAN.md) |
 | `kodcn/` | kodcn.pl | Ruch z Google, reklamy i sponsor, droga do atlasu | Styczeń 2027 | [kodcn/PLAN.md](kodcn/PLAN.md) |
 | `atlashandlu/` | atlashandlu.pl | Płacący klienci: Pro, Instytucja, raporty | Luty–marzec 2027 | [atlashandlu/PLAN.md](atlashandlu/PLAN.md) |
 | `badania/` | Wspólne badania | Frazy do Planera słów kluczowych (grupa E dotyczy kodcn.pl, reszta atlasu) | | |
@@ -29,7 +29,7 @@
 - kodcn.pl można w przyszłości sprzedać osobno.
 
 **Co zostaje wspólne:**
-- **Dane:** jedno archiwum i jeden pipeline. Strony czytają gotowe pliki z `dane/` i nie zależą od siebie nawzajem.
+- **Dane:** jeden zbiór danych i jeden pipeline. Strony czytają gotowe pliki z `dane/` i nie zależą od siebie nawzajem.
 - **Ramka z danymi na każdej stronie kodu w kodcn.pl**, z linkiem do atlasu. Tego nie mają konkurenci kodcn.pl, a przy okazji to główna droga ruchu z Google do części płatnej.
 
 Decyzję da się odwrócić: gdyby podział się nie sprawdził, strony można połączyć przekierowaniami 301.
@@ -37,9 +37,9 @@ Decyzję da się odwrócić: gdyby podział się nie sprawdził, strony można p
 ## 3. Jak to się łączy
 
 ```
-dane/  (co miesiąc: pobieranie → archiwum → Parquet + JSON)
+dane/  (co miesiąc: pobieranie → Parquet + JSON, w darmowym R2)
   ├─→ kodcn/        nomenklatura, korelacje 2026 → 2027, roczne agregaty dla każdego kodu
-  └─→ atlashandlu/  pełne szeregi, kraje, ceny jednostkowe, archiwum wersji
+  └─→ atlashandlu/  pełne szeregi, kraje, ceny jednostkowe
 
 kodcn.pl  ── link przy każdym kodzie ──→  atlashandlu.pl
 ```
@@ -75,7 +75,7 @@ Cel osiąga się **połączeniem** tych źródeł. Pierwsze pieniądze najszybci
 ## 6. Harmonogram
 
 ### Faza 0: grudzień 2026 (1–2 tygodnie)
-- [ ] Uruchomić comiesięczną archiwizację Comext i GUS (`dane/`).
+- [ ] Uruchomić comiesięczną aktualizację Comext (`dane/`). Skrypt i GitHub Actions gotowe, dane pobrane 5.12.2026. Zostało założyć darmowy koszyk R2 ([dane/README.md](dane/README.md)).
 - [x] Wybrać nazwy: kodcn.pl i atlashandlu.pl.
 - [ ] Sprawdzić nazwy w bazach znaków towarowych (Urząd Patentowy RP, EUIPO).
 - [ ] Kupić domeny kodcn.pl i atlashandlu.pl (opcjonalnie kodycn.pl, kody-cn.pl i atlashandlu.eu jako zabezpieczenie).
@@ -85,7 +85,7 @@ Cel osiąga się **połączeniem** tych źródeł. Pierwsze pieniądze najszybci
 
 | Kiedy | dane/ | kodcn.pl | atlashandlu.pl |
 |---|---|---|---|
-| Grudzień 2026 | Archiwizacja, nomenklatura i korelacje 2027 | Domena, szablon strony kodu, konkurencja w Ahrefs | Domena |
+| Grudzień 2026 | Pipeline danych, nomenklatura i korelacje 2027 | Domena, szablon strony kodu, konkurencja w Ahrefs | Domena |
 | Styczeń 2027 | Agregaty roczne dla każdego kodu | **Start:** konwerter 2026 → 2027, pierwsza fala stron kodów | |
 | Luty–marzec 2027 | Pełne szeregi roczne, kraje | Kolejne fale stron | **Start:** kraje, HS4, pierwsze podsumowanie miesięczne, lista Pro |
 | Marzec–kwiecień 2027 | | Synonimy, typowe pytania | Sprawdzenie popytu: 10 rozmów, oferta raportu |

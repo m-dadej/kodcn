@@ -20,11 +20,10 @@
 | trade.gov.pl (Export Intelligence) | Darmowe raporty branżowe w PDF, ok. raz w roku | Poziom pojedynczych kodów, interaktywność, dane miesięczne |
 
 **Czego nie da się łatwo skopiować** (główna przewaga):
-1. **Archiwum kolejnych wersji danych**, zbierane w `dane/` od grudnia 2026.
-2. **Spójne szeregi CN** mimo corocznych zmian nomenklatury, w tym **HS 2028 od 1 stycznia 2028**.
-3. **Ceny jednostkowe (EUR/kg)** po oczyszczeniu z błędnych wpisów.
-4. **Ręcznie dopisane synonimy kodów CN** (wspólne z kodcn.pl).
-5. W dłuższym terminie **własna ekspertyza** (analizy, raporty).
+1. **Spójne szeregi CN** mimo corocznych zmian nomenklatury, w tym **HS 2028 od 1 stycznia 2028**.
+2. **Ceny jednostkowe (EUR/kg)** po oczyszczeniu z błędnych wpisów.
+3. **Ręcznie dopisane synonimy kodów CN** (wspólne z kodcn.pl).
+4. W dłuższym terminie **własna ekspertyza** (analizy, raporty).
 
 ## 3. Odbiorcy
 
@@ -41,7 +40,7 @@
 |---|---|---|
 | Strony produktów i krajów | Dane miesięczne CN8 zaraz po publikacji | Wszystko z Pro |
 | Dane roczne, wykresy, główne liczby | Kreator zestawień (kody × kraje × okresy) | API |
-| „Najciekawsze zmiany miesiąca” | Pobieranie do Excela i CSV | Masowe pobieranie i archiwum wersji |
+| „Najciekawsze zmiany miesiąca” | Pobieranie do Excela i CSV | Masowe pobieranie |
 | | Alerty (nowe dane, duże zmiany) | Kilka kont |
 | | Ceny jednostkowe, dynamika, sezonowość | |
 
@@ -136,7 +135,7 @@ Pierwsze pieniądze najszybciej dadzą raporty.
 - [ ] Alerty i podsumowania oparte na wykrywaniu nietypowych zmian.
 
 ### Później (w dłuższym horyzoncie)
-- Prognozy i bieżące szacunki (gdy archiwum wersji urośnie).
+- Prognozy i bieżące szacunki.
 - „Gdzie jeszcze eksportować” (model grawitacyjny i rekomendacje).
 - Produkty pokrewne (product space), przy okazji jako linkowanie wewnętrzne.
 - Rozbieżności z danymi partnerów.

@@ -3,9 +3,10 @@ node_modules/
 dist/
 .astro/
 
-# Dane: surowe pliki trafią do magazynu R2/B2 (dane/PLAN.md), a wyniki da się odtworzyć skryptami R.
+# Dane: surowe pliki i archiwum Parquet są w magazynie R2/B2 (dane/README.md), a wyniki da się odtworzyć skryptami R.
 # Strona kodcn.pl ma własną kopię potrzebnych danych w kodcn/strona/src/dane (npm run dane).
 dane/surowe/
+dane/przetworzone/
 dane/wyjscie/
 
 # R
