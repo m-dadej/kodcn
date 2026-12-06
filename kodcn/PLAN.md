@@ -130,7 +130,7 @@ Pośrednio: ruch przekazany do atlashandlu.pl.
 - [x] Pierwsza fala: strony HS4 i najczęściej wyszukiwanych kodów CN8, z ramką danych (1912 stron w mapach witryny, pozostałe z `noindex`).
 - [x] Wdrożenie na Cloudflare i podpięcie domeny (6 grudnia 2026; Worker ze statycznymi plikami, opis w `strona/README.md`).
 - [x] Search Console, Bing Webmaster Tools, zgłoszenie map witryny (6 grudnia 2026).
-- [ ] Przekierowania http → https i www → kodcn.pl, wyłączenie adresu workers.dev.
+- [x] Przekierowania http → https i www → kodcn.pl, wyłączenie adresu workers.dev (sprawdzone 6 grudnia 2026).
 - [ ] Sprawdzić po tygodniu raport „Strony” w Search Console (czy mapy witryny zostały odczytane).
 - [x] Podmienić robocze tłumaczenia 35 nowych kodów na tekst urzędowy (6 grudnia 2026: z polskiego tekstu rozporządzenia (UE) 2026/2163, bo GUS nie opublikował jeszcze wersji opisowej).
 
