@@ -94,6 +94,11 @@ Jednorazowo:
    ```
 6. GitHub → Actions → „Dane co miesiąc” → Run workflow, żeby sprawdzić działanie.
 
+Pierwszy przebieg w miesiącu (20.) pobiera wszystkie pliki od nowa, bo Eurostat generuje je co miesiąc ponownie (ok. 13 GB).
+Krok Comext ma limit 240 minut: po jego przekroczeniu to, co zdążył przeliczyć, i tak trafia do magazynu, a przebiegi
+21. i 22. dnia dokańczają pobieranie (gdy nie ma nic do zrobienia, trwają kilka minut). E-mail o błędzie po przekroczeniu
+czasu nie wymaga więc reakcji, jeśli przebieg 22. zakończy się powodzeniem.
+
 Gdy magazyn zginie, wystarczy usunąć `przetworzone/SPIS_comext.csv` i uruchomić `03`: pobierze wszystkie 321 plików
 od nowa (ok. 13 GB, kilka godzin).
 
