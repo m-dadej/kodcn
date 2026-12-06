@@ -112,8 +112,8 @@ const spis = [['kod', 'Kod i opis'], ['drzewo', 'Miejsce w taryfie'], ['dane', '
           <div><dt>Eksport Polski, {R}</dt><dd>{eksport ?? <small>{kod?.nowy ? 'nowy kod, dane od 2027' : 'brak danych'}</small>}</dd></div>
         </dl>
         <p class="note">Stawkę cła, 10-cyfrowy kod TARIC i środki dla kraju pochodzenia sprawdzisz w <a href={taric} rel="noopener">TARIC (Komisja Europejska)</a> albo w <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>.</p>
-        {kod?.zr === 'robocze' && (
-          <div class="warn"><p><b>Opis roboczy.</b> To nasze tłumaczenie angielskiego tekstu CN 2027. Gdy GUS opublikuje polską wersję opisową CN 2027, podmienimy go na tekst urzędowy.</p></div>
+        {kod?.zr === 'rozp' && (
+          <p class="note">Opis nowego kodu ułożyliśmy z urzędowego polskiego tekstu CN 2027 (<a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32026R2163" rel="noopener">rozporządzenie wykonawcze Komisji (UE) 2026/2163</a>). GUS nie opublikował jeszcze opisowej wersji CN 2027.</p>
         )}
       </section>
 
@@ -169,7 +169,7 @@ const spis = [['kod', 'Kod i opis'], ['drzewo', 'Miejsce w taryfie'], ['dane', '
       </section>
 
       <section id="zrodla" class="src">
-        <p><b>Źródło:</b> {wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`}, załącznik I do rozporządzenia Rady (EWG) nr 2658/87; lista kodów i przejść: Eurostat Comext. Opis: {kod?.zr === 'robocze' ? 'tłumaczenie robocze z angielskiego' : 'GUS, opisowa wersja Nomenklatury Scalonej 2026'}. Dane o handlu: Eurostat Comext. Stan na {data(META.migawka)}.</p>
+        <p><b>Źródło:</b> {wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`}, załącznik I do rozporządzenia Rady (EWG) nr 2658/87; lista kodów i przejść: Eurostat Comext. Opis: {kod?.zr === 'rozp' ? 'rozporządzenie wykonawcze Komisji (UE) 2026/2163 (tekst polski), w układzie opisów GUS' : 'GUS, opisowa wersja Nomenklatury Scalonej 2026'}. Dane o handlu: Eurostat Comext. Stan na {data(META.migawka)}.</p>
         <p>To informacja, a nie wiążąca klasyfikacja. Przy wątpliwościach sprawdź <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a> albo poproś o WIT (cła) lub WIS (VAT, <a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka" rel="noopener">wyszukiwarka KIS</a>). <a href="/o-danych/">Skąd są dane</a>.</p>
       </section>
     </article>

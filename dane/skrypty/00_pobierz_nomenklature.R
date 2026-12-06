@@ -28,7 +28,13 @@ pliki <- list(
   list("eurostat", "BEC_REV5.txt",           paste0(COMEXT, "%2FCLASSIFICATIONS%2FENGLISH%2FBEC_REV5.txt")),
   # GUS: polskie opisy samodzielne CN 2026 i klucz przejścia 2025/2026. Wersji 2027 jeszcze nie ma (5.12.2026).
   list("gus", "opisowa_wersja_cn2026.xls", paste0(GUS, "/5857/1/1/zal._1_opisowa_wersja_cn2026.xls")),
-  list("gus", "cn2025_cn2026_klucz.xls",   paste0(GUS, "/5858/1/1/zal._2_cn2025tocn2026-klucze_przejscia.xls"))
+  list("gus", "cn2025_cn2026_klucz.xls",   paste0(GUS, "/5858/1/1/zal._2_cn2025tocn2026-klucze_przejscia.xls")),
+  # UE: polski tekst CN 2027 (rozporządzenie wykonawcze Komisji (UE) 2026/2163, XHTML z Dziennika Urzędowego, ok. 20 MB)
+  # z repozytorium Urzędu Publikacji (eur-lex.europa.eu odrzuca pobieranie automatyczne). Źródło opisów nowych kodów,
+  # dopóki GUS nie opublikuje wersji opisowej. Co rok inny adres: CELEX 3RRRRRnnnn, np. publications.europa.eu/resource/celex/32026R2163
+  # z nagłówkami Accept: application/xhtml+xml i Accept-Language: pol przekierowuje na plik poniżej.
+  list("ue", "cn2027_rozporzadzenie_2026_2163_pl.xhtml",
+       "http://publications.europa.eu/resource/cellar/f70de77f-d403-11f1-9458-01aa75ed71a1.0019.03/DOC_1")
 )
 
 cel <- file.path(SUROWE, DZIS)
@@ -41,6 +47,6 @@ for (p in pliki) {
 }
 
 # Sumy tylko dla plików tego skryptu (w tej samej migawce mogą być pliki z 02 i 03).
-wszystkie <- list.files(file.path(cel, c("eurostat", "gus")), recursive = TRUE, full.names = TRUE)
+wszystkie <- list.files(file.path(cel, c("eurostat", "gus", "ue")), recursive = TRUE, full.names = TRUE)
 sumy <- data.table(plik = sub(paste0(cel, "/"), "", wszystkie, fixed = TRUE), md5 = unname(tools::md5sum(wszystkie)))
 fwrite(sumy, file.path(cel, "SUMY_MD5.csv"))

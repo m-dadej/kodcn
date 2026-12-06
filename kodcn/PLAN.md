@@ -132,7 +132,7 @@ Pośrednio: ruch przekazany do atlashandlu.pl.
 - [x] Search Console, Bing Webmaster Tools, zgłoszenie map witryny (6 grudnia 2026).
 - [ ] Przekierowania http → https i www → kodcn.pl, wyłączenie adresu workers.dev.
 - [ ] Sprawdzić po tygodniu raport „Strony” w Search Console (czy mapy witryny zostały odczytane).
-- [ ] Podmienić robocze tłumaczenia 35 nowych kodów na tekst GUS, gdy ukaże się opisowa wersja CN 2027.
+- [x] Podmienić robocze tłumaczenia 35 nowych kodów na tekst urzędowy (6 grudnia 2026: z polskiego tekstu rozporządzenia (UE) 2026/2163, bo GUS nie opublikował jeszcze wersji opisowej).
 
 ### Luty–kwiecień 2027
 - [ ] Kolejne fale stron po sprawdzeniu indeksowania.

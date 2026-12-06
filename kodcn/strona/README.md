@@ -20,7 +20,7 @@ npm run preview   # podgląd na http://localhost:4321
    - `Rscript dane/skrypty/02_handel_roczny.R 2025` (rok danych o handlu).
 2. Tutaj: `npm run dane`, `npm run build`, `npm run sprawdz`.
 
-Gdy GUS opublikuje opisową wersję CN 2027, zmień nazwę pliku w `00_pobierz_nomenklature.R` i `01_nomenklatura.R`; robocze tłumaczenia 35 nowych kodów zastąpi tekst urzędowy.
+Gdy GUS opublikuje opisową wersję CN 2027, zmień nazwę pliku w `00_pobierz_nomenklature.R` i `01_nomenklatura.R`; jego tekst zastąpi opisy 35 nowych kodów złożone z rozporządzenia (UE) 2026/2163 (`dane/reczne/opisy_cn2027_rozporzadzenie.csv`).
 
 ## Adresy stron
 

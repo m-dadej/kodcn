@@ -3,7 +3,7 @@ import Artykul from '../components/Artykul.astro';
 import { META, kody, wygasle } from '../lib/dane';
 import { data } from '../lib/format';
 const aktualizacja = META.comext.replace(/^(\d\d)\/(\d\d)\/(\d\d).*/, '$1.$2.20$3');
-const robocze = [...kody.values()].filter(k => k.zr === 'robocze').length;
+const zRozporzadzenia = [...kody.values()].filter(k => k.zr === 'rozp').length;
 ---
 <Artykul
   tytul="Skąd są dane na kodcn.pl: źródła i metoda | kodcn.pl"
@@ -17,7 +17,7 @@ const robocze = [...kody.values()].filter(k => k.zr === 'robocze').length;
     <ul>
       <li><b>Lista kodów CN {META.rok}</b>, jednostki uzupełniające i tabela przejść między kodami z kolejnych lat: Eurostat Comext (pliki metadanych CN_2027, CN8-SUPPL_UNIT, CN8-PRED-SUCC).</li>
       <li><b>Polskie opisy</b>: GUS, „Opisowa wersja Nomenklatury Scalonej 2026”. To opisy samodzielne, czytelne bez nadrzędnych pozycji. Poprawiliśmy w nich tylko oczywiste usterki zapisu (spacje, literówki).</li>
-      <li><b>Nowe kody 2027</b> ({robocze}): GUS nie opublikował jeszcze opisowej wersji CN 2027, więc ich opisy to nasze robocze tłumaczenie z angielskiego, oznaczone na stronie kodu. Podmienimy je na tekst urzędowy.</li>
+      <li><b>Nowe kody 2027</b> ({zRozporzadzenia}): GUS nie opublikował jeszcze opisowej wersji CN 2027, więc ich opisy ułożyliśmy w tym samym układzie z urzędowego polskiego tekstu CN 2027 (<a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32026R2163" rel="noopener">rozporządzenie wykonawcze Komisji (UE) 2026/2163</a>) i opisów GUS kodów, z których powstały. Gdy GUS opublikuje wersję opisową, użyjemy jej tekstu.</li>
       <li>Wiążący jest tekst Nomenklatury Scalonej w Dzienniku Urzędowym UE (załącznik I do rozporządzenia Rady (EWG) nr 2658/87).</li>
     </ul>
 

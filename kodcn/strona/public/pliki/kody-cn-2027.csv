@@ -69,8 +69,8 @@
 0201 20 30;Ćwierci przednie nierozdzielone lub rozdzielone, z bydła, z kośćmi, świeże lub schłodzone;"";bez zmian;0201 20 30;GUS 2026
 0201 20 50;Ćwierci tylne nierozdzielone lub rozdzielone, z bydła, z kośćmi, świeże lub schłodzone;"";bez zmian;0201 20 50;GUS 2026
 0201 20 90;Kawałki mięsa z bydła, z kośćmi, świeże lub schłodzone (z wył. tusz i półtusz, ćwierci „kompensowanych”, przednich i tylnych);"";bez zmian;0201 20 90;GUS 2026
-0201 30 10;Polędwica, antrykot, łata, rostbef i krzyżowa (tenderloin, rib steak, flank steak, sirloin, rump steak) z bydła, bez kości, świeże lub schłodzone;"";nowy kod;0201 30 00;tłumaczenie robocze
-0201 30 90;Mięso z bydła bez kości, świeże lub schłodzone (z wył. polędwicy, antrykotu, łaty, rostbefu i krzyżowej);"";nowy kod;0201 30 00;tłumaczenie robocze
+0201 30 10;Polędwica, antrykot, łata, rostbef i krzyżowa, z bydła, bez kości, świeże lub schłodzone;"";nowy kod;0201 30 00;rozporządzenie (UE) 2026/2163
+0201 30 90;Mięso z bydła bez kości, świeże lub schłodzone (z wył. polędwicy, antrykotu, łaty, rostbefu i krzyżowej);"";nowy kod;0201 30 00;rozporządzenie (UE) 2026/2163
 0202 10 00;Tusze i półtusze, z bydła, zamrożone;"";bez zmian;0202 10 00;GUS 2026
 0202 20 10;Ćwierci „kompensowane” z bydła, z kośćmi, zamrożone;"";bez zmian;0202 20 10;GUS 2026
 0202 20 30;Ćwierci przednie nierozdzielone lub rozdzielone, z bydła, z kośćmi, zamrożone;"";bez zmian;0202 20 30;GUS 2026
@@ -4135,10 +4135,10 @@
 3907 30 00;Żywice epoksydowe, w formach podstawowych;"";bez zmian;3907 30 00;GUS 2026
 3907 40 00;Poliwęglany, w formach podstawowych;"";bez zmian;3907 40 00;GUS 2026
 3907 50 00;Żywice alkidowe, w formach podstawowych;"";bez zmian;3907 50 00;GUS 2026
-3907 61 10;Poli(tereftalan etylenu) w postaci płatków, o liczbie lepkościowej >= 78 ml/g;"";nowy kod;3907 61 00;tłumaczenie robocze
-3907 61 90;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej >= 78 ml/g (z wył. w postaci płatków);"";nowy kod;3907 61 00;tłumaczenie robocze
-3907 69 10;Poli(tereftalan etylenu) w postaci płatków, o liczbie lepkościowej < 78 ml/g;"";nowy kod;3907 69 00;tłumaczenie robocze
-3907 69 90;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej < 78 ml/g (z wył. w postaci płatków);"";nowy kod;3907 69 00;tłumaczenie robocze
+3907 61 10;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej >= 78 ml/g, w postaci płatków;"";nowy kod;3907 61 00;rozporządzenie (UE) 2026/2163
+3907 61 90;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej >= 78 ml/g (z wył. w postaci płatków);"";nowy kod;3907 61 00;rozporządzenie (UE) 2026/2163
+3907 69 10;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej < 78 ml/g, w postaci płatków;"";nowy kod;3907 69 00;rozporządzenie (UE) 2026/2163
+3907 69 90;Poli(tereftalan etylenu), w formach podstawowych, o liczbie lepkościowej < 78 ml/g (z wył. w postaci płatków);"";nowy kod;3907 69 00;rozporządzenie (UE) 2026/2163
 3907 70 00;Poli(kwas mlekowy), w formach podstawowych;"";bez zmian;3907 70 00;GUS 2026
 3907 91 10;Poliestry nienasycone, ciekłe, w formach podstawowych (z wył. poliwęglanów, żywic alkidowych, poli(tereftalanu etylenu) i poli(kwasu mlekowego));"";bez zmian;3907 91 10;GUS 2026
 3907 91 90;Poliestry nienasycone, w formach podstawowych (z wył. ciekłych, i poliwęglanów, żywic alkidowych, poli(tereftalanu etylenu), i poli(kwasu mlekowego));"";bez zmian;3907 91 90;GUS 2026
@@ -4523,8 +4523,8 @@
 4401 32 00;Brykiety drzewne;"";bez zmian;4401 32 00;GUS 2026
 4401 39 00;Trociny, drewno odpadowe i ścinki drewniane, aglomerowane w kłody lub w podobne formy (z wył. granulek i brykietów);"";bez zmian;4401 39 00;GUS 2026
 4401 41 00;Trociny, nieaglomerowane;"";bez zmian;4401 41 00;GUS 2026
-4401 49 20;Kora, nieaglomerowana;"";nowy kod;4401 49 10;tłumaczenie robocze
-4401 49 30;Drewniane odpady produkcyjne, ścinki, skrawki i pozostałości, nieaglomerowane (z wył. trocin i kory);"";nowy kod;4401 49 10;tłumaczenie robocze
+4401 49 20;Kora, nieaglomerowana;"";nowy kod;4401 49 10;rozporządzenie (UE) 2026/2163
+4401 49 30;Drewniane odpady produkcyjne, ścinki, skrawki i pozostałości, nieaglomerowane;"";nowy kod;4401 49 10;rozporządzenie (UE) 2026/2163
 4401 49 90;Odpady i ścinki drewniane, nieaglomerowane (z wył. trocin, kory i drewnianych odpadów produkcyjnych, ścinków, skrawków i pozostałości);"";bez zmian;4401 49 90;GUS 2026
 4402 10 00;Węgiel z bambusa, nawet aglomerowany (z wył. stosowanego jako lekarstwo, dodawanego do kadzidła, węgla aktywowanego z bambusa i węgla w postaci kredek);"";bez zmian;4402 10 00;GUS 2026
 4402 20 00;Węgiel drzewny z łupin lub orzechów, nawet aglomerowany (z wył. z bambusa, stosowanego jako lekarstwo, dodawanego do kadzidła, węgla aktywowanego i węgla w postaci kredek);"";bez zmian;4402 20 00;GUS 2026
@@ -4545,10 +4545,10 @@
 4403 49 10;Akacja afrykańska, iroko i sapelli, surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. zgrubnie przyciętego drewna na laski, parasolki, trzonki narzędzi itp., drewna ciętego na deski lub belki, itp., malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi);m³;bez zmian;4403 49 10;GUS 2026
 4403 49 35;Okoumé i sipo, surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. zgrubnie przyciętego drewna na laski, parasolki, trzonki narzędzi itp., drewna ciętego na deski lub belki, itp., malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi);m³;bez zmian;4403 49 35;GUS 2026
 4403 49 85;"Drewno tropikalne surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. ciemnoczerwonego meranti, jasnoczerwonego meranti i meranti bakau, teku, akacji afrykańskiej, iroko i sapelli, okoumé i sipo; zgrubnie przyciętego drewna na laski, parasolki, trzonki narzędzi itp.; drewna ciętego na deski lub belki, itp.; drewna malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)";m³;bez zmian;4403 49 85;GUS 2026
-4403 91 10;Kłody tartaczne z dębu (Quercus spp.), nawet pozbawione kory lub bieli, lub zgrubnie obrobione;m³;nowy kod;4403 91 00;tłumaczenie robocze
-4403 91 90;"Drewno z dębu (Quercus spp.), surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. kłód tartacznych, zgrubnie przyciętego drewna na laski, parasolki, trzonki narzędzi itp.; drewna w postaci podkładów kolejowych, drewna ciętego na deski lub belki itp.; malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)";m³;nowy kod;4403 91 00;tłumaczenie robocze
-4403 93 10;Kłody tartaczne z buku (Fagus spp.), których najmniejszy wymiar przekroju poprzecznego wynosi >= 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione;m³;nowy kod;4403 93 00;tłumaczenie robocze
-4403 93 90;"Drewno z buku (Fagus spp.), surowe, którego najmniejszy wymiar przekroju poprzecznego wynosi >= 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. kłód tartacznych, drewna w postaci podkładów kolejowych, drewna ciętego na deski lub belki itp.; drewna malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)";m³;nowy kod;4403 93 00;tłumaczenie robocze
+4403 91 10;Kłody tartaczne z dębu (Quercus spp.), surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. malowanych, bejcowanych, nasyconych kreozotem lub innymi środkami konserwującymi);m³;nowy kod;4403 91 00;rozporządzenie (UE) 2026/2163
+4403 91 90;"Drewno z dębu (Quercus spp.), surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. kłód tartacznych; zgrubnie przyciętego drewna na laski, parasolki, trzonki narzędzi itp.; drewna w postaci podkładów kolejowych, drewna ciętego na deski lub belki, itp.; malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)";m³;nowy kod;4403 91 00;rozporządzenie (UE) 2026/2163
+4403 93 10;Kłody tartaczne z buku (Fagus spp.), surowe, których najmniejszy wymiar przekroju poprzecznego wynosi >= 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. malowanych, bejcowanych, nasyconych kreozotem lub innymi środkami konserwującymi);m³;nowy kod;4403 93 00;rozporządzenie (UE) 2026/2163
+4403 93 90;"Drewno z buku (Fagus spp.), surowe, którego najmniejszy wymiar przekroju poprzecznego wynosi >= 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. kłód tartacznych; drewna w postaci podkładów kolejowych; drewna ciętego na deski lub belki, itp.; drewna malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)";m³;nowy kod;4403 93 00;rozporządzenie (UE) 2026/2163
 4403 94 00;"Drewno z buku (Fagus spp.), surowe, którego najmniejszy wymiar przekroju poprzecznego wynosi < 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. zgrubnie przyciętego drewna na laski, parasolki, trzonki narzędzi itp.; drewna w postaci podkładów kolejowych; drewna ciętego na deski lub belki, itp.; drewna malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)";m³;bez zmian;4403 94 00;GUS 2026
 4403 95 10;Kłody tartaczne z drewna z brzozy (Betula spp.), którego najmniejszy wymiar przekroju poprzecznego wynosi => 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione;m³;bez zmian;4403 95 10;GUS 2026
 4403 95 90;"Drewno z brzozy (Betula spp.), surowe, którego najmniejszy wymiar przekroju poprzecznego wynosi => 15 cm, nawet pozbawione kory lub bieli, lub zgrubnie obrobione (z wył. kłód tartacznych; drewna w postaci podkładów kolejowych; drewna ciętego na deski lub belki, itp.; drewna malowanego, bejcowanego, nasyconego kreozotem lub innymi środkami konserwującymi)";m³;bez zmian;4403 95 90;GUS 2026
@@ -6568,8 +6568,8 @@
 7204 21 90;Odpady i złom ze stali nierdzewnej (z wył. zawierającej >= 8 % masy niklu, radioaktywnych lub odpadów i złomu z baterii i elektrycznych akumulatorów);"";bez zmian;7204 21 90;GUS 2026
 7204 29 00;Odpady i złom ze stali stopowej (z wył. ze stali nierdzewnej, radioaktywnych lub odpadów i złomu z baterii i elektrycznych akumulatorów);"";bez zmian;7204 29 00;GUS 2026
 7204 30 00;Odpady i złom z ocynowanego żeliwa lub stali (z wył. radioaktywnych i odpadów i złomu z baterii i elektrycznych akumulatorów);"";bez zmian;7204 30 00;GUS 2026
-7204 41 11;Wióry z toczenia, wiórkowania, dłutowania, frezowania, piłowania i pilnikowania, z żeliwa lub stali, nawet w wiązkach, zawierające łącznie >= 5 % masy neodymu lub prazeodymu (z wył. wiórów z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali);"";nowy kod;7204 41 10;tłumaczenie robocze
-7204 41 19;Wióry z toczenia, wiórkowania, dłutowania, frezowania, piłowania i pilnikowania, z żeliwa lub stali, nawet w wiązkach (z wył. wiórów z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali oraz zawierających łącznie >= 5 % masy neodymu lub prazeodymu);"";nowy kod;7204 41 10;tłumaczenie robocze
+7204 41 11;Wióry z toczenia, wiórkowania, dłutowania, frezowania, piłowania i pilnikowania, z żeliwa lub stali, nawet w wiązkach, zawierające łącznie >= 5 % masy neodymu lub prazeodymu (z wył. wiórów z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali);"";nowy kod;7204 41 10;rozporządzenie (UE) 2026/2163
+7204 41 19;Wióry z toczenia, wiórkowania, dłutowania, frezowania, piłowania i pilnikowania, z żeliwa lub stali, nawet w wiązkach (z wył. zawierających łącznie >= 5 % masy neodymu lub prazeodymu oraz wiórów z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali);"";nowy kod;7204 41 10;rozporządzenie (UE) 2026/2163
 7204 41 91;Ażury z okrawania i tłoczenia, z żeliwa lub stali, w wiązkach (z wył. wyrobów z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali);"";bez zmian;7204 41 91;GUS 2026
 7204 41 99;Ażury z okrawania i tłoczenia, z żeliwa lub stali (z wył. wyrobów w wiązkach, z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali);"";bez zmian;7204 41 99;GUS 2026
 7204 49 10;"Odpady i złom żeliwa i stali, w kawałkach (rozdrobnione) (z wył. żużla, zgorzeliny i pozostałych odpadów z produkcji żeliwa i stali; odpadów i złomu radioaktywnych; odłamków surówki, brył lub podobnych postaci surówki i surówki zwierciadlistej, odpadów i złomu z żeliwa, ze stali stopowej lub z ocynowanego żeliwa lub stali, wiórów z toczenia, wiórkowania, dłutowania, frezowania, piłowania i pilnikowania, ażurów z okrawania i tłoczenia, odpadów i złomu z ogniw i baterii galwanicznych, i elektrycznych akumulatorów)";"";bez zmian;7204 49 10;GUS 2026
@@ -6973,8 +6973,8 @@
 7308 30 00;Drzwi, okna i ramy do nich oraz progi drzwiowe, z żeliwa lub stali;p/st;bez zmian;7308 30 00;GUS 2026
 7308 40 00;Elementy rusztowań, szalowań, deskowań lub obudów kopalnianych, z żeliwa lub stali (z wył. zmontowanych ścianek szczelnych i płyt szalunkowych do wylewania betonu, mających cechy form);"";bez zmian;7308 40 00;GUS 2026
 7308 90 51;Panele złożone z dwóch ścian z profilowanego „żeberkowanego” arkusza z rdzeniem izolującym, z żeliwa lub stali;"";bez zmian;7308 90 51;GUS 2026
-7308 90 53;Rurowe stalowe fundamenty jednopalowe (monopile) do turbin wiatrowych i ich sekcje;"";nowy kod;7308 90 59;tłumaczenie robocze
-7308 90 58;Konstrukcje i części konstrukcji, z żeliwa lub stali, wyłącznie lub zasadniczo z arkusza, gdzie indziej niesklasyfikowane;"";nowy kod;7308 90 59;tłumaczenie robocze
+7308 90 53;Stalowe fundamenty monopalowe do rurowych turbin wiatrowych i ich sekcje, wyłącznie lub głównie z arkuszy lub płyt;"";nowy kod;7308 90 59;rozporządzenie (UE) 2026/2163
+7308 90 58;Konstrukcje i części konstrukcji, z żeliwa lub stali, wyłącznie lub zasadniczo z arkusza, gdzie indziej niesklasyfikowane (z wył. drzwi, okien i ram do nich oraz progów drzwiowych, paneli złożonych z dwóch ścian z profilowanego „żeberkowanego” arkusza, z żeliwa lub stali, z rdzeniem izolującym, oraz stalowych fundamentów monopalowych do rurowych turbin wiatrowych i ich sekcji);"";nowy kod;7308 90 59;rozporządzenie (UE) 2026/2163
 7308 90 98;Konstrukcje i części konstrukcji, z żeliwa lub stali, gdzie indziej niesklasyfikowane (z wył. mostów i części mostów, wież i masztów kratowych, drzwi, okien i ram do nich oraz progów drzwiowych, elementów rusztowań, szalowań, deskowań lub obudów kopalnianych, i konstrukcji i części konstrukcji, nie wyprodukowanych wyłącznie lub zasadniczo z arkusza);"";bez zmian;7308 90 98;GUS 2026
 7309 00 10;Zbiorniki, cysterny, kadzie i podobne pojemniki do gazów innych niż gaz sprężony lub skroplony, z żeliwa lub stali, o pojemności > 300 l (z wył. pojemników wyposażonych w urządzenia mechaniczne lub termiczne i pojemników specjalnie skonstruowanych lub wyposażonych do transportu jednym lub wieloma środkami transportu);"";bez zmian;7309 00 10;GUS 2026
 7309 00 30;Zbiorniki, cysterny, kadzie i podobne pojemniki, do cieczy, pokryte lub izolowane cieplnie, z żeliwa lub stali, o pojemności > 300 l (z wył. pojemników wyposażonych w urządzenia mechaniczne lub termiczne i pojemników specjalnie skonstruowanych lub wyposażonych do transportu jednym lub wieloma środkami transportu);"";bez zmian;7309 00 30;GUS 2026
@@ -7193,13 +7193,13 @@
 7601 20 30;Kęsiska płaskie stopowe, nieobrobione plastycznie;"";bez zmian;7601 20 30;GUS 2026
 7601 20 40;Kęsy stopowe, nieobrobione plastycznie;"";bez zmian;7601 20 40;GUS 2026
 7601 20 80;Stopy aluminium, nieobrobione plastycznie (z wył. w postaci kęsisk płaskich i kęsów);"";bez zmian;7601 20 80;GUS 2026
-7602 00 20;Odpady produkcyjne i złom produkcyjny z aluminium;"";nowy kod;7602 00 11, 7602 00 19, 7602 00 90;tłumaczenie robocze
-7602 00 30;Złom z używanych aluminiowych puszek po napojach;"";nowy kod;7602 00 19, 7602 00 90;tłumaczenie robocze
-7602 00 40;Złom z używanych aluminiowych kół (felg);"";nowy kod;7602 00 19, 7602 00 90;tłumaczenie robocze
-7602 00 50;Rozdrobnione (strzępione) odpady i złom aluminium, zawierające >= 95 % masy aluminium i <= 1,5 % masy krzemu we frakcji aluminiowej;"";nowy kod;7602 00 90;tłumaczenie robocze
-7602 00 60;Rozdrobnione (strzępione) odpady i złom aluminium (z wył. zawierających >= 95 % masy aluminium i <= 1,5 % masy krzemu we frakcji aluminiowej);"";nowy kod;7602 00 90;tłumaczenie robocze
-7602 00 70;Odpady i złom aluminium, zawierające <= 1,5 % masy krzemu we frakcji aluminiowej (z wył. odpadów produkcyjnych, puszek po napojach, kół oraz odpadów rozdrobnionych);"";nowy kod;7602 00 19, 7602 00 90;tłumaczenie robocze
-7602 00 80;Odpady i złom aluminium, zawierające > 1,5 % masy krzemu we frakcji aluminiowej (z wył. odpadów produkcyjnych, puszek po napojach, kół oraz odpadów rozdrobnionych);"";nowy kod;7602 00 19, 7602 00 90;tłumaczenie robocze
+7602 00 20;Odpady produkcyjne i złom z aluminium;"";nowy kod;7602 00 11, 7602 00 19, 7602 00 90;rozporządzenie (UE) 2026/2163
+7602 00 30;Zużyte puszki po napojach z aluminium (złom);"";nowy kod;7602 00 19, 7602 00 90;rozporządzenie (UE) 2026/2163
+7602 00 40;Używane felgi kół z aluminium (złom);"";nowy kod;7602 00 19, 7602 00 90;rozporządzenie (UE) 2026/2163
+7602 00 50;Odpady i złom aluminium w kawałkach (rozdrobnione), zawierające >= 95 % masy aluminium i <= 1,5 % masy krzemu we frakcji aluminium (z wył. odpadów produkcyjnych, zużytych puszek po napojach i używanych felg kół);"";nowy kod;7602 00 90;rozporządzenie (UE) 2026/2163
+7602 00 60;Odpady i złom aluminium w kawałkach (rozdrobnione) (z wył. zawierających >= 95 % masy aluminium i <= 1,5 % masy krzemu we frakcji aluminium oraz odpadów produkcyjnych, zużytych puszek po napojach i używanych felg kół);"";nowy kod;7602 00 90;rozporządzenie (UE) 2026/2163
+7602 00 70;Odpady i złom aluminium, zawierające <= 1,5 % masy krzemu we frakcji aluminium (z wył. odpadów produkcyjnych, zużytych puszek po napojach, używanych felg kół oraz odpadów i złomu w kawałkach);"";nowy kod;7602 00 19, 7602 00 90;rozporządzenie (UE) 2026/2163
+7602 00 80;Odpady i złom aluminium, zawierające > 1,5 % masy krzemu we frakcji aluminium (z wył. odpadów produkcyjnych, zużytych puszek po napojach, używanych felg kół oraz odpadów i złomu w kawałkach);"";nowy kod;7602 00 19, 7602 00 90;rozporządzenie (UE) 2026/2163
 7603 10 00;Proszki o strukturze innej niż płytkowa, z aluminium (z wył. granulek z aluminium);"";bez zmian;7603 10 00;GUS 2026
 7603 20 00;Proszki o strukturze płytkowej i płatki, z aluminium (z wył. granulek i ozdóbek, z aluminium);"";bez zmian;7603 20 00;GUS 2026
 7604 10 10;Sztaby i pręty, z aluminium niestopowego;"";bez zmian;7604 10 10;GUS 2026
@@ -8442,9 +8442,9 @@
 8502 40 00;Przetwornice jednotwornikowe;p/st;bez zmian;8502 40 00;GUS 2026
 8503 00 10;Pierścienie ustalające z materiałów niemagnetycznych, do silników elektrycznych i prądnic;"";bez zmian;8503 00 10;GUS 2026
 8503 00 20;Blachy stalowe oraz rdzenie stojanów i wirników, nawet ułożone w stosy, do elektrycznych silników i elektrycznych zespołów prądotwórczych;"";bez zmian;8503 00 20;GUS 2026
-8503 00 30;Zespoły gondoli turbin wiatrowych;p/st;nowy kod;8503 00 91, 8503 00 98;tłumaczenie robocze
-8503 00 92;Części nadające się wyłącznie lub głównie do silników elektrycznych i prądnic, zespołów prądotwórczych oraz przetwornic jednotwornikowych, gdzie indziej niesklasyfikowane, z żeliwa lub staliwa;"";nowy kod;8503 00 91;tłumaczenie robocze
-8503 00 97;Części nadające się wyłącznie lub głównie do silników elektrycznych i prądnic, zespołów prądotwórczych oraz przetwornic jednotwornikowych, gdzie indziej niesklasyfikowane (z wył. części z żeliwa lub staliwa);"";nowy kod;8503 00 98;tłumaczenie robocze
+8503 00 30;Zespoły gondoli turbin wiatrowych;p/st;nowy kod;8503 00 91, 8503 00 98;rozporządzenie (UE) 2026/2163
+8503 00 92;Części nadające się wyłącznie lub głównie do silników elektrycznych i prądnic, zespołów prądotwórczych oraz przetwornic jednotwornikowych, gdzie indziej niesklasyfikowane, z żeliwa lub staliwa (z wył. zespołów gondoli turbin wiatrowych);"";nowy kod;8503 00 91;rozporządzenie (UE) 2026/2163
+8503 00 97;Części nadające się wyłącznie lub głównie do silników elektrycznych i prądnic, elektrycznych zespołów prądotwórczych i przetwornic jednotwornikowych, gdzie indziej niesklasyfikowane (z wył. pierścieni ustalających z materiałów niemagnetycznych, blach stalowych, rdzeni stojanów i wirników, zespołów gondoli turbin wiatrowych oraz części z żeliwa lub staliwa);"";nowy kod;8503 00 98;rozporządzenie (UE) 2026/2163
 8504 10 20;Cewki indukcyjne oraz dławiki (tłumiki), nawet połączone z kondensatorem;p/st;bez zmian;8504 10 20;GUS 2026
 8504 10 80;Stateczniki lamp wyładowczych, w tym lamp wyładowczych rurowych (z wył. cewek indukcyjnych oraz dławików, nawet połączonych z kondensatorem);p/st;bez zmian;8504 10 80;GUS 2026
 8504 21 00;Transformatory z ciekłym dielektrykiem, o mocy wyjściowej <= 650 kVA;p/st;bez zmian;8504 21 00;GUS 2026
@@ -8467,9 +8467,9 @@
 8504 90 13;Blachy stalowe i rdzenie, nawet pakietowane lub zwijane;"";bez zmian;8504 90 13;GUS 2026
 8504 90 17;Części transformatorów i wzbudników gdzie indziej niewymienione (z wył. rdzeni ferrytowych do transformatorów i wzbudników oraz blach stalowych i rdzeni);"";bez zmian;8504 90 17;GUS 2026
 8504 90 90;Części przekształtników, gdzie indziej niesklasyfikowane;"";bez zmian;8504 90 90;GUS 2026
-8505 11 20;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu, zawierające łącznie >= 5 % masy neodymu lub prazeodymu (z wył. uchwytów, zacisków i podobnych urządzeń przytrzymujących);"";nowy kod;8505 11 10;tłumaczenie robocze
-8505 11 30;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu, zawierające >= 5 % masy samaru (z wył. uchwytów, zacisków i podobnych urządzeń przytrzymujących);"";nowy kod;8505 11 10;tłumaczenie robocze
-8505 11 80;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu (z wył. zawierających łącznie >= 5 % masy neodymu lub prazeodymu albo >= 5 % masy samaru oraz uchwytów, zacisków i podobnych urządzeń przytrzymujących);"";nowy kod;8505 11 10, 8505 11 90;tłumaczenie robocze
+8505 11 20;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu, zawierające łącznie >= 5 % masy neodymu lub prazeodymu (z wył. uchwytów, zacisków i podobnych urządzeń przytrzymujących);"";nowy kod;8505 11 10;rozporządzenie (UE) 2026/2163
+8505 11 30;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu, zawierające >= 5 % masy samaru (z wył. zawierających łącznie >= 5 % masy neodymu lub prazeodymu oraz uchwytów, zacisków i podobnych urządzeń przytrzymujących);"";nowy kod;8505 11 10;rozporządzenie (UE) 2026/2163
+8505 11 80;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z metalu (z wył. zawierających łącznie >= 5 % masy neodymu lub prazeodymu albo >= 5 % masy samaru oraz uchwytów, zacisków i podobnych urządzeń przytrzymujących);"";nowy kod;8505 11 10, 8505 11 90;rozporządzenie (UE) 2026/2163
 8505 19 10;Magnesy trwałe z ferrytów aglomerowanych;"";bez zmian;8505 19 10;GUS 2026
 8505 19 90;Magnesy trwałe i artykuły, które mają stać się magnesami trwałymi po namagnesowaniu, z materiału innego niż metal lub z ferrytów aglomerowanych;"";bez zmian;8505 19 90;GUS 2026
 8505 20 00;Elektromagnetyczne sprzęgła nierozłączne, rozłączne i hamulce;"";bez zmian;8505 20 00;GUS 2026
@@ -8497,8 +8497,8 @@
 8507 30 20;Akumulatory niklowo-kadmowe, hermetyzowane (z wył. zużytych);p/st;bez zmian;8507 30 20;GUS 2026
 8507 30 80;Akumulatory niklowo-kadmowe, niehermetyzowane (z wył. zużytych);ce/el;bez zmian;8507 30 80;GUS 2026
 8507 50 00;Niklowo-metalowo-wodorkowe (z wył. zużytych);p/st;bez zmian;8507 50 00;GUS 2026
-8507 60 10;Pojedyncze ogniwa akumulatorów litowo-jonowych, niepołączone, bez dodatkowej obudowy, elektroniki ani elementów pomocniczych wymienionych w uwadze 3 do działu 85 (z wył. zużytych);p/st;nowy kod;8507 60 00;tłumaczenie robocze
-8507 60 90;Akumulatory litowo-jonowe (z wył. zużytych oraz niepołączonych pojedynczych ogniw bez dodatkowej obudowy, elektroniki ani elementów pomocniczych wymienionych w uwadze 3 do działu 85);p/st;nowy kod;8507 60 00;tłumaczenie robocze
+8507 60 10;Pojedyncze ogniwa akumulatorów litowo-jonowych, niepołączone, bez żadnej dodatkowej obudowy, elektroniki lub pomocniczych części składowych określonych w uwadze 3 do działu 85 (z wył. zużytych);p/st;nowy kod;8507 60 00;rozporządzenie (UE) 2026/2163
+8507 60 90;Akumulatory litowo-jonowe (z wył. zużytych oraz pojedynczych ogniw, niepołączonych, bez żadnej dodatkowej obudowy, elektroniki lub pomocniczych części składowych określonych w uwadze 3 do działu 85);p/st;nowy kod;8507 60 00;rozporządzenie (UE) 2026/2163
 8507 80 00;Akumulatory elektryczne (z wył. zużytych, kwasowo-ołowiowych, niklowo-kadmowych, niklowo-metalowo-wodorkowych i litowo-jonowych);p/st;bez zmian;8507 80 00;GUS 2026
 8507 90 31;Separatory akumulatorów elektrycznych, z folii z tworzywa sztucznego o grubości <= 40 μm;"";bez zmian;8507 90 31;GUS 2026
 8507 90 39;Separatory akumulatorów elektrycznych (z wył. separatorów wykonanych z gumy nieutwardzonej lub tekstyliów, i separatorów z folii z tworzywa sztucznego o grubości <= 40 μm);"";bez zmian;8507 90 39;GUS 2026
@@ -8893,10 +8893,10 @@
 8549 31 00;Odpady i złom zespołów elektrycznych i elektronicznych oraz płytkek obwodów drukowanych, zawierające ogniwa galwaniczne, baterie galwaniczne, akumulatory elektryczne, przełączniki rtęciowe, szkło z lamp elektronopromieniowych lub inne szkło aktywowane, lub elementy elektryczne lub elektroniczne, zawierające kadm, rtęć, ołów lub polichlorowane bifenyle (PCB) (z wył. w rodzaju stosowanych głównie do odzyskiwania metali szlachetnych);"";bez zmian;8549 31 00;GUS 2026
 8549 39 00;Odpady i złom zespołów elektrycznych i elektronicznych oraz płytkek obwodów drukowanych (z wył. w rodzaju stosowanych głównie do odzyskiwania metali szlachetnych, lub zawierających ogniwa galwaniczne, baterie galwaniczne, akumulatory elektryczne, przełączniki rtęciowe, szkło z lamp elektronopromieniowych lub inne szkło aktywowane, lub elementy elektryczne lub elektroniczne zawierających kadm, rtęć, ołów lub polichlorowane bifenyle (PCB));"";bez zmian;8549 39 00;GUS 2026
 8549 91 00;Odpady i złom elektryczne i elektroniczne, zawierające (ale nie w przeważającej mierze) ogniwa galwaniczne, baterie galwaniczne, akumulatory elektryczne, lub zawierające przełączniki rtęciowe, szkło z lamp elektronopromieniowych lub inne szkło aktywowane, lub elementy elektryczne lub elektroniczne zawierające kadm, rtęć, ołów lub polichlorowane bifenyle (PCB) (z wył. w rodzaju stosowanych głównie do odzyskiwania metali szlachetnych,i zespołów elektrycznych i elektronicznych oraz płytkek obwodów drukowanych);"";bez zmian;8549 91 00;GUS 2026
-8549 99 10;Odpady i złom magnesów trwałych lub rozmagnesowanych magnesów trwałych oraz ich części, zawierające łącznie >= 5 % masy neodymu, prazeodymu lub samaru;"";nowy kod;8549 99 00;tłumaczenie robocze
-8549 99 20;Odpady i złom wirników i części wirników z magnesami trwałymi lub rozmagnesowanymi magnesami trwałymi, zawierającymi łącznie >= 5 % masy neodymu, prazeodymu lub samaru;"";nowy kod;8549 99 00;tłumaczenie robocze
-8549 99 30;Odpady i złom napędów dysków twardych;"";nowy kod;8549 99 00;tłumaczenie robocze
-8549 99 90;Odpady i złom elektryczne i elektroniczne, gdzie indziej niesklasyfikowane;"";nowy kod;8549 99 00;tłumaczenie robocze
+8549 99 10;Odpady i złom magnesów trwałych lub rozmagnesowanych magnesów trwałych i ich części, zawierających łącznie >= 5 % masy neodymu, prazeodymu lub samaru;"";nowy kod;8549 99 00;rozporządzenie (UE) 2026/2163
+8549 99 20;Odpady i złom wirników i części wirników, zawierających magnesy trwałe lub rozmagnesowane magnesy trwałe, które zawierają łącznie >= 5 % masy neodymu, prazeodymu lub samaru;"";nowy kod;8549 99 00;rozporządzenie (UE) 2026/2163
+8549 99 30;Odpady i złom napędów dysków twardych;"";nowy kod;8549 99 00;rozporządzenie (UE) 2026/2163
+8549 99 90;Odpady i złom elektryczne i elektroniczne (z wył. w rodzaju stosowanych głównie do odzyskiwania metali szlachetnych, zespołów elektrycznych i elektronicznych oraz płytek obwodów drukowanych, zawierających ogniwa galwaniczne, baterie galwaniczne, akumulatory elektryczne, przełączniki rtęciowe, szkło z lamp elektronopromieniowych lub inne szkło aktywowane, lub elementy elektryczne lub elektroniczne zawierające kadm, rtęć, ołów lub polichlorowane bifenyle (PCB), magnesów trwałych i wirników zawierających łącznie >= 5 % masy neodymu, prazeodymu lub samaru oraz napędów dysków twardych);"";nowy kod;8549 99 00;rozporządzenie (UE) 2026/2163
 8601 10 00;Lokomotywy szynowe zasilane energią elektryczną ze źródła zewnętrznego;p/st;bez zmian;8601 10 00;GUS 2026
 8601 20 00;Lokomotywy szynowe zasilane energią elektryczną z akumulatorów;p/st;bez zmian;8601 20 00;GUS 2026
 8602 10 00;Lokomotywy spalinowo-elektryczne;"";bez zmian;8602 10 00;GUS 2026

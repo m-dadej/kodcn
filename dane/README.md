@@ -36,7 +36,7 @@ Katalogi `surowe/`, `przetworzone/` i `wyjscie/` nie są w gicie: dane Comext w 
 a resztę odtwarzają skrypty.
 
 ```
-reczne/                       ręcznie utrzymywane: opisy robocze, synonimy, slugi, kraje.csv (polskie nazwy krajów)
+reczne/                       ręcznie utrzymywane: opisy nowych kodów (z rozporządzenia CN), synonimy, slugi, kraje.csv (polskie nazwy krajów)
 surowe/RRRR-MM-DD/            pliki pobrane danego dnia przez 00 i 02
   eurostat/, gus/             nomenklatura i słowniki (00)
   comext/                     odpowiedzi API Comext (02)

@@ -15,7 +15,7 @@ interface NomJSON {
   dzialy: { k: string; nazwa: string; krotka: string | null; sekcja: string }[];
   pozycje: { k: string; nazwa: string; zr: string }[];
   podpozycje: { k: string; nazwa: string; zr: string }[];
-  kody: { k: string; opis: string; zr: 'gus' | 'robocze'; od: string; ju: string | null; nowy: boolean; poprzednie: string[] | null; od_zmiany: number | null }[];
+  kody: { k: string; opis: string; zr: 'gus' | 'rozp'; od: string; ju: string | null; nowy: boolean; poprzednie: string[] | null; od_zmiany: number | null }[];
   wygasle: { k: string; opis: string; od: string; do: string; na: string[]; ju: string | null }[];
   synonimy: Record<string, string[]>;
   jednostki: { skrot: string; nazwa: string }[];
@@ -55,7 +55,7 @@ export interface Dzial { k: string; nazwa: string; krotka: string; sekcja: Sekcj
 export interface Pozycja { k: string; nazwa: string; zr: string; url: string; dzial: Dzial; podpozycje: Podpozycja[]; kody: Kod[]; wygasle: Wygasly[] }
 export interface Podpozycja { k: string; nazwa: string; zr: string; pozycja: Pozycja; kody: Kod[]; wygasle: Wygasly[] }
 interface WspolneKodu { k: string; opis: string; ju: string | null; od: string; url: string; handel?: Handel; pozycja: Pozycja; podpozycja: Podpozycja; synonimy: string[] }
-export interface Kod extends WspolneKodu { typ: 'kod'; zr: 'gus' | 'robocze'; nowy: boolean; poprzednie: string[]; odZmiany: number | null }
+export interface Kod extends WspolneKodu { typ: 'kod'; zr: 'gus' | 'rozp'; nowy: boolean; poprzednie: string[]; odZmiany: number | null }
 export interface Wygasly extends WspolneKodu { typ: 'wygasly'; do: string; na: string[] }
 
 export const sekcje: Sekcja[] = [];

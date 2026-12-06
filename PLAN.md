@@ -77,7 +77,7 @@ Cel osiąga się **połączeniem** tych źródeł. Pierwsze pieniądze najszybci
 ### Faza 0: grudzień 2026 (1–2 tygodnie)
 - [x] Uruchomić comiesięczną aktualizację Comext (`dane/`). Od 6.12.2026 działa: GitHub Actions 20. dnia miesiąca, dane w darmowym koszyku R2 `handel-dane` (2,7 GiB).
 - [x] Wybrać nazwy: kodcn.pl i atlashandlu.pl.
-- [ ] Sprawdzić nazwy w bazach znaków towarowych (Urząd Patentowy RP, EUIPO).
+- [x] Sprawdzić nazwy w bazach znaków towarowych (Urząd Patentowy RP, EUIPO). 6.12.2026: nikt nie ma zarejestrowanego podobnego znaku.
 - [ ] Kupić domeny kodcn.pl i atlashandlu.pl (opcjonalnie kodycn.pl, kody-cn.pl i atlashandlu.eu jako zabezpieczenie).
 - [x] Sprawdzić umowę z pracodawcą (zakaz konkurencji, praca dodatkowa). Pracodawca nie ma zastrzeżeń.
 

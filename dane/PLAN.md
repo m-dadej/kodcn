@@ -83,7 +83,8 @@ pobieranie (co miesiąc, GitHub Actions)
 
 ### Styczeń 2027
 - [x] Agregaty roczne dla każdego kodu CN8 (ramka z danymi w kodcn.pl). Skrypt `02_handel_roczny.R`, dane za 2025.
-- [ ] Polskie opisy CN 2027 z GUS, gdy ukaże się opisowa wersja (na razie robocze tłumaczenia 35 nowych kodów).
+- [x] Polskie opisy 35 nowych kodów CN 2027 z urzędowego tekstu rozporządzenia (UE) 2026/2163 (6.12.2026, `reczne/opisy_cn2027_rozporzadzenie.csv`), bo GUS nie opublikował jeszcze wersji opisowej.
+- [ ] Gdy GUS opublikuje opisową wersję CN 2027: pobrać ją w `00`, przełączyć `01` i porównać z naszymi opisami.
 
 ### Luty–marzec 2027
 - [x] Pełne szeregi roczne, dane według krajów (start atlasu). Skrypt `05_szeregi.R`, zrobione w grudniu 2026 z danych Comext. Pliki dla stron atlasu trzeba będzie dopasować, gdy powstanie jego szablon.

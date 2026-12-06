@@ -1,6 +1,11 @@
 # Buduje nomenklaturę CN 2027 z polskimi opisami dla kodcn.pl.
 # Wejście:  surowe/*/eurostat (CN_2027, nowe i zamknięte kody, przejścia, jednostki), surowe/*/gus (opisy PL),
-#           reczne/ (robocze tłumaczenia nowych kodów, krótkie nazwy działów i sekcji).
+#           reczne/ (opisy nowych kodów z polskiego tekstu rozporządzenia CN 2027, krótkie nazwy działów i sekcji).
+#
+# Opisy nowych kodów (reczne/opisy_cn2027_rozporzadzenie.csv): GUS nie opublikował jeszcze wersji opisowej CN 2027,
+# więc są złożone ręcznie w układzie GUS (opis samodzielny, „z wył.” zamiast „Pozostałe”) z polskiego tekstu
+# rozporządzenia wykonawczego Komisji (UE) 2026/2163 (surowe/*/ue/, pobiera 00) i opisów GUS 2026 kodów poprzednich.
+# Gdy GUS opublikuje opisową wersję CN 2027, jego tekst ma pierwszeństwo: wystarczy pobrać plik w 00 i zmienić nazwę pliku w gus_plik poniżej.
 # Wyjście:  wyjscie/kodcn/nomenklatura.json, wyjscie/kodcn/przejscia.json,
 #           wyjscie/kodcn/pliki/kody-cn-2027.csv i .xlsx (lista do pobrania).
 #
@@ -93,11 +98,11 @@ pl <- gus[grepl("^[0-9]+$", k), .(k, opis)]
 k8 <- cn27[nchar(k) == 8, .(k, od, en)]
 k8[, opis := pl$opis[match(k, pl$k)]]
 k8[, zr := fifelse(is.na(opis), NA_character_, "gus")]
-robocze <- czytaj_csv(file.path(RECZNE, "opisy_cn2027_robocze.csv"))
-m <- match(k8$k, robocze$kod)
+rozp <- czytaj_csv(file.path(RECZNE, "opisy_cn2027_rozporzadzenie.csv"))
+m <- match(k8$k, rozp$kod)
 idx <- which(is.na(k8$opis) & !is.na(m))
-set(k8, idx, "opis", robocze$opis[m[idx]])
-set(k8, idx, "zr", "robocze")
+set(k8, idx, "opis", rozp$opis[m[idx]])
+set(k8, idx, "zr", "rozp")
 if (any(is.na(k8$opis))) {
   message("UWAGA: ", sum(is.na(k8$opis)), " kodów bez polskiego opisu, używam angielskiego: ",
           paste(head(k8[is.na(opis), k], 20), collapse = " "))
@@ -124,7 +129,7 @@ nazwy_wyzej <- function(poziom, dzieci) {
   if (poziom == 6) t[is.na(nazwa), `:=`(nazwa = pl$opis[match(paste0(k, "00"), pl$k)], zr = "dawny_cn8")]
   # Podpozycja jedyna w pozycji (np. 0702 00): nazwa pozycji.
   if (poziom == 6) t[is.na(nazwa), `:=`(nazwa = pl$opis[match(substr(k, 1, 4), pl$k)], zr = "pozycja")]
-  t[is.na(nazwa), `:=`(nazwa = robocze$opis[match(k, robocze$kod)], zr = "robocze")]
+  t[is.na(nazwa), `:=`(nazwa = rozp$opis[match(k, rozp$kod)], zr = "rozp")]
   if (any(is.na(t$nazwa))) {
     message("UWAGA: poziom ", poziom, ": ", sum(is.na(t$nazwa)), " bez polskiej nazwy, używam angielskiej: ",
             paste(head(t[is.na(nazwa), k], 20), collapse = " "))
@@ -169,7 +174,7 @@ wynik <- list(
   zrodla = list(
     kody = "Eurostat Comext, CN_2027 i tabela przejść CN8-PRED-SUCC",
     opisy = "GUS, Opisowa wersja Nomenklatury Scalonej 2026",
-    robocze = "Robocze tłumaczenie z angielskiego (nowe kody 2027), do zastąpienia tekstem GUS",
+    rozp = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, tekst polski (nowe kody 2027), w układzie opisów GUS",
     jednostki = "Eurostat Comext, CN8-SUPPL_UNIT"
   ),
   sekcje = lapply(names(sekcje), function(s) list(
@@ -198,7 +203,7 @@ lista <- k8[, .(
   `Jednostka uzupełniająca` = fifelse(is.na(ju), "", ju),
   `Zmiana w 2027` = fifelse(nowy, "nowy kod", "bez zmian"),
   `Kody CN 2026` = vapply(seq_len(.N), function(i) if (nowy[i]) paste(fmt(poprzednie[[i]]), collapse = ", ") else fmt(k[i]), ""),
-  `Źródło opisu` = fifelse(zr == "gus", "GUS 2026", "tłumaczenie robocze")
+  `Źródło opisu` = fifelse(zr == "gus", "GUS 2026", fifelse(zr == "rozp", "rozporządzenie (UE) 2026/2163", "angielski (brak polskiego)"))
 )]
 katalog <- file.path(WYJSCIE, "kodcn", "pliki")
 dir.create(katalog, recursive = TRUE, showWarnings = FALSE)
