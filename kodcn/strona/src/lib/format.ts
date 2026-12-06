@@ -112,6 +112,72 @@ export function krotki(s: string, max = 120): string {
   return t.slice(0, ciecie > 40 ? ciecie : max - 1).replace(/[,;:\s]+$/, '') + '…';
 }
 
+// ---------- stawki celne (część druga CN) ----------
+
+/** Liczba w kolumnie „Stawka celna konwencyjna (%)” bez jednostki to procent wartości celnej: „12,8 + 303,4 €/100 kg/net”
+ *  → „12,8 % + 303,4 €/100 kg/net”. Liczby przy euro i jednostkach (np. „1 000 p/st”) zostają bez zmian. */
+export function stawka(s: string): string {
+  if (!s || s === 'bez cła') return s;
+  return s.replace(/(?<=^|\(|\+ |MIN |MAX )(\d+(?:,\d+)?)(?=\s*(?:$|\)|\+|MIN\b|MAX\b))/g, `$1${NBSP}%`);
+}
+
+const liczbaStawki = (s: string) => (s === 'bez cła' ? 0 : /^\d+(,\d+)?$/.test(s) ? +s.replace(',', '.') : NaN);
+
+// Skróty z części pierwszej CN („Znaki, skróty i symbole”), w kolejności wyświetlania.
+const SKROTY: [RegExp, string, string][] = [
+  [/\bEA\b/, 'EA', 'element rolny: kwota zależna od zawartości skrobi, cukrów i tłuszczu mlecznego (załącznik 1 do CN, kwotę podaje TARIC)'],
+  [/AD S\/Z/, 'AD S/Z', 'dodatkowe cło za cukier'],
+  [/AD F\/M/, 'AD F/M', 'dodatkowe cło za mąkę'],
+  [/\bMIN\b/, 'MIN', 'cło nie mniejsze niż podana kwota'],
+  [/\bMAX\b/, 'MAX', 'cło nie większe niż podana kwota lub procent'],
+  [/kg\/net eda/, 'kg/net eda', 'kilogram masy netto po odsączeniu'],
+  [/kg\/net mas/, 'kg/net mas', 'kilogram suchej substancji netto'],
+  [/kg\/net(?! eda| mas)/, 'kg/net', 'kilogram masy netto'],
+  [/kg\/br/, 'kg/br', 'kilogram masy brutto'],
+  [/% vol\/hl/, '€/% vol/hl', 'euro za każdy procent objętościowej mocy alkoholu w hektolitrze'],
+  [/€\/hl/, '€/hl', 'euro za hektolitr'],
+  [/€\/t\b/, '€/t', 'euro za tonę'],
+  [/p\/st/, 'p/st', 'sztuka'],
+];
+
+export interface Clo {
+  konwencyjna: string;          // sformatowana stawka z kolumny 3 („” gdy stawka jest tylko w przypisie)
+  autonomiczna: string | null;  // niższa stawka autonomiczna z przypisu, która ma pierwszeństwo
+  stosowana: string;            // to, co pokazujemy jako „cło”: autonomiczna, konwencyjna albo „zob. uwagi”
+  uwagi: string[];              // przypisy do stawki (bez przypisu o stawce autonomicznej, gdy go wykorzystaliśmy)
+  skroty: [string, string][];
+  zlozona: boolean;             // stawka inna niż sam procent albo „bez cła”
+  wUwagach: boolean;            // kolumna 3 jest pusta: stawka (zależna od warunków) jest tylko w przypisie
+}
+
+/** Stawka dla przywozu spoza UE bez preferencji. Zasada z części pierwszej CN (sekcja I B ust. 1): jeżeli autonomiczna
+ *  stawka celna (w przypisie) jest niższa niż konwencyjna, stosuje się stawkę autonomiczną. */
+export function clo(surowa: string, przypisy: string[]): Clo {
+  const konwencyjna = stawka(surowa);
+  let autonomiczna: string | null = null;
+  let uwagi = przypisy.map(u => u
+    .replace(/^Zobacz załącznik 1\.$/, 'Zobacz załącznik 1 do CN: elementy rolne (EA) oraz dodatkowe cła za cukier i mąkę.')
+    .replace(/^Zobacz załącznik 2\.$/, 'Zobacz załącznik 2 do CN: produkty, do których ma zastosowanie cena wejścia.')
+    .replace(/^Kontyngent taryfowy WTO\.$/, 'Kontyngent taryfowy WTO: w ramach kontyngentu obowiązuje niższa stawka (wielkość kontyngentu i stawkę podaje TARIC).'));
+  const a = przypisy.map(u => u.match(/^Autonomiczna stawka celna: (bez cła|\d+(?:,\d+)?)\.$/)).find(Boolean);
+  if (a) {
+    const ka = liczbaStawki(a[1]), kk = liczbaStawki(surowa);
+    if (!surowa || (Number.isFinite(kk) && ka < kk)) {
+      autonomiczna = stawka(a[1]);
+      uwagi = uwagi.filter(u => u !== a[0]);
+    }
+  }
+  // Stawka tylko w przypisie: zależy od mocy alkoholu, okresu w roku albo ceny wejścia (załącznik 2).
+  const wUwagach = !autonomiczna && !konwencyjna;
+  const zalezy = /^O rzeczywistej objętościowej mocy alkoholu/.test(przypisy[0] ?? '') ? 'zależy od mocy alkoholu'
+    : /^— Od dnia/.test(przypisy[0] ?? '') ? 'zależy od okresu w roku'
+    : /^Zobacz załącznik 2/.test(przypisy[0] ?? '') ? 'zależy od ceny wejścia' : 'zob. uwagę niżej';
+  const stosowana = autonomiczna ?? (konwencyjna || zalezy);
+  const calosc = [surowa, ...przypisy].join(' ');
+  const skroty = SKROTY.filter(([re]) => re.test(calosc)).map(([, s, o]) => [s, o] as [string, string]);
+  return { konwencyjna, autonomiczna, stosowana, uwagi, skroty, zlozona: !wUwagach && !/^(bez cła|\d+(,\d+)?\s%)$/.test(stosowana), wUwagach };
+}
+
 /** Miesiąc i rok po polsku z daty ISO: „5 grudnia 2026”. */
 export function data(iso: string): string {
   return new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

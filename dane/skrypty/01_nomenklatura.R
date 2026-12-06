@@ -1,5 +1,6 @@
 # Buduje nomenklaturę CN 2027 z polskimi opisami dla kodcn.pl.
 # Wejście:  surowe/*/eurostat (CN_2027, nowe i zamknięte kody, przejścia, jednostki), surowe/*/gus (opisy PL),
+#           surowe/*/ue (polski tekst rozporządzenia CN 2027: stawki celne konwencyjne z przypisami),
 #           reczne/ (opisy nowych kodów z polskiego tekstu rozporządzenia CN 2027, krótkie nazwy działów i sekcji).
 #
 # Opisy nowych kodów (reczne/opisy_cn2027_rozporzadzenie.csv): GUS nie opublikował jeszcze wersji opisowej CN 2027,
@@ -14,7 +15,7 @@
 args <- commandArgs(trailingOnly = FALSE)
 DANE <- dirname(dirname(normalizePath(sub("^--file=", "", args[grep("^--file=", args)]))))
 source(file.path(DANE, "skrypty", "wspolne.R"))
-suppressMessages({ library(readxl); library(writexl) })
+suppressMessages({ library(readxl); library(writexl); library(xml2) })
 
 ROK <- 2027L
 KONIEC <- "31/12/2500"
@@ -116,6 +117,48 @@ k8[, nowy := k %in% nowe]
 pop <- ps[na_do == KONIEC & z != na, .(z = list(I(sort(unique(z)))), rok = as.integer(substr(na_od, 7, 10))[1]), by = .(k = na)]
 k8[pop, `:=`(poprzednie = i.z, od_zmiany = i.rok), on = "k"]
 
+# ---------- stawki celne konwencyjne (część druga rozporządzenia CN, tekst polski) ----------
+# Tabela stawek ma 4 kolumny: kod, opis, stawka konwencyjna, jednostka uzupełniająca. Ten sam kod występuje też
+# w częściach pierwszej i trzeciej (inne tabele), dlatego bierzemy pierwszy wiersz z 4 komórkami. Wiersze tabel
+# zagnieżdżonych w opisie (np. 2825 90 11) pomijamy: liczą się tylko wiersze, które nie leżą w innym wierszu.
+# Przypisy w kolumnie stawki (np. stawki sezonowe dla ryb, „Autonomiczna stawka celna: …”) zapisujemy razem ze stawką:
+# odsyłacz <a href="#ntrNN-…"> wskazuje przypis <p class="oj-note"><a id="ntrNN-…">. Gdy przypis jest wyliczeniem
+# (np. stawki sezonowe), akapit z numerem bywa pusty, a punkty („— Od dnia …: 15”) są w kolejnych małych tabelach:
+# dołączamy je jako osobne wiersze tekstu, aż do następnego akapitu.
+stawki_cla <- function(plik) {
+  czysty <- function(x) trimws(gsub("[[:space:] ]+", " ", x))
+  doc <- read_html(plik, encoding = "UTF-8")
+  noty <- xml_find_all(doc, "//p[@class='oj-note'][a[starts-with(@id, 'ntr') and @id != 'ntr-']]")
+  tresc <- vapply(noty, function(n) {
+    t <- czysty(sub("^[[:space:] ]*\\([[:space:] ]*[0-9]*[[:space:] ]*\\)", "", xml_text(n)))
+    s <- xml_find_first(n, "following-sibling::*[1]")
+    while (!inherits(s, "xml_missing") && xml_name(s) == "table") {
+      punkt <- czysty(xml_text(xml_find_first(s, ".//td[last()]")))
+      if (nzchar(punkt)) t <- c(t, paste("—", punkt))
+      s <- xml_find_first(s, "following-sibling::*[1]")
+    }
+    paste(t[nzchar(t)], collapse = "\n")
+  }, "")
+  przypisy <- setNames(tresc, xml_attr(xml_find_first(noty, "./a"), "id"))
+  w <- xml_find_all(doc, "//tr[not(ancestor::tr)][count(td) = 4]")
+  kod <- gsub("[^0-9]", "", xml_text(xml_find_first(w, "./td[1]")))
+  i <- which(nchar(kod) == 8)
+  i <- i[!duplicated(kod[i])]
+  kom <- xml_find_all(w[i], "./td[3]")
+  odsylacze <- lapply(kom, function(k) sub("^#", "", xml_attr(xml_find_all(k, ".//a[@href]"), "href")))
+  data.table(
+    k = kod[i],
+    clo = czysty(gsub("\\([[:space:]\u00a0]*[0-9]+[[:space:]\u00a0]*\\)", "", xml_text(kom))),
+    clo_uw = lapply(odsylacze, function(o) { t <- unname(przypisy[o]); I(unique(t[!is.na(t) & nzchar(t)])) })
+  )
+}
+stawki <- stawki_cla(najnowszy("ue", "cn2027_rozporzadzenie_2026_2163_pl.xhtml"))
+k8[stawki, `:=`(clo = i.clo, clo_uw = i.clo_uw), on = "k"]
+bez_stawki <- k8[is.na(clo) | (!nzchar(clo) & lengths(clo_uw) == 0), k]
+if (length(bez_stawki)) stop("Kody bez stawki celnej w rozporządzeniu: ", paste(head(bez_stawki, 20), collapse = " "))
+message("Stawki celne: ", nrow(stawki), " kodów w tabeli, ", k8[, sum(!is.na(clo))], " kodów CN 2027 ze stawką, ",
+        k8[, sum(lengths(clo_uw) > 0)], " z uwagami (przypisami)")
+
 # ---------- pozycje (HS4) i podpozycje (HS6) ----------
 nazwy_wyzej <- function(poziom, dzieci) {
   t <- cn27[nchar(k) == poziom, .(k, en)]
@@ -175,7 +218,8 @@ wynik <- list(
     kody = "Eurostat Comext, CN_2027 i tabela przejść CN8-PRED-SUCC",
     opisy = "GUS, Opisowa wersja Nomenklatury Scalonej 2026",
     rozp = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, tekst polski (nowe kody 2027), w układzie opisów GUS",
-    jednostki = "Eurostat Comext, CN8-SUPPL_UNIT"
+    jednostki = "Eurostat Comext, CN8-SUPPL_UNIT",
+    clo = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, część druga (tabela stawek celnych), stawki konwencyjne"
   ),
   sekcje = lapply(names(sekcje), function(s) list(
     nr = s, nazwa = sekcje[[s]], krotka = krotkie_sek$krotka[match(s, krotkie_sek$sekcja)],
@@ -184,7 +228,7 @@ wynik <- list(
     k = n, nazwa = dzialy[[n]]$nazwa, krotka = krotkie_dz$krotka[match(n, krotkie_dz$dzial)], sekcja = dzialy[[n]]$sekcja)),
   pozycje = k4,
   podpozycje = k6,
-  kody = k8[, .(k, opis, zr, od, ju, nowy, poprzednie, od_zmiany)],
+  kody = k8[, .(k, opis, zr, od, ju, nowy, poprzednie, od_zmiany, clo, clo_uw)],
   wygasle = wyg[, .(k, opis, od, do, na, ju)],
   synonimy = lapply(split(syn, syn$kod), function(r) I(strsplit(r$synonimy, "|", fixed = TRUE)[[1]])),
   jednostki = JEDNOSTKI[, .(skrot, nazwa)]
@@ -203,7 +247,9 @@ lista <- k8[, .(
   `Jednostka uzupełniająca` = fifelse(is.na(ju), "", ju),
   `Zmiana w 2027` = fifelse(nowy, "nowy kod", "bez zmian"),
   `Kody CN 2026` = vapply(seq_len(.N), function(i) if (nowy[i]) paste(fmt(poprzednie[[i]]), collapse = ", ") else fmt(k[i]), ""),
-  `Źródło opisu` = fifelse(zr == "gus", "GUS 2026", fifelse(zr == "rozp", "rozporządzenie (UE) 2026/2163", "angielski (brak polskiego)"))
+  `Źródło opisu` = fifelse(zr == "gus", "GUS 2026", fifelse(zr == "rozp", "rozporządzenie (UE) 2026/2163", "angielski (brak polskiego)")),
+  `Stawka celna konwencyjna` = clo,
+  `Uwagi do stawki` = vapply(clo_uw, function(u) paste(u, collapse = " | "), "")
 )]
 katalog <- file.path(WYJSCIE, "kodcn", "pliki")
 dir.create(katalog, recursive = TRUE, showWarnings = FALSE)

@@ -162,6 +162,11 @@ mark{background:light-dark(#fff1a8,#4d4310);color:inherit;border-radius:2px}
 .keys dd small{font-size:14px;font-weight:500;color:var(--mute)}
 .keys dd.red{color:var(--red)}
 .keys dd.nw{white-space:nowrap}
+.keys dd.dl{font-size:17px;line-height:1.35}
+#clo .uwt{font-weight:600;margin:16px 0 4px}
+#clo .uw{margin:0;padding-left:1.1em}
+#clo .uw li{white-space:pre-line;font-size:15px;margin-bottom:6px}
+#clo .skroty{font-size:14px;color:var(--mute);margin-top:12px}
 .out .od+.od{margin-top:4px}
 .warn{border-left:3px solid var(--red);background:var(--redt);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;margin:18px 0 0}
 .warn p:last-child{margin:0}

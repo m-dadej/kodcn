@@ -126,6 +126,7 @@ Pośrednio: ruch przekazany do atlashandlu.pl.
 - [x] Szablon strony kodu i wyszukiwarki (strona zbudowana 5 grudnia 2026, czeka na wdrożenie).
 
 ### Styczeń 2027 (start)
+- [x] Stawki celne konwencyjne na stronach kodów, z przypisami i stawkami autonomicznymi (6 grudnia 2026, z części drugiej CN 2027).
 - [x] Konwerter kodów CN 2026 → 2027 (gotowy, czeka na wdrożenie).
 - [x] Pierwsza fala: strony HS4 i najczęściej wyszukiwanych kodów CN8, z ramką danych (1912 stron w mapach witryny, pozostałe z `noindex`).
 - [x] Wdrożenie na Cloudflare i podpięcie domeny (6 grudnia 2026; Worker ze statycznymi plikami, opis w `strona/README.md`).

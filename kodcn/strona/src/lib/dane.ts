@@ -15,7 +15,7 @@ interface NomJSON {
   dzialy: { k: string; nazwa: string; krotka: string | null; sekcja: string }[];
   pozycje: { k: string; nazwa: string; zr: string }[];
   podpozycje: { k: string; nazwa: string; zr: string }[];
-  kody: { k: string; opis: string; zr: 'gus' | 'rozp'; od: string; ju: string | null; nowy: boolean; poprzednie: string[] | null; od_zmiany: number | null }[];
+  kody: { k: string; opis: string; zr: 'gus' | 'rozp'; od: string; ju: string | null; nowy: boolean; poprzednie: string[] | null; od_zmiany: number | null; clo: string; clo_uw: string[] }[];
   wygasle: { k: string; opis: string; od: string; do: string; na: string[]; ju: string | null }[];
   synonimy: Record<string, string[]>;
   jednostki: { skrot: string; nazwa: string }[];
@@ -55,7 +55,11 @@ export interface Dzial { k: string; nazwa: string; krotka: string; sekcja: Sekcj
 export interface Pozycja { k: string; nazwa: string; zr: string; url: string; dzial: Dzial; podpozycje: Podpozycja[]; kody: Kod[]; wygasle: Wygasly[] }
 export interface Podpozycja { k: string; nazwa: string; zr: string; pozycja: Pozycja; kody: Kod[]; wygasle: Wygasly[] }
 interface WspolneKodu { k: string; opis: string; ju: string | null; od: string; url: string; handel?: Handel; pozycja: Pozycja; podpozycja: Podpozycja; synonimy: string[] }
-export interface Kod extends WspolneKodu { typ: 'kod'; zr: 'gus' | 'rozp'; nowy: boolean; poprzednie: string[]; odZmiany: number | null }
+export interface Kod extends WspolneKodu {
+  typ: 'kod'; zr: 'gus' | 'rozp'; nowy: boolean; poprzednie: string[]; odZmiany: number | null;
+  /** Stawka konwencyjna z części drugiej CN 2027 (surowy zapis) i przypisy do niej. */
+  clo: string; cloUwagi: string[];
+}
 export interface Wygasly extends WspolneKodu { typ: 'wygasly'; do: string; na: string[] }
 
 export const sekcje: Sekcja[] = [];
@@ -105,7 +109,7 @@ function podpozycjaDla(k6: string, opis: string): Podpozycja {
 for (const k of nom.kody) {
   const podpozycja = podpozycje.get(k.k.slice(0, 6))!;
   const kod: Kod = {
-    typ: 'kod', k: k.k, opis: k.opis, zr: k.zr, od: k.od, ju: k.ju, nowy: k.nowy, poprzednie: k.poprzednie ?? [], odZmiany: k.od_zmiany,
+    typ: 'kod', k: k.k, opis: k.opis, zr: k.zr, od: k.od, ju: k.ju, nowy: k.nowy, poprzednie: k.poprzednie ?? [], odZmiany: k.od_zmiany, clo: k.clo, cloUwagi: k.clo_uw ?? [],
     url: url(k.k), handel: handelJSON.kody[k.k], pozycja: podpozycja.pozycja, podpozycja, synonimy: nom.synonimy[k.k] ?? [],
   };
   kody.set(k.k, kod);
