@@ -78,7 +78,7 @@ pobieranie (co miesiąc, GitHub Actions)
 
 ### Faza 0: grudzień 2026
 - [x] Comiesięczne pobieranie Comext (cała UE). Skrypt `03_comext.R`, w GitHub Actions 20. dnia miesiąca (`.github/workflows/dane-co-miesiac.yml`). Pierwsze pobranie 5.12.2026: wszystkie pliki zbiorcze Comext od 2002 r. (321 okresów, 2,8 GB w Parquet).
-- [ ] Magazyn R2 w darmowym limicie. Gotowe: `magazyn.sh` i instrukcja w [README.md](README.md). Zostało: założyć koszyk R2, dodać sekrety w GitHub, wysłać dane. Do tego czasu dane są tylko na dysku, a comiesięczny przebieg w GitHub Actions kończy się błędem.
+- [x] Magazyn R2 w darmowym limicie: koszyk `handel-dane` (2,7 GiB, 964 pliki), sekrety w GitHub, pierwszy przebieg GitHub Actions 6.12.2026 zakończony powodzeniem.
 - [x] Nomenklatura CN 2026 i 2027 oraz tabela korelacji 2026 → 2027 (potrzebne do konwertera w kodcn.pl na styczeń). Skrypty `00_pobierz_nomenklature.R` i `01_nomenklatura.R`.
 
 ### Styczeń 2027

@@ -75,7 +75,7 @@ Cel osiąga się **połączeniem** tych źródeł. Pierwsze pieniądze najszybci
 ## 6. Harmonogram
 
 ### Faza 0: grudzień 2026 (1–2 tygodnie)
-- [ ] Uruchomić comiesięczną aktualizację Comext (`dane/`). Skrypt i GitHub Actions gotowe, dane pobrane 5.12.2026. Zostało założyć darmowy koszyk R2 ([dane/README.md](dane/README.md)).
+- [x] Uruchomić comiesięczną aktualizację Comext (`dane/`). Od 6.12.2026 działa: GitHub Actions 20. dnia miesiąca, dane w darmowym koszyku R2 `handel-dane` (2,7 GiB).
 - [x] Wybrać nazwy: kodcn.pl i atlashandlu.pl.
 - [ ] Sprawdzić nazwy w bazach znaków towarowych (Urząd Patentowy RP, EUIPO).
 - [ ] Kupić domeny kodcn.pl i atlashandlu.pl (opcjonalnie kodycn.pl, kody-cn.pl i atlashandlu.eu jako zabezpieczenie).
