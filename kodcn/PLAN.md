@@ -127,6 +127,9 @@ Pośrednio: ruch przekazany do atlashandlu.pl.
 
 ### Styczeń 2027 (start)
 - [x] Stawki celne konwencyjne na stronach kodów, z przypisami i stawkami autonomicznymi (6 grudnia 2026, z części drugiej CN 2027).
+- [x] CBAM: oznaczenie na stronach kodów i strona /kody-cn-cbam/ (12 grudnia 2026, 574 kody CN 2027, załącznik I do rozporządzenia (UE) 2023/956, tekst skonsolidowany z 20.10.2025).
+- [ ] EUDR (wylesianie): kody z załącznika I do rozporządzenia (UE) 2023/1115; przed publikacją sprawdzić aktualną datę stosowania.
+- [ ] CBAM od 2028: dodać wyroby pochodne (stal, aluminium), gdy rozszerzenie zostanie opublikowane w Dzienniku Urzędowym UE.
 - [x] Konwerter kodów CN 2026 → 2027 (gotowy, czeka na wdrożenie).
 - [x] Pierwsza fala: strony HS4 i najczęściej wyszukiwanych kodów CN8, z ramką danych (1912 stron w mapach witryny, pozostałe z `noindex`).
 - [x] Wdrożenie na Cloudflare i podpięcie domeny (6 grudnia 2026; Worker ze statycznymi plikami, opis w `strona/README.md`).
@@ -152,7 +155,7 @@ Pośrednio: ruch przekazany do atlashandlu.pl.
 - [ ] Najważniejszy okres ruchu: wszyscy szukają nowych kodów. Sprawdzić, czy strony wygasających kodów i konwerter są dobrze widoczne w Google.
 
 ### Później
-- Przepisy przypisane do kodów (cła, sankcje, CBAM).
+- Przepisy przypisane do kodów: sankcje (cła i CBAM już są).
 - Stawki VAT przy kodach. Ostrożnie: stawka zależy od opisu towaru, nie tylko od kodu, więc wymaga wyraźnych zastrzeżeń.
 
 ## 12. Mierniki i punkty decyzyjne

@@ -1,0 +1,80 @@
+---
+// Lista kodów CN 2027 objętych CBAM (załącznik I do rozporządzenia (UE) 2023/956) z krótkim opisem obowiązków.
+import Artykul from '../components/Artykul.astro';
+import { META, cbam } from '../lib/dane';
+import { fmtKod, krotki, odm, zl } from '../lib/format';
+
+const R = META.handelRok;
+const ZRODLO = 'https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02023R0956-20251020';
+const KOTWICE: Record<string, string> = { 'Cement': 'cement', 'Energia elektryczna': 'energia', 'Nawozy': 'nawozy', 'Żeliwo i stal': 'stal', 'Aluminium': 'aluminium', 'Wodór': 'wodor' };
+const razem = cbam.reduce((n, s) => n + s.kody.length, 0);
+const importPl = (lista: typeof cbam[number]['kody']) => lista.reduce((n, k) => n + (k.handel?.i?.w ?? 0), 0);
+const importRazem = cbam.reduce((n, s) => n + importPl(s.kody), 0);
+// Kod z załącznika w zapisie urzędowym: 72, 7202 2, 7303 00, 2523 10 00.
+// Gazy cieplarniane sektora; gdy zależą od kodu, osobno dla każdego wiersza załącznika.
+const gazy = (obj: typeof cbam[number]['zalacznik']) => {
+  const g = [...new Set(obj.map(z => z.gazy))];
+  if (g.length === 1) return `Gazy cieplarniane: ${g[0]}.`;
+  return `Gazy cieplarniane: ${g.map(x => `${x} (${obj.filter(z => z.gazy === x).map(z => zapis(z.kod)).join(', ')})`).join('; ')}.`;
+};
+const zapis = (k: string) => k.length <= 4 ? k : k.length === 5 ? `${k.slice(0, 4)} ${k[4]}` : [k.slice(0, 4), k.slice(4, 6), k.slice(6, 8)].filter(Boolean).join(' ');
+---
+<Artykul
+  tytul="Kody CN objęte CBAM: lista na 2027 | kodcn.pl"
+  opis={`Lista ${razem} kodów CN 2027 objętych CBAM (graniczny podatek węglowy): żeliwo i stal, aluminium, cement, nawozy, wodór, energia elektryczna. Próg 50 ton, terminy i import Polski.`}
+  sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Kody CN objęte CBAM' }]}
+  spis={[['kogo', 'Kogo dotyczy'], ...cbam.map(s => [KOTWICE[s.sektor], s.sektor] as [string, string]), ['rozszerzenie', 'Rozszerzenie od 2028']]}>
+  <section>
+    <h1>Kody CN objęte CBAM</h1>
+    <p class="lead" style="margin-top:14px">CBAM (mechanizm dostosowywania cen na granicach z uwzględnieniem emisji CO<sub>2</sub>) obejmuje import spoza UE sześciu grup towarów. W Nomenklaturze Scalonej {META.rok} to {razem} {odm(razem, ['kod', 'kody', 'kodów'])} CN. Lista pochodzi z załącznika I do <a href={ZRODLO} rel="noopener">rozporządzenia (UE) 2023/956</a>, przeniesionego na kody CN {META.rok}.</p>
+    <dl class="keys">
+      {cbam.map(s => <div><dt><a href={`#${KOTWICE[s.sektor]}`}>{s.sektor}</a></dt><dd>{s.kody.length} <small>{odm(s.kody.length, ['kod', 'kody', 'kodów'])}</small></dd></div>)}
+      <div><dt>Import Polski, {R}</dt><dd>{zl(importRazem * META.kurs)}</dd></div>
+    </dl>
+  </section>
+
+  <section id="kogo">
+    <h2>Kogo dotyczy CBAM</h2>
+    <ul class="prose">
+      <li>Importera, który przywozi towary z listy spoza Unii Europejskiej. Towar trafia pod CBAM według kodu CN, a nie według kraju (wyjątkiem są m.in. Norwegia, Islandia, Liechtenstein i Szwajcaria).</li>
+      <li><b>Próg 50 ton:</b> importer, który w roku kalendarzowym przywozi łącznie nie więcej niż 50 ton netto towarów CBAM (wszystkie kody razem), jest zwolniony z obowiązków. Po przekroczeniu progu obowiązki obejmują cały import z tego roku. Próg nie dotyczy energii elektrycznej i wodoru.</li>
+      <li>Powyżej progu od 2026 roku przywozić może tylko <b>upoważniony zgłaszający CBAM</b>: importer albo pośredni przedstawiciel celny ze statusem nadanym przed przywozem.</li>
+      <li>Do <b>30 września</b> każdego roku upoważniony zgłaszający składa deklarację CBAM za poprzedni rok i umarza certyfikaty CBAM odpowiadające emisjom wbudowanym w towary. Pierwszy raz w 2027 roku za 2026 rok. Certyfikaty są sprzedawane od 1 lutego 2027 roku.</li>
+    </ul>
+    <p class="note">To skrót przepisów, a nie porada prawna. Kody w tabelach to kody CN {META.rok}. Import w tabelach to cały import Polski w {R} (Eurostat Comext), także z krajów UE, których CBAM nie dotyczy: pokazuje skalę, a nie kwotę objętą CBAM. Kolumna „CBAM” jest też w <a href="/lista-kodow-cn-2027/">liście kodów CN 2027 do pobrania</a> (Excel, CSV).</p>
+  </section>
+
+  {cbam.map(s => {
+    const obj = s.zalacznik.filter(z => z.zakres !== 'wyłączony');
+    const wyl = s.zalacznik.filter(z => z.zakres === 'wyłączony');
+    const imp = importPl(s.kody);
+    return (
+      <section id={KOTWICE[s.sektor]}>
+        <h2>{s.sektor}</h2>
+        <p>Załącznik I wymienia: {obj.map((z, i) => <Fragment>{i > 0 && ', '}{z.zakres === 'ex' && 'ex '}<span class="code">{zapis(z.kod)}</span>{z.uwaga && ` (${z.uwaga})`}</Fragment>)}{wyl.length > 0 && <Fragment>, z wyjątkiem: {wyl.map((z, i) => <Fragment>{i > 0 && ', '}<span class="code">{zapis(z.kod)}</span> ({z.uwaga})</Fragment>)}</Fragment>}. {gazy(obj)}{imp > 0 && ` Import Polski pod tymi kodami w ${R}: ${zl(imp * META.kurs)} (ze wszystkich krajów, także z UE).`}</p>
+        <div class="scroll"><table class="tar">
+          <thead><tr><th>Kod CN {META.rok}</th><th>Opis</th><th class="n">Import {R}</th></tr></thead>
+          <tbody>
+            {s.kody.map(k => (
+              <tr>
+                <td class="code"><a href={k.url}>{fmtKod(k.k)}</a></td>
+                <td>{krotki(k.opis, 120)}{k.cbam?.ex && <span class="mute"> (częściowo: {k.cbam.ex.replace(/^z wyjątkiem /, 'bez ')})</span>}{k.nowy && <Fragment> <span class="b new">nowy 2027</span></Fragment>}</td>
+                <td class="n">{k.handel?.i?.w ? zl(k.handel.i.w * META.kurs) : '–'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+        {s.wygasle.length > 0 && <p class="note">Do końca 2026 także: {s.wygasle.map((w, i) => <Fragment>{i > 0 && ', '}<a href={w.url}>{fmtKod(w.k)}</a> (od 2027: {w.na.map(fmtKod).join(', ')})</Fragment>)}.</p>}
+      </section>
+    );
+  })}
+
+  <section id="rozszerzenie">
+    <h2>Rozszerzenie CBAM od 2028</h2>
+    <p>W grudniu 2025 roku Komisja Europejska zaproponowała objęcie CBAM ok. 180 wyrobów z dużą zawartością stali i aluminium (m.in. części maszyn, narzędzia, elementy budowlane) od 1 stycznia 2028 roku. Rada i Parlament Europejski poszerzyły tę listę w trakcie prac. Do czasu publikacji w Dzienniku Urzędowym UE lista może się zmienić, więc nie pokazujemy jej tutaj. Dodamy nowe kody, gdy rozporządzenie zostanie przyjęte.</p>
+  </section>
+
+  <section class="src">
+    <p><b>Źródło:</b> rozporządzenie Parlamentu Europejskiego i Rady (UE) 2023/956 ustanawiające mechanizm dostosowywania cen na granicach z uwzględnieniem emisji CO<sub>2</sub>, załącznik I, <a href={ZRODLO} rel="noopener">tekst skonsolidowany z 20.10.2025</a> (ze zmianami z rozporządzenia (UE) 2025/2083). Przeniesienie na kody CN {META.rok}: kodcn.pl. Import: Eurostat Comext, {R}.</p>
+  </section>
+</Artykul>

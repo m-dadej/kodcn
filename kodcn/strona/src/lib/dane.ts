@@ -17,6 +17,7 @@ interface NomJSON {
   podpozycje: { k: string; nazwa: string; zr: string }[];
   kody: { k: string; opis: string; zr: 'gus' | 'rozp'; od: string; ju: string | null; nowy: boolean; poprzednie: string[] | null; od_zmiany: number | null; clo: string; clo_uw: string[] }[];
   wygasle: { k: string; opis: string; od: string; do: string; na: string[]; ju: string | null }[];
+  cbam: { sektor: string; zalacznik: { kod: string; zakres: 'objęty' | 'ex' | 'wyłączony'; gazy: string | null; uwaga: string | null }[]; kody: string[]; ex: string[]; wygasle: string[] }[];
   synonimy: Record<string, string[]>;
   jednostki: { skrot: string; nazwa: string }[];
 }
@@ -54,7 +55,9 @@ export interface Sekcja { nr: string; nazwa: string; krotka: string; dzialy: Dzi
 export interface Dzial { k: string; nazwa: string; krotka: string; sekcja: Sekcja; url: string | null; pozycje: Pozycja[]; liczbaKodow: number }
 export interface Pozycja { k: string; nazwa: string; zr: string; url: string; dzial: Dzial; podpozycje: Podpozycja[]; kody: Kod[]; wygasle: Wygasly[] }
 export interface Podpozycja { k: string; nazwa: string; zr: string; pozycja: Pozycja; kody: Kod[]; wygasle: Wygasly[] }
-interface WspolneKodu { k: string; opis: string; ju: string | null; od: string; url: string; handel?: Handel; pozycja: Pozycja; podpozycja: Podpozycja; synonimy: string[] }
+interface WspolneKodu { k: string; opis: string; ju: string | null; od: string; url: string; handel?: Handel; pozycja: Pozycja; podpozycja: Podpozycja; synonimy: string[]; cbam?: CbamKodu }
+/** Objęcie kodu mechanizmem CBAM (załącznik I do rozporządzenia (UE) 2023/956). */
+export interface CbamKodu { sektor: string; gazy: string; ex: string | null }
 export interface Kod extends WspolneKodu {
   typ: 'kod'; zr: 'gus' | 'rozp'; nowy: boolean; poprzednie: string[]; odZmiany: number | null;
   /** Stawka konwencyjna z części drugiej CN 2027 (surowy zapis) i przypisy do niej. */
@@ -128,6 +131,24 @@ for (const w of nom.wygasle) {
   podpozycja.pozycja.wygasle.push(wyg);
 }
 for (const d of dzialy.values()) if (d.liczbaKodow > 0) d.url = url(d.k);
+
+// ---------- CBAM ----------
+/** Sektory CBAM z wierszami załącznika I i kodami CN, w kolejności załącznika. */
+export const cbam = nom.cbam.map(s => ({
+  sektor: s.sektor,
+  zalacznik: s.zalacznik,
+  kody: s.kody.map(k => kody.get(k)!),
+  wygasle: s.wygasle.map(k => wygasle.get(k)!),
+}));
+for (const s of nom.cbam) {
+  // Najdłuższy pasujący wiersz załącznika (bez wyłączeń) daje gazy i uwagę „ex”.
+  const wiersz = (k: string) => s.zalacznik.filter(z => z.zakres !== 'wyłączony' && k.startsWith(z.kod)).sort((a, b) => b.kod.length - a.kod.length)[0];
+  for (const k of [...s.kody, ...s.wygasle]) {
+    const w = wiersz(k);
+    const obj = kody.get(k) ?? wygasle.get(k)!;
+    obj.cbam = { sektor: s.sektor, gazy: w?.gazy ?? '', ex: s.ex.includes(k) ? w?.uwaga ?? '' : null };
+  }
+}
 
 /** Kod CN 2027 albo kod wygasający z końcem 2026. */
 export const dowolnyKod = (k: string): Kod | Wygasly | undefined => kody.get(k) ?? wygasle.get(k);

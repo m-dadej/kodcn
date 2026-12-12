@@ -159,6 +159,43 @@ if (length(bez_stawki)) stop("Kody bez stawki celnej w rozporządzeniu: ", paste
 message("Stawki celne: ", nrow(stawki), " kodów w tabeli, ", k8[, sum(!is.na(clo))], " kodów CN 2027 ze stawką, ",
         k8[, sum(lengths(clo_uw) > 0)], " z uwagami (przypisami)")
 
+# ---------- CBAM (graniczny podatek węglowy): załącznik I do rozporządzenia (UE) 2023/956 ----------
+# reczne/cbam_zalacznik_i.csv: kody z załącznika (2, 4, 6 lub 8 cyfr) i wyjątki („72 – Żeliwo i stal z wyjątkiem: …”).
+# Kod CN 2027 jest objęty, gdy zaczyna się od kodu „objęty” albo „ex” i nie zaczyna się od kodu „wyłączony”.
+# „ex” znaczy, że CBAM obejmuje tylko część towarów z kodu (opis w kolumnie uwaga).
+# Kontrola: każdy kod z pliku musi występować w tekście załącznika I (wersja skonsolidowana, pobiera 00).
+cbam_zal <- czytaj_csv(file.path(RECZNE, "cbam_zalacznik_i.csv"))
+cbam_plik <- najnowszy("ue", "cbam_2023_956_skonsolidowany_20251020_pl.xhtml")
+cbam_tekst <- local({
+  t <- xml_text(read_html(cbam_plik))
+  t <- gsub("[[:space:]\u00a0]+", " ", t)
+  substr(t, regexpr("ZAŁĄCZNIK I Wykaz", t, fixed = TRUE), regexpr("ZAŁĄCZNIK II", t, fixed = TRUE))
+})
+cbam_zapis <- function(k) {
+  if (nchar(k) <= 4) return(k)
+  if (nchar(k) == 5) return(paste(substr(k, 1, 4), substr(k, 5, 5)))
+  trimws(paste(substr(k, 1, 4), substr(k, 5, 6), substr(k, 7, 8)))
+}
+brak_w_zal <- cbam_zal$kod[!vapply(cbam_zal$kod, function(k) grepl(paste0(cbam_zapis(k), " –"), cbam_tekst, fixed = TRUE), logical(1))]
+if (length(brak_w_zal)) stop("Kody z cbam_zalacznik_i.csv nieobecne w załączniku I: ", paste(brak_w_zal, collapse = " "))
+cbam_dla <- function(k) {
+  wyl <- cbam_zal[zakres == "wyłączony"]
+  if (any(startsWith(k, wyl$kod))) return(NULL)
+  w <- cbam_zal[zakres != "wyłączony" & startsWith(k, kod)]
+  if (!nrow(w)) return(NULL)
+  w[which.max(nchar(kod))]
+}
+k8[, c("cbam", "cbam_ex") := {
+  r <- lapply(k, cbam_dla)
+  list(vapply(r, function(x) if (is.null(x)) NA_character_ else x$sektor, ""),
+       vapply(r, function(x) !is.null(x) && x$zakres == "ex", TRUE))
+}]
+# Każdy kod „objęty” z załącznika musi mieć choć jeden kod CN 2027 (inaczej zmienił się zapis w nowej CN).
+puste <- cbam_zal[zakres != "wyłączony" & !vapply(kod, function(x) any(startsWith(k8$k, x) & !is.na(k8$cbam)), TRUE), kod]
+if (length(puste)) stop("Kody CBAM bez żadnego kodu CN ", ROK, ": ", paste(puste, collapse = " "))
+message("CBAM: ", k8[, sum(!is.na(cbam))], " kodów CN ", ROK, " (", paste(names(table(k8$cbam)), table(k8$cbam), collapse = ", "),
+        "), w tym ", k8[, sum(cbam_ex)], " objętych częściowo (ex)")
+
 # ---------- pozycje (HS4) i podpozycje (HS6) ----------
 nazwy_wyzej <- function(poziom, dzieci) {
   t <- cn27[nchar(k) == poziom, .(k, en)]
@@ -191,6 +228,9 @@ wyg[nast, na := i.na, on = "k"]
 wyg[, ju := JEDNOSTKI$skrot[match(jedn$ju[match(k, jedn$k)], JEDNOSTKI$kod)]]
 if (any(is.na(wyg$opis))) stop("Kod wygasający bez polskiego opisu: ", paste(wyg[is.na(opis), k], collapse = " "))
 
+# CBAM dla kodów wygasających: obowiązuje już w 2026 r., więc oznaczamy też je.
+wyg[, cbam := vapply(k, function(x) { r <- cbam_dla(x); if (is.null(r)) NA_character_ else r$sektor }, "")]
+
 # ---------- kontrole ----------
 stopifnot(all(nowe %in% k8$k), !any(wyg$k %in% k8$k))
 dz_kodow <- unique(substr(k8$k, 1, 2))
@@ -219,7 +259,8 @@ wynik <- list(
     opisy = "GUS, Opisowa wersja Nomenklatury Scalonej 2026",
     rozp = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, tekst polski (nowe kody 2027), w układzie opisów GUS",
     jednostki = "Eurostat Comext, CN8-SUPPL_UNIT",
-    clo = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, część druga (tabela stawek celnych), stawki konwencyjne"
+    clo = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, część druga (tabela stawek celnych), stawki konwencyjne",
+    cbam = "Rozporządzenie (UE) 2023/956 (CBAM), załącznik I, wersja skonsolidowana z 20.10.2025"
   ),
   sekcje = lapply(names(sekcje), function(s) list(
     nr = s, nazwa = sekcje[[s]], krotka = krotkie_sek$krotka[match(s, krotkie_sek$sekcja)],
@@ -230,6 +271,13 @@ wynik <- list(
   podpozycje = k6,
   kody = k8[, .(k, opis, zr, od, ju, nowy, poprzednie, od_zmiany, clo, clo_uw)],
   wygasle = wyg[, .(k, opis, od, do, na, ju)],
+  # CBAM osobno, a nie w kodach: kilkaset kodów z 9,8 tys., pole w każdym kodzie byłoby prawie zawsze puste.
+  cbam = lapply(unique(cbam_zal[zakres != "wyłączony", sektor]), function(s) list(
+    sektor = s,
+    zalacznik = cbam_zal[sektor == s, .(kod, zakres, gazy, uwaga)],
+    kody = I(k8[cbam == s, k]),
+    ex = I(k8[cbam == s & cbam_ex, k]),
+    wygasle = I(wyg[cbam == s, k]))),
   synonimy = lapply(split(syn, syn$kod), function(r) I(strsplit(r$synonimy, "|", fixed = TRUE)[[1]])),
   jednostki = JEDNOSTKI[, .(skrot, nazwa)]
 )
@@ -249,7 +297,8 @@ lista <- k8[, .(
   `Kody CN 2026` = vapply(seq_len(.N), function(i) if (nowy[i]) paste(fmt(poprzednie[[i]]), collapse = ", ") else fmt(k[i]), ""),
   `Źródło opisu` = fifelse(zr == "gus", "GUS 2026", fifelse(zr == "rozp", "rozporządzenie (UE) 2026/2163", "angielski (brak polskiego)")),
   `Stawka celna konwencyjna` = clo,
-  `Uwagi do stawki` = vapply(clo_uw, function(u) paste(u, collapse = " | "), "")
+  `Uwagi do stawki` = vapply(clo_uw, function(u) paste(u, collapse = " | "), ""),
+  `CBAM` = fifelse(is.na(cbam), "", paste0(cbam, fifelse(cbam_ex, " (częściowo)", "")))
 )]
 katalog <- file.path(WYJSCIE, "kodcn", "pliki")
 dir.create(katalog, recursive = TRUE, showWarnings = FALSE)

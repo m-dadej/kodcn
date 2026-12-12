@@ -22,10 +22,12 @@ const krotkiOpis = krotki(k.opis, 90);
 const tytul = `Kod CN ${f}: ${krotki(k.opis, 64)}${wyg ? ' (do 2026)' : ''} | kodcn.pl`;
 const eksport = k.handel?.e ? zl(k.handel.e.w * META.kurs) : null;
 const c = kod ? policzClo(kod.clo, kod.cloUwagi) : null;
+const cb = k.cbam ?? null;
+const bezProgu = cb?.sektor === 'Wodór' || cb?.sektor === 'Energia elektryczna';
 const cloMeta = c && c.stosowana !== 'zob. uwagę niżej' ? `Cło spoza UE: ${c.stosowana}. ` : '';
 const opisMeta = wyg
   ? `${f} to kod CN obowiązujący do 31 grudnia 2026. Od 2027 zastępuje go ${wyg.na.map(fmtKod).join(' i ')}. Opis, następcy i dane o handlu Polski.`
-  : `${f} to kod CN: ${krotki(k.opis, 100).replace(/…$/, '')}. ${kod?.nowy ? 'Nowy kod od 2027. ' : ''}${cloMeta}Jednostka, zmiany kodu i dane o handlu Polski${eksport ? ` (eksport ${R}: ${eksport})` : ''}.`;
+  : `${f} to kod CN: ${krotki(k.opis, 100).replace(/…$/, '')}. ${kod?.nowy ? 'Nowy kod od 2027. ' : ''}${cloMeta}${cb ? 'Objęty CBAM. ' : ''}Jednostka, zmiany kodu i dane o handlu Polski${eksport ? ` (eksport ${R}: ${eksport})` : ''}.`;
 
 const sciezka = [
   { nazwa: 'Kody CN', url: '/' },
@@ -75,7 +77,7 @@ const jsonld = graf(
     inDefinedTermSet: { '@type': 'DefinedTermSet', name: wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`, url: KONFIG.domena + '/' },
   },
 );
-const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ['drzewo', 'Miejsce w taryfie'], ['dane', 'Dane o handlu'], ['zmiany', 'Historia kodu'], ...(pytania.length ? [['pytania', 'Typowe pytania']] : []), ['podobne', 'Podobne kody']];
+const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ...(cb ? [['cbam', 'CBAM']] : []), ['drzewo', 'Miejsce w taryfie'], ['dane', 'Dane o handlu'], ['zmiany', 'Historia kodu'], ...(pytania.length ? [['pytania', 'Typowe pytania']] : []), ['podobne', 'Podobne kody']];
 ---
 <Uklad tytul={tytul} opis={opisMeta} noindex={!czyIndeksowac(k.k)} jsonld={jsonld}>
 <div class="wrap">
@@ -108,7 +110,7 @@ const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ['drzewo',
         ]} />
 
         <dl class="keys">
-          {c && <div><dt>Cło spoza UE</dt><dd class:list={[{ dl: c.zlozona }]}>{c.wUwagach ? <small><a href="#clo">{c.stosowana}</a></small> : c.stosowana}{c.autonomiczna && <Fragment>{' '}<small>autonomiczna</small></Fragment>}</dd></div>}
+          {c && <div><dt>Cło spoza UE</dt><dd class:list={[{ dl: c.zlozona }]}>{c.wUwagach ? <small><a href="#clo">{c.stosowana}</a></small> : c.stosowana}{c.autonomiczna && <Fragment>{' '}<small>autonomiczna</small></Fragment>}{cb && <Fragment>{' '}<small><a href="#cbam">+ CBAM</a></small></Fragment>}</dd></div>}
           <div><dt>Jednostka uzupełniająca</dt><dd>{ju ? <Fragment>{ju.skrot}{' '}<small>{ju.nazwa}</small></Fragment> : <Fragment>brak{' '}<small>tylko kg</small></Fragment>}</dd></div>
           <div><dt>Od 1 stycznia 2027</dt>{wyg ? <dd class="red">wygasa</dd> : kod?.nowy ? <dd class="red">nowy kod</dd> : <dd>bez zmian</dd>}</div>
           {wyg && <div><dt>Obowiązuje</dt><dd class="nw">{rokOd}–2026</dd></div>}
@@ -139,6 +141,24 @@ const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ['drzewo',
           )}
           {c.skroty.length > 0 && <p class="skroty">{c.skroty.map(([s, o], i) => <Fragment>{i > 0 && '; '}<b>{s}</b>: {o}</Fragment>)}.</p>}
           <p class="note">Przy przywozie z krajów, z którymi UE ma umowę handlową (np. Wielka Brytania, Japonia, Korea Południowa, Kanada), albo w ramach GSP cło bywa niższe. Mogą też obowiązywać cła antydumpingowe, kontyngenty i zawieszenia ceł. Stawkę dla kraju pochodzenia i 10-cyfrowy kod TARIC sprawdzisz w <a href={taric} rel="noopener">TARIC (Komisja Europejska)</a> albo w <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>. Do cła dochodzi VAT z tytułu importu.</p>
+        </section>
+      )}
+
+      {cb && (
+        <section id="cbam">
+          <h2>CBAM: opłata za emisje przy imporcie</h2>
+          <p>Towary z tego kodu są objęte <b>CBAM</b>, czyli unijnym mechanizmem dostosowywania cen na granicach z uwzględnieniem emisji CO<sub>2</sub> (sektor: {cb.sektor.toLowerCase()}). Przy przywozie spoza UE rozlicza się emisje wbudowane w towar: {cb.gazy}.</p>
+          {cb.ex && <p>CBAM obejmuje ten kod <b>tylko częściowo</b>: {cb.ex}.</p>}
+          <ul class="prose">
+            {bezProgu
+              ? <li>Przy {cb.sektor === 'Wodór' ? 'wodorze' : 'energii elektrycznej'} nie ma progu zwolnienia: od 2026 roku przywozić może tylko <b>upoważniony zgłaszający CBAM</b>, czyli importer albo pośredni przedstawiciel celny ze statusem nadanym przed przywozem.</li>
+              : <Fragment>
+                  <li>Importer, który w roku kalendarzowym przywozi łącznie <b>nie więcej niż 50 ton netto</b> towarów CBAM (wszystkich kodów razem, bez energii elektrycznej i wodoru), jest zwolniony z obowiązków. Po przekroczeniu progu obowiązki obejmują cały import z tego roku.</li>
+                  <li>Powyżej progu od 2026 roku przywozić może tylko <b>upoważniony zgłaszający CBAM</b>, czyli importer albo pośredni przedstawiciel celny ze statusem nadanym przed przywozem.</li>
+                </Fragment>}
+            <li>Do <b>30 września</b> każdego roku upoważniony zgłaszający składa deklarację CBAM za poprzedni rok i umarza certyfikaty CBAM za emisje wbudowane. Pierwszy raz w 2027 roku za 2026 rok. Certyfikaty są sprzedawane od 1 lutego 2027 roku.</li>
+          </ul>
+          <p class="note"><a href="/kody-cn-cbam/">Wszystkie kody CN objęte CBAM</a>. Źródło: załącznik I do <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02023R0956-20251020" rel="noopener">rozporządzenia (UE) 2023/956</a> (tekst skonsolidowany z 20.10.2025). To skrót przepisów, a nie porada prawna.</p>
         </section>
       )}
 
@@ -194,7 +214,7 @@ const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ['drzewo',
       </section>
 
       <section id="zrodla" class="src">
-        <p><b>Źródło:</b> {wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`}, załącznik I do rozporządzenia Rady (EWG) nr 2658/87; lista kodów i przejść: Eurostat Comext. Opis: {kod?.zr === 'rozp' ? 'rozporządzenie wykonawcze Komisji (UE) 2026/2163 (tekst polski), w układzie opisów GUS' : 'GUS, opisowa wersja Nomenklatury Scalonej 2026'}.{kod && ' Stawka celna: część druga CN 2027, rozporządzenie wykonawcze Komisji (UE) 2026/2163.'} Dane o handlu: Eurostat Comext. Stan na {data(META.migawka)}.</p>
+        <p><b>Źródło:</b> {wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`}, załącznik I do rozporządzenia Rady (EWG) nr 2658/87; lista kodów i przejść: Eurostat Comext. Opis: {kod?.zr === 'rozp' ? 'rozporządzenie wykonawcze Komisji (UE) 2026/2163 (tekst polski), w układzie opisów GUS' : 'GUS, opisowa wersja Nomenklatury Scalonej 2026'}.{kod && ' Stawka celna: część druga CN 2027, rozporządzenie wykonawcze Komisji (UE) 2026/2163.'}{cb && ' CBAM: załącznik I do rozporządzenia (UE) 2023/956.'} Dane o handlu: Eurostat Comext. Stan na {data(META.migawka)}.</p>
         <p>To informacja, a nie wiążąca klasyfikacja. Przy wątpliwościach sprawdź <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a> albo poproś o WIT (cła) lub WIS (VAT, <a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka" rel="noopener">wyszukiwarka KIS</a>). <a href="/o-danych/">Skąd są dane</a>.</p>
       </section>
     </article>

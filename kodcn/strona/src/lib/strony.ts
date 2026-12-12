@@ -4,6 +4,7 @@ export const STRONY_STALE = [
   '/konwerter-2026-2027/',
   '/zmiany-cn-2027/',
   '/lista-kodow-cn-2027/',
+  '/kody-cn-cbam/',
   '/o-danych/',
   '/pytania/',
   '/pytania/kod-cn-a-pkwiu/',

@@ -34,7 +34,12 @@ pliki <- list(
   # dopóki GUS nie opublikuje wersji opisowej. Co rok inny adres: CELEX 3RRRRRnnnn, np. publications.europa.eu/resource/celex/32026R2163
   # z nagłówkami Accept: application/xhtml+xml i Accept-Language: pol przekierowuje na plik poniżej.
   list("ue", "cn2027_rozporzadzenie_2026_2163_pl.xhtml",
-       "http://publications.europa.eu/resource/cellar/f70de77f-d403-11f1-9458-01aa75ed71a1.0019.03/DOC_1")
+       "http://publications.europa.eu/resource/cellar/f70de77f-d403-11f1-9458-01aa75ed71a1.0019.03/DOC_1"),
+  # UE: CBAM, rozporządzenie (UE) 2023/956 w wersji skonsolidowanej (tekst polski), załącznik I to lista kodów CN.
+  # Ręczny wypis kodów: reczne/cbam_zalacznik_i.csv (01 sprawdza go z tym plikiem). Po zmianie rozporządzenia nowa
+  # wersja skonsolidowana ma CELEX 02023R0956-RRRRMMDD, np. publications.europa.eu/resource/celex/02023R0956-20251020.
+  list("ue", "cbam_2023_956_skonsolidowany_20251020_pl.xhtml",
+       "http://publications.europa.eu/resource/cellar/a61c0d38-bf6a-11f0-a612-01aa75ed71a1.0020.02/DOC_1")
 )
 
 cel <- file.path(SUROWE, DZIS)
