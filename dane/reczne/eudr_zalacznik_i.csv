@@ -1,0 +1,94 @@
+kod;prefiksy;ex;towar;od;zakres;wylaczenia
+0102;010221 010229;tak;Bydło;2026-12-30;"Bydło żywe (tylko bydło z rodzaju Bos, podpozycje 0102 21 i 0102 29; bez bawołów i bizonów)";
+0201;;tak;Bydło;2026-12-30;Mięso z bydła, świeże lub schłodzone;
+0202;;tak;Bydło;2026-12-30;Mięso z bydła, zamrożone;
+020610;;tak;Bydło;2026-12-30;Jadalne podroby z bydła, świeże lub schłodzone;
+02062100;;tak;Bydło;2027-12-30;Zamrożone języki z bydła;
+020622;;tak;Bydło;2026-12-30;Jadalne wątroby z bydła, zamrożone;
+020629;;tak;Bydło;2026-12-30;Jadalne podroby z bydła, zamrożone (z wyłączeniem języków i wątróbek);
+160250;;tak;Bydło;2026-12-30;Pozostałe mięso, podroby, krew z bydła, przetworzone lub zakonserwowane;
+1801;;nie;Kakao;2026-12-30;Ziarna kakao, całe lub łamane, surowe lub palone;
+1802;;nie;Kakao;2026-12-30;Łuski kakao, łupiny, osłonki i pozostałe odpady kakao;O
+1803;;nie;Kakao;2026-12-30;Pasta kakaowa, nawet odtłuszczona;
+1804;;nie;Kakao;2026-12-30;Masło, tłuszcz i olej, kakaowe;
+1805;;nie;Kakao;2026-12-30;Proszek kakaowy, niezawierający dodatku cukru lub innego środka słodzącego;
+1806;;nie;Kakao;2026-12-30;Czekolada i pozostałe przetwory spożywcze zawierające kakao;
+0901;;nie;Kawa;2026-12-30;"Kawa, nawet palona lub bezkofeinowa; łupinki i łuski kawy; substytuty kawy zawierające kawę w każdej proporcji";
+21011100;;nie;Kawa;2027-12-30;Ekstrakty, esencje i koncentraty z kawy;
+12071000;;tak;Palma olejowa;2026-12-30;Orzechy palmowe i jądra (palma olejowa Elaeis);
+1511;;tak;Palma olejowa;2026-12-30;Olej palmowy i jego frakcje, nawet rafinowany, ale niemodyfikowany chemicznie;O
+151321;;tak;Palma olejowa;2026-12-30;Olej surowy z ziaren palmowych oraz jego frakcje (bez oleju babassu);O
+151329;;tak;Palma olejowa;2026-12-30;Olej z ziaren palmowych (inny niż surowy) oraz jego frakcje (bez oleju babassu);O
+151620;;tak;Palma olejowa;2027-12-30;Olej palmowy i olej z ziaren palmowych oraz ich frakcje, częściowo lub całkowicie uwodornione, estryfikowane wewnętrznie, reestryfikowane lub elaidynizowane;L
+151800;;tak;Palma olejowa;2027-12-30;Olej palmowy i olej z ziaren palmowych oraz ich frakcje, modyfikowane chemicznie, oraz niejadalne mieszaniny tłuszczów lub olejów, które zawierają palmę olejową lub zostały wytworzone przy jej użyciu;O
+152000;;tak;Palma olejowa;2027-12-30;Glicerol surowy, wody glicerolowe i ługi glicerolowe wytworzone przy użyciu palmy olejowej;
+23066000;;tak;Palma olejowa;2026-12-30;Makuchy i inne pozostałości stałe z orzechów palmowych lub ich jąder;
+290516;;tak;Palma olejowa;2027-12-30;Oktanol (alkohol oktylowy) i jego izomery, zsyntetyzowane przy użyciu palmy olejowej;
+29051700;;tak;Palma olejowa;2027-12-30;Alkohol laurylowy, cetylowy i stearylowy, zsyntetyzowane przy użyciu palmy olejowej;L
+29051900;;tak;Palma olejowa;2027-12-30;Pozostałe nasycone alkohole monowodorotlenowe, zsyntetyzowane przy użyciu palmy olejowej;
+290545;;tak;Palma olejowa;2026-12-30;Glicerol o czystości 95 % lub wyższej, zsyntetyzowany przy użyciu palmy olejowej;L
+291539;;tak;Palma olejowa;2027-12-30;Estry kwasu octowego (inne niż octan etylu, winylu, n-butylu i dinosebu), zsyntetyzowane przy użyciu palmy olejowej;
+291570;;tak;Palma olejowa;2026-12-30;Kwas palmitynowy, kwas stearynowy, ich sole i estry, zsyntetyzowane przy użyciu palmy olejowej;L
+291590;;tak;Palma olejowa;2026-12-30;Pozostałe nasycone alifatyczne kwasy monokarboksylowe i ich pochodne, zsyntetyzowane przy użyciu palmy olejowej;L
+291615;;tak;Palma olejowa;2027-12-30;Kwasy oleinowy, linolowy i linolenowy, ich sole i estry, zsyntetyzowane przy użyciu palmy olejowej;
+29161910;;tak;Palma olejowa;2027-12-30;Kwasy undecylenowe, ich sole i estry, zsyntetyzowane przy użyciu palmy olejowej;
+292119;;tak;Palma olejowa;2027-12-30;Pozostałe monoaminy alifatyczne i ich pochodne oraz sole, zsyntetyzowane przy użyciu palmy olejowej;L
+29239000;;tak;Palma olejowa;2027-12-30;Pozostałe czwartorzędowe sole amoniowe i wodorotlenki, zsyntetyzowane przy użyciu palmy olejowej;L
+29241900;;tak;Palma olejowa;2027-12-30;Pozostałe amidy alifatyczne, karbaminiany i ich sole, zsyntetyzowane przy użyciu palmy olejowej;L
+34011100;;tak;Palma olejowa;2027-12-30;Mydło toaletowe w kostkach lub kawałkach, które zawiera palmę olejową lub zostało wytworzone przy jej użyciu;L
+340120;;tak;Palma olejowa;2027-12-30;Mydło w innych postaciach niż kostki, które zawiera palmę olejową lub zostało wytworzone przy jej użyciu;
+38231100;;tak;Palma olejowa;2026-12-30;Kwas stearynowy, przemysłowy, zsyntetyzowany przy użyciu palmy olejowej;L
+38231200;;tak;Palma olejowa;2026-12-30;Kwas oleinowy, przemysłowy, zsyntetyzowany przy użyciu palmy olejowej;L
+382319;;tak;Palma olejowa;2026-12-30;Pozostałe przemysłowe monokarboksylowe kwasy tłuszczowe i kwaśne oleje z rafinacji, zsyntetyzowane przy użyciu palmy olejowej;O
+38237000;;tak;Palma olejowa;2026-12-30;Przemysłowe alkohole tłuszczowe, zsyntetyzowane przy użyciu palmy olejowej;
+382499;;tak;Palma olejowa;2027-12-30;Pozostałe produkty i preparaty chemiczne gdzie indziej niewymienione, które zawierają palmę olejową lub zostały wytworzone przy jej użyciu;L
+390729;;tak;Palma olejowa;2027-12-30;Pozostałe polietery w formach podstawowych, wytworzone przy użyciu palmy olejowej;L
+4001;;tak;Kauczuk;2026-12-30;Kauczuk naturalny (Hevea brasiliensis) w formach podstawowych lub w płytach, arkuszach lub taśmach;
+4005;;tak;Kauczuk;2026-12-30;Mieszanki kauczukowe (gumowe), niewulkanizowane, w formach podstawowych lub w płytach, arkuszach lub taśmach;
+4006;;tak;Kauczuk;2026-12-30;Kauczuk niewulkanizowany w innych formach oraz artykuły z niego;
+4007;;tak;Kauczuk;2026-12-30;Nić i sznurek, gumowe;
+4008;;tak;Kauczuk;2026-12-30;Płyty, arkusze, taśmy, pręty i kształtowniki, z gumy, innej niż ebonit;U
+4011;;tak;Kauczuk;2026-12-30;Opony pneumatyczne, nowe, gumowe;
+40129030;;tak;Kauczuk;2026-12-30;Bieżniki opon;
+4013;;tak;Kauczuk;2026-12-30;Dętki gumowe;
+4015;;tak;Kauczuk;2026-12-30;Odzież i dodatki odzieżowe (włącznie z rękawiczkami) z gumy innej niż ebonit;U
+4017;;tak;Kauczuk;2026-12-30;"Ebonit we wszystkich postaciach; wyroby z ebonitu";O U
+12019000;;nie;Soja;2026-12-30;Nasiona soi, nawet łamane (inne niż do siewu);
+120810;;nie;Soja;2026-12-30;Mąka i mączka z nasion soi;
+1507;;nie;Soja;2026-12-30;Olej sojowy i jego frakcje, nawet rafinowane, ale niemodyfikowane chemicznie;
+2304;;nie;Soja;2026-12-30;Makuchy i inne pozostałości stałe z ekstrakcji oleju sojowego;
+4401;;tak;Drewno;2026-12-30;"Drewno opałowe; drewno w postaci wiórów lub kawałków; trociny, odpady i ścinki drewniane, także brykiety i granulki (pellet)";O P1
+4402;;tak;Drewno;2026-12-30;Węgiel drzewny, nawet aglomerowany;
+4403;;tak;Drewno;2026-12-30;Drewno surowe, nawet pozbawione kory lub bieli, lub zgrubnie obrobione;U
+4404;;tak;Drewno;2026-12-30;Obręcze drewniane, żerdzie, pale, paliki i kołki, tyczki i wióry;U
+4405;;tak;Drewno;2026-12-30;"Wełna drzewna; mączka drzewna";P1
+4406;;tak;Drewno;2026-12-30;Podkłady kolejowe lub tramwajowe, z drewna;U
+4407;;tak;Drewno;2026-12-30;Drewno przetarte lub strugane wzdłużnie, o grubości przekraczającej 6 mm;U
+4408;;tak;Drewno;2026-12-30;Arkusze na forniry, na sklejkę lub na podobne drewno warstwowe, o grubości nieprzekraczającej 6 mm;
+4409;;tak;Drewno;2026-12-30;Drewno kształtowane w sposób ciągły, w tym klepki i listwy na parkiet;U
+4410;;tak;Drewno;2026-12-30;Płyta wiórowa, płyta OSB i podobna płyta z drewna;U
+4411;;tak;Drewno;2026-12-30;Płyta pilśniowa z drewna lub pozostałych zdrewniałych materiałów;U
+4412;;tak;Drewno;2026-12-30;Sklejka, płyty fornirowane i podobne drewno warstwowe;U
+4413;;tak;Drewno;2026-12-30;Drewno utwardzone w postaci bloków, płyt, desek lub kształtowników;U
+4414;;tak;Drewno;2026-12-30;Drewniane ramy do obrazów, fotografii, luster lub podobnych przedmiotów;U
+4415;;tak;Drewno;2026-12-30;"Skrzynie, pudła, klatki, bębny i podobne opakowania z drewna; palety i nadstawki do palet";U P1 PW
+4416;;tak;Drewno;2026-12-30;Beczki, baryłki, kadzie i pozostałe wyroby bednarskie, z drewna;U P1 PW
+4417;;tak;Drewno;2026-12-30;Narzędzia, oprawy i rękojeści narzędzi, trzonki mioteł i szczotek, kopyta i prawidła do obuwia, z drewna;U
+4418;;tak;Drewno;2026-12-30;Wyroby stolarskie i ciesielskie dla budownictwa, z drewna;U
+4419;;tak;Drewno;2026-12-30;Naczynia stołowe i kuchenne, z drewna;U
+4420;;tak;Drewno;2026-12-30;"Intarsje, szkatułki, statuetki i ozdoby, z drewna; drewniane artykuły meblarskie nieobjęte działem 94";U
+4421;;tak;Drewno;2026-12-30;Pozostałe artykuły z drewna;U
+47;;tak;Drewno;2026-12-30;Pulpa drzewna;U R
+48;;tak;Drewno;2026-12-30;"Papier i tektura; artykuły z masy papierniczej, papieru lub tektury";O U R P1 PW K
+94013100;;tak;Drewno;2026-12-30;Siedzenia obrotowe z regulacją wysokości, z drewna;U
+94014100;;tak;Drewno;2026-12-30;Siedzenia zamieniane w łóżka, z drewna (inne niż ogrodowe i kempingowe);U
+94016100;;tak;Drewno;2026-12-30;Pozostałe siedzenia z drewnianą ramą, tapicerowane;U
+94016900;;tak;Drewno;2026-12-30;Pozostałe siedzenia z drewnianą ramą, nietapicerowane;U
+94018000;;tak;Drewno;2026-12-30;Pozostałe siedzenia, z drewna;U
+94019190;;tak;Drewno;2026-12-30;Pozostałe części siedzeń, z drewna;U
+940330;;tak;Drewno;2026-12-30;Meble drewniane biurowe;U
+940340;;tak;Drewno;2026-12-30;Meble drewniane kuchenne;U
+940350;;tak;Drewno;2026-12-30;Meble drewniane do sypialni;U
+940360;;tak;Drewno;2026-12-30;Pozostałe meble drewniane;U
+940391;;tak;Drewno;2026-12-30;Części mebli, z drewna;U
+94061000;;tak;Drewno;2026-12-30;Budynki prefabrykowane z drewna;U

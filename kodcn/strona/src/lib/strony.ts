@@ -5,6 +5,7 @@ export const STRONY_STALE = [
   '/zmiany-cn-2027/',
   '/lista-kodow-cn-2027/',
   '/kody-cn-cbam/',
+  '/kody-cn-eudr/',
   '/o-danych/',
   '/pytania/',
   '/pytania/kod-cn-a-pkwiu/',

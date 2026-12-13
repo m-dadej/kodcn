@@ -23,11 +23,13 @@ const tytul = `Kod CN ${f}: ${krotki(k.opis, 64)}${wyg ? ' (do 2026)' : ''} | ko
 const eksport = k.handel?.e ? zl(k.handel.e.w * META.kurs) : null;
 const c = kod ? policzClo(kod.clo, kod.cloUwagi) : null;
 const cb = k.cbam ?? null;
+const eu = k.eudr ?? null;
+const eudrPozniej = eu?.od === '2027-12-30';
 const bezProgu = cb?.sektor === 'Wodór' || cb?.sektor === 'Energia elektryczna';
 const cloMeta = c && c.stosowana !== 'zob. uwagę niżej' ? `Cło spoza UE: ${c.stosowana}. ` : '';
 const opisMeta = wyg
   ? `${f} to kod CN obowiązujący do 31 grudnia 2026. Od 2027 zastępuje go ${wyg.na.map(fmtKod).join(' i ')}. Opis, następcy i dane o handlu Polski.`
-  : `${f} to kod CN: ${krotki(k.opis, 100).replace(/…$/, '')}. ${kod?.nowy ? 'Nowy kod od 2027. ' : ''}${cloMeta}${cb ? 'Objęty CBAM. ' : ''}Jednostka, zmiany kodu i dane o handlu Polski${eksport ? ` (eksport ${R}: ${eksport})` : ''}.`;
+  : `${f} to kod CN: ${krotki(k.opis, 100).replace(/…$/, '')}. ${kod?.nowy ? 'Nowy kod od 2027. ' : ''}${cloMeta}${cb ? 'Objęty CBAM. ' : ''}${eu && !eudrPozniej ? 'Objęty EUDR. ' : ''}Jednostka, zmiany kodu i dane o handlu Polski${eksport ? ` (eksport ${R}: ${eksport})` : ''}.`;
 
 const sciezka = [
   { nazwa: 'Kody CN', url: '/' },
@@ -77,7 +79,7 @@ const jsonld = graf(
     inDefinedTermSet: { '@type': 'DefinedTermSet', name: wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`, url: KONFIG.domena + '/' },
   },
 );
-const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ...(cb ? [['cbam', 'CBAM']] : []), ['drzewo', 'Miejsce w taryfie'], ['dane', 'Dane o handlu'], ['zmiany', 'Historia kodu'], ...(pytania.length ? [['pytania', 'Typowe pytania']] : []), ['podobne', 'Podobne kody']];
+const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ...(cb ? [['cbam', 'CBAM']] : []), ...(eu ? [['eudr', 'EUDR']] : []), ['drzewo', 'Miejsce w taryfie'], ['dane', 'Dane o handlu'], ['zmiany', 'Historia kodu'], ...(pytania.length ? [['pytania', 'Typowe pytania']] : []), ['podobne', 'Podobne kody']];
 ---
 <Uklad tytul={tytul} opis={opisMeta} noindex={!czyIndeksowac(k.k)} jsonld={jsonld}>
 <div class="wrap">
@@ -110,12 +112,13 @@ const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ...(cb ? [
         ]} />
 
         <dl class="keys">
-          {c && <div><dt>Cło spoza UE</dt><dd class:list={[{ dl: c.zlozona }]}>{c.wUwagach ? <small><a href="#clo">{c.stosowana}</a></small> : c.stosowana}{c.autonomiczna && <Fragment>{' '}<small>autonomiczna</small></Fragment>}{cb && <Fragment>{' '}<small><a href="#cbam">+ CBAM</a></small></Fragment>}</dd></div>}
+          {c && <div><dt>Cło spoza UE</dt><dd class:list={[{ dl: c.zlozona }]}>{c.wUwagach ? <small><a href="#clo">{c.stosowana}</a></small> : c.stosowana}{c.autonomiczna && <Fragment>{' '}<small>autonomiczna</small></Fragment>}</dd></div>}
           <div><dt>Jednostka uzupełniająca</dt><dd>{ju ? <Fragment>{ju.skrot}{' '}<small>{ju.nazwa}</small></Fragment> : <Fragment>brak{' '}<small>tylko kg</small></Fragment>}</dd></div>
           <div><dt>Od 1 stycznia 2027</dt>{wyg ? <dd class="red">wygasa</dd> : kod?.nowy ? <dd class="red">nowy kod</dd> : <dd>bez zmian</dd>}</div>
           {wyg && <div><dt>Obowiązuje</dt><dd class="nw">{rokOd}–2026</dd></div>}
           <div><dt>Eksport Polski, {R}</dt><dd>{eksport ?? <small>{kod?.nowy ? 'nowy kod, dane od 2027' : 'brak danych'}</small>}</dd></div>
         </dl>
+        {(cb || eu) && <ul class="syn"><li class="k">Przepisy:</li>{cb && <li><a href="#cbam">CBAM{cb.ex ? ' (częściowo)' : ''}</a></li>}{eu && <li><a href="#eudr">EUDR{eu.ex ? ' (częściowo)' : ''}{eudrPozniej ? ' od 30.12.2027' : ''}</a></li>}</ul>}
         {wyg && <p class="note">Stawkę cła do końca 2026, 10-cyfrowy kod TARIC i środki dla kraju pochodzenia sprawdzisz w <a href={taric} rel="noopener">TARIC (Komisja Europejska)</a> albo w <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a>.</p>}
         {kod?.zr === 'rozp' && (
           <p class="note">Opis nowego kodu ułożyliśmy z urzędowego polskiego tekstu CN 2027 (<a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32026R2163" rel="noopener">rozporządzenie wykonawcze Komisji (UE) 2026/2163</a>). GUS nie opublikował jeszcze opisowej wersji CN 2027.</p>
@@ -159,6 +162,21 @@ const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ...(cb ? [
             <li>Do <b>30 września</b> każdego roku upoważniony zgłaszający składa deklarację CBAM za poprzedni rok i umarza certyfikaty CBAM za emisje wbudowane. Pierwszy raz w 2027 roku za 2026 rok. Certyfikaty są sprzedawane od 1 lutego 2027 roku.</li>
           </ul>
           <p class="note"><a href="/kody-cn-cbam/">Wszystkie kody CN objęte CBAM</a>. Źródło: załącznik I do <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02023R0956-20251020" rel="noopener">rozporządzenia (UE) 2023/956</a> (tekst skonsolidowany z 20.10.2025). To skrót przepisów, a nie porada prawna.</p>
+        </section>
+      )}
+
+      {eu && (
+        <section id="eudr">
+          <h2>EUDR: produkty niepowodujące wylesiania</h2>
+          <p>Kod jest w załączniku I do unijnego rozporządzenia o wylesianiu (<b>EUDR</b>), towar: {eu.towar.toLowerCase()}. {eu.ex ? <Fragment>Rozporządzenie obejmuje z tego kodu tylko: <b>{zMalej(eu.zakres)}</b>.</Fragment> : <Fragment>Rozporządzenie obejmuje cały kod.</Fragment>}{eu.wylaczenia.length > 0 && <Fragment> Nie dotyczy {eu.wylaczenia.join('; ')}.</Fragment>}</p>
+          {eudrPozniej && <p><b>Ten kod jest objęty dopiero od 30 grudnia 2027 roku</b>: dodało go rozporządzenie delegowane Komisji (UE) 2026/2102.</p>}
+          <ul class="prose">
+            <li>EUDR dotyczy wprowadzania do obrotu w UE, udostępniania na rynku i wywozu, więc także towarów wytworzonych w Polsce, a nie tylko importu.</li>
+            <li>Podmiot, który pierwszy wprowadza produkt do obrotu w UE albo go wywozi, przed tym musi zachować <b>należytą staranność</b> (m.in. zebrać geolokalizację działek, na których powstał surowiec) i złożyć <b>oświadczenie o należytej staranności</b> w systemie informacyjnym UE. Numer oświadczenia podaje się w zgłoszeniu celnym. Mikro- i małe podmioty pierwotne składają jednorazową uproszczoną deklarację.</li>
+            <li>Firmy dalej w łańcuchu dostaw i handlowcy zbierają i przechowują dane dostawców i numery ich oświadczeń. Duże firmy (niebędące MŚP) rejestrują się w systemie.</li>
+            {!eudrPozniej && <li>Przepisy stosuje się od <b>30 grudnia 2026</b> roku. Mikro- i małe przedsiębiorstwa założone do 31 grudnia 2024 roku mają czas do <b>30 czerwca 2027</b>{eu.towar === 'Drewno' ? ', ale nie przy wyrobach z drewna objętych wcześniej rozporządzeniem w sprawie drewna (EUTR, (UE) nr 995/2010)' : ''}.</li>}
+          </ul>
+          <p class="note"><a href="/kody-cn-eudr/">Wszystkie kody CN objęte EUDR</a>. Źródło: załącznik I do <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02023R1115-20260918" rel="noopener">rozporządzenia (UE) 2023/1115</a> (tekst skonsolidowany z 18.09.2026). Kod CN to punkt wyjścia: przy pozycjach „ex” liczy się też, z czego produkt wytworzono. To skrót przepisów, a nie porada prawna.</p>
         </section>
       )}
 
@@ -214,7 +232,7 @@ const spis = [['kod', 'Kod i opis'], ...(c ? [['clo', 'Cło']] : []), ...(cb ? [
       </section>
 
       <section id="zrodla" class="src">
-        <p><b>Źródło:</b> {wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`}, załącznik I do rozporządzenia Rady (EWG) nr 2658/87; lista kodów i przejść: Eurostat Comext. Opis: {kod?.zr === 'rozp' ? 'rozporządzenie wykonawcze Komisji (UE) 2026/2163 (tekst polski), w układzie opisów GUS' : 'GUS, opisowa wersja Nomenklatury Scalonej 2026'}.{kod && ' Stawka celna: część druga CN 2027, rozporządzenie wykonawcze Komisji (UE) 2026/2163.'}{cb && ' CBAM: załącznik I do rozporządzenia (UE) 2023/956.'} Dane o handlu: Eurostat Comext. Stan na {data(META.migawka)}.</p>
+        <p><b>Źródło:</b> {wyg ? 'Nomenklatura Scalona (CN) 2026' : `Nomenklatura Scalona (CN) ${META.rok}`}, załącznik I do rozporządzenia Rady (EWG) nr 2658/87; lista kodów i przejść: Eurostat Comext. Opis: {kod?.zr === 'rozp' ? 'rozporządzenie wykonawcze Komisji (UE) 2026/2163 (tekst polski), w układzie opisów GUS' : 'GUS, opisowa wersja Nomenklatury Scalonej 2026'}.{kod && ' Stawka celna: część druga CN 2027, rozporządzenie wykonawcze Komisji (UE) 2026/2163.'}{cb && ' CBAM: załącznik I do rozporządzenia (UE) 2023/956.'}{eu && ' EUDR: załącznik I do rozporządzenia (UE) 2023/1115.'} Dane o handlu: Eurostat Comext. Stan na {data(META.migawka)}.</p>
         <p>To informacja, a nie wiążąca klasyfikacja. Przy wątpliwościach sprawdź <a href="https://ext-isztar4.mf.gov.pl/" rel="noopener">ISZTAR4</a> albo poproś o WIT (cła) lub WIS (VAT, <a href="https://www.kis.gov.pl/informacje-podatkowe-i-celne/wiazace-informacje-stawkowe-wyszukiwarka" rel="noopener">wyszukiwarka KIS</a>). <a href="/o-danych/">Skąd są dane</a>.</p>
       </section>
     </article>

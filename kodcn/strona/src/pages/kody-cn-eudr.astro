@@ -1,0 +1,88 @@
+---
+// Lista kodów CN 2027 objętych EUDR (załącznik I do rozporządzenia (UE) 2023/1115) z krótkim opisem obowiązków.
+import Artykul from '../components/Artykul.astro';
+import { META, eudr, sumaHandlu } from '../lib/dane';
+import { fmtKod, krotki, odm, zl } from '../lib/format';
+
+const R = META.handelRok;
+const ZRODLO = 'https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02023R1115-20260918';
+const KOTWICE: Record<string, string> = { 'Bydło': 'bydlo', 'Kakao': 'kakao', 'Kawa': 'kawa', 'Palma olejowa': 'palma', 'Kauczuk': 'kauczuk', 'Soja': 'soja', 'Drewno': 'drewno' };
+const kodyTowaru = (t: typeof eudr[number]) => t.wiersze.flatMap(w => w.kody);
+const razem = eudr.reduce((n, t) => n + kodyTowaru(t).length, 0);
+const pozniej = eudr.flatMap(t => t.wiersze).filter(w => w.od === '2027-12-30');
+const handelRazem = eudr.reduce((n, t) => n + kodyTowaru(t).reduce((m, k) => m + sumaHandlu(k.handel), 0), 0);
+// Kod z załącznika w zapisie urzędowym: 47, 0206 10, 2101 11 00.
+const zapis = (k: string) => k.length <= 4 ? k : [k.slice(0, 4), k.slice(4, 6), k.slice(6, 8)].filter(Boolean).join(' ');
+const zMalej = (s: string) => (/^[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+---
+<Artykul
+  tytul="Kody CN objęte EUDR (wylesianie): lista od 30 grudnia 2026 | kodcn.pl"
+  opis={`Lista ${razem} kodów CN 2027 objętych EUDR, czyli rozporządzeniem o wylesianiu: drewno, papier, meble, kakao, kawa, soja, palma olejowa, kauczuk, bydło. Terminy i obowiązki.`}
+  sciezka={[{ nazwa: 'Kody CN', url: '/' }, { nazwa: 'Kody CN objęte EUDR' }]}
+  spis={[['kogo', 'Kogo dotyczy'], ['terminy', 'Terminy'], ...eudr.map(t => [KOTWICE[t.towar], t.towar] as [string, string])]}>
+  <section>
+    <h1>Kody CN objęte EUDR</h1>
+    <p class="lead" style="margin-top:14px">Unijne rozporządzenie o wylesianiu (EUDR, (UE) 2023/1115) obejmuje siedem towarów: bydło, kakao, kawę, palmę olejową, kauczuk, soję i drewno, a także wyroby z nich, np. papier, meble, czekoladę i opony. W Nomenklaturze Scalonej {META.rok} to {razem} {odm(razem, ['kod', 'kody', 'kodów'])} CN. Lista pochodzi z załącznika I do <a href={ZRODLO} rel="noopener">rozporządzenia (UE) 2023/1115</a>, przeniesionego na kody CN {META.rok}.</p>
+    <dl class="keys">
+      {eudr.map(t => <div><dt><a href={`#${KOTWICE[t.towar]}`}>{t.towar}</a></dt><dd>{kodyTowaru(t).length} <small>{odm(kodyTowaru(t).length, ['kod', 'kody', 'kodów'])}</small></dd></div>)}
+      <div><dt>Handel Polski, {R}</dt><dd>{zl(handelRazem * META.kurs)}</dd></div>
+    </dl>
+  </section>
+
+  <section id="kogo">
+    <h2>Kogo dotyczy EUDR</h2>
+    <ul class="prose">
+      <li>Każdego, kto wprowadza te produkty do obrotu w UE, udostępnia je na rynku albo je wywozi. To nie tylko import: EUDR obejmuje też np. polskie drewno, meble i papier sprzedawane w kraju lub na eksport.</li>
+      <li><b>Podmiot</b>, czyli firma, która pierwsza wprowadza produkt do obrotu w UE albo go wywozi, musi przed tym zachować należytą staranność: zebrać informacje o produkcie i dostawcach, w tym geolokalizację działek, na których powstał surowiec, ocenić ryzyko i złożyć <b>oświadczenie o należytej staranności</b> w systemie informacyjnym UE. Numer referencyjny oświadczenia podaje się w zgłoszeniu celnym.</li>
+      <li>Mikro- i małe <b>podmioty pierwotne</b> (np. producenci surowca) zamiast oświadczeń składają jednorazową uproszczoną deklarację.</li>
+      <li><b>Firmy dalej w łańcuchu dostaw i handlowcy</b> zbierają i przechowują dane dostawców i numery ich oświadczeń. Duże firmy (niebędące MŚP) rejestrują się w systemie informacyjnym.</li>
+      <li>Produkt musi być niepowodujący wylesiania (surowiec z gruntów niewylesionych po 31 grudnia 2020 roku) i wytworzony zgodnie z prawem kraju produkcji.</li>
+    </ul>
+    <p class="note">To skrót przepisów, a nie porada prawna. Kod CN to punkt wyjścia: większość pozycji załącznika ma dopisek „ex”, czyli obejmuje tylko część towarów z kodu (np. wyroby chemiczne tylko wtedy, gdy wytworzono je z palmy olejowej). Wyłączone są też m.in. produkty używane, odpady i opakowania służące tylko do transportu innego produktu. Kolumny „EUDR” i „EUDR zakres” są w <a href="/lista-kodow-cn-2027/">liście kodów CN 2027 do pobrania</a> (Excel, CSV).</p>
+  </section>
+
+  <section id="terminy">
+    <h2>Od kiedy</h2>
+    <ul class="prose">
+      <li><b>30 grudnia 2026</b>: średnie i duże firmy oraz wszystkie firmy handlowe.</li>
+      <li><b>30 czerwca 2027</b>: mikro- i małe przedsiębiorstwa założone do 31 grudnia 2024 roku. Nie dotyczy wyrobów z drewna objętych wcześniej rozporządzeniem w sprawie drewna (EUTR, (UE) nr 995/2010): przy nich obowiązuje 30 grudnia 2026.</li>
+      <li><b>30 grudnia 2027</b>: {pozniej.length} {odm(pozniej.length, ['pozycja dodana', 'pozycje dodane', 'pozycji dodanych'])} do załącznika w 2026 roku rozporządzeniem delegowanym (UE) 2026/2102, m.in. kawa rozpuszczalna, zamrożone języki wołowe i chemikalia z palmy olejowej. W tabelach oznaczone „od 30.12.2027”.</li>
+    </ul>
+    <p class="note">To samo rozporządzenie delegowane usunęło z załącznika skóry i wyprawione skóry bydlęce oraz część wyrobów z gumy wulkanizowanej (od 18 września 2026). Wyroby drukowane z działu 49 usunięto w grudniu 2025 roku.</p>
+  </section>
+
+  {eudr.map(t => {
+    const kodyT = kodyTowaru(t);
+    return (
+      <section id={KOTWICE[t.towar]}>
+        <h2>{t.towar}</h2>
+        <p>{kodyT.length} {odm(kodyT.length, ['kod', 'kody', 'kodów'])} CN {META.rok} w {t.wiersze.length} {odm(t.wiersze.length, ['pozycji', 'pozycjach', 'pozycjach'])} załącznika. Handel Polski pod tymi kodami w {R} (eksport i import): {zl(kodyT.reduce((m, k) => m + sumaHandlu(k.handel), 0) * META.kurs)}.</p>
+        <div class="scroll"><table class="tar">
+          <thead><tr><th>Kod CN {META.rok}</th><th>Opis</th><th class="n">Handel {R}</th></tr></thead>
+          <tbody>
+            {t.wiersze.map(w => (
+              <Fragment>
+                <tr class="h"><td class="code">{w.ex && 'ex '}{zapis(w.kod)}</td><td colspan="2">{w.zakres}{w.od === '2027-12-30' && <Fragment> <span class="b new">od 30.12.2027</span></Fragment>}{w.wylaczenia.length > 0 && <span class="mute"> (nie dotyczy {w.wylaczenia.join('; ')})</span>}</td></tr>
+                {!(w.kody.length === 1 && w.kody[0].k.startsWith(w.kod) && w.kod.length === 8) && w.kody.map(k => (
+                  <tr>
+                    <td class="code"><a href={k.url}>{fmtKod(k.k)}</a></td>
+                    <td class="d2">{krotki(k.opis, 120)}{k.nowy && <Fragment> <span class="b new">nowy 2027</span></Fragment>}</td>
+                    <td class="n">{sumaHandlu(k.handel) ? zl(sumaHandlu(k.handel) * META.kurs) : '–'}</td>
+                  </tr>
+                ))}
+                {w.kody.length === 1 && w.kody[0].k.startsWith(w.kod) && w.kod.length === 8 && (
+                  <tr><td class="code"><a href={w.kody[0].url}>{fmtKod(w.kody[0].k)}</a></td><td class="d2">{krotki(w.kody[0].opis, 120)}</td><td class="n">{sumaHandlu(w.kody[0].handel) ? zl(sumaHandlu(w.kody[0].handel) * META.kurs) : '–'}</td></tr>
+                )}
+              </Fragment>
+            ))}
+          </tbody>
+        </table></div>
+        {t.wiersze.some(w => w.wygasle.length) && <p class="note">Do końca 2026 także: {t.wiersze.flatMap(w => w.wygasle).map((x, i) => <Fragment>{i > 0 && ', '}<a href={x.url}>{fmtKod(x.k)}</a> (od 2027: {x.na.map(fmtKod).join(', ')})</Fragment>)}.</p>}
+      </section>
+    );
+  })}
+
+  <section class="src">
+    <p><b>Źródło:</b> rozporządzenie Parlamentu Europejskiego i Rady (UE) 2023/1115 w sprawie udostępniania na rynku unijnym i wywozu z Unii niektórych towarów i produktów związanych z wylesianiem i degradacją lasów, załącznik I, <a href={ZRODLO} rel="noopener">tekst skonsolidowany z 18.09.2026</a> (ze zmianami z rozporządzeń (UE) 2024/3234, 2025/2650 i rozporządzenia delegowanego (UE) 2026/2102). Przeniesienie na kody CN {META.rok}: kodcn.pl. Handel: Eurostat Comext, {R}.</p>
+  </section>
+</Artykul>

@@ -39,7 +39,11 @@ pliki <- list(
   # Ręczny wypis kodów: reczne/cbam_zalacznik_i.csv (01 sprawdza go z tym plikiem). Po zmianie rozporządzenia nowa
   # wersja skonsolidowana ma CELEX 02023R0956-RRRRMMDD, np. publications.europa.eu/resource/celex/02023R0956-20251020.
   list("ue", "cbam_2023_956_skonsolidowany_20251020_pl.xhtml",
-       "http://publications.europa.eu/resource/cellar/a61c0d38-bf6a-11f0-a612-01aa75ed71a1.0020.02/DOC_1")
+       "http://publications.europa.eu/resource/cellar/a61c0d38-bf6a-11f0-a612-01aa75ed71a1.0020.02/DOC_1"),
+  # UE: EUDR (wylesianie), rozporządzenie (UE) 2023/1115 w wersji skonsolidowanej z 18.09.2026 (po rozporządzeniu delegowanym
+  # (UE) 2026/2102), załącznik I to lista kodów CN. Ręczny wypis: reczne/eudr_zalacznik_i.csv. CELEX 02023R1115-RRRRMMDD.
+  list("ue", "eudr_2023_1115_skonsolidowany_20260918_pl.xhtml",
+       "http://publications.europa.eu/resource/cellar/06593f57-bc25-11f1-81de-01aa75ed71a1.0019.02/DOC_1")
 )
 
 cel <- file.path(SUROWE, DZIS)

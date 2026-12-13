@@ -18,9 +18,11 @@ interface NomJSON {
   kody: { k: string; opis: string; zr: 'gus' | 'rozp'; od: string; ju: string | null; nowy: boolean; poprzednie: string[] | null; od_zmiany: number | null; clo: string; clo_uw: string[] }[];
   wygasle: { k: string; opis: string; od: string; do: string; na: string[]; ju: string | null }[];
   cbam: { sektor: string; zalacznik: { kod: string; zakres: 'objęty' | 'ex' | 'wyłączony'; gazy: string | null; uwaga: string | null }[]; kody: string[]; ex: string[]; wygasle: string[] }[];
+  eudr: { towary: { towar: string; wiersze: EudrWierszJSON[] }[] };
   synonimy: Record<string, string[]>;
   jednostki: { skrot: string; nazwa: string }[];
 }
+interface EudrWierszJSON { kod: string; ex: boolean; od: string; zakres: string; wylaczenia: string[]; kody: string[]; wygasle: string[] }
 export interface Strumien { w: number; kg: number | null; wp: number | null; top: [string, number][] }
 export interface Handel { e?: Strumien; i?: Strumien }
 interface HandelJSON { rok: number; kurs_eur_pln: number; zrodlo: string; aktualizacja_comext: string; pobrano: string; kody: Record<string, Handel> }
@@ -55,8 +57,10 @@ export interface Sekcja { nr: string; nazwa: string; krotka: string; dzialy: Dzi
 export interface Dzial { k: string; nazwa: string; krotka: string; sekcja: Sekcja; url: string | null; pozycje: Pozycja[]; liczbaKodow: number }
 export interface Pozycja { k: string; nazwa: string; zr: string; url: string; dzial: Dzial; podpozycje: Podpozycja[]; kody: Kod[]; wygasle: Wygasly[] }
 export interface Podpozycja { k: string; nazwa: string; zr: string; pozycja: Pozycja; kody: Kod[]; wygasle: Wygasly[] }
-interface WspolneKodu { k: string; opis: string; ju: string | null; od: string; url: string; handel?: Handel; pozycja: Pozycja; podpozycja: Podpozycja; synonimy: string[]; cbam?: CbamKodu }
+interface WspolneKodu { k: string; opis: string; ju: string | null; od: string; url: string; handel?: Handel; pozycja: Pozycja; podpozycja: Podpozycja; synonimy: string[]; cbam?: CbamKodu; eudr?: EudrWiersz }
 /** Objęcie kodu mechanizmem CBAM (załącznik I do rozporządzenia (UE) 2023/956). */
+/** Wiersz załącznika I do rozporządzenia (UE) 2023/1115 (EUDR), do którego należy kod. */
+export interface EudrWiersz { towar: string; kod: string; ex: boolean; od: string; zakres: string; wylaczenia: string[]; kody: Kod[]; wygasle: Wygasly[] }
 export interface CbamKodu { sektor: string; gazy: string; ex: string | null }
 export interface Kod extends WspolneKodu {
   typ: 'kod'; zr: 'gus' | 'rozp'; nowy: boolean; poprzednie: string[]; odZmiany: number | null;
@@ -131,6 +135,18 @@ for (const w of nom.wygasle) {
   podpozycja.pozycja.wygasle.push(wyg);
 }
 for (const d of dzialy.values()) if (d.liczbaKodow > 0) d.url = url(d.k);
+
+// ---------- EUDR ----------
+/** Towary EUDR z wierszami załącznika I i kodami CN, w kolejności załącznika. */
+export const eudr = nom.eudr.towary.map(t => ({
+  towar: t.towar,
+  wiersze: t.wiersze.map(w => {
+    const wiersz: EudrWiersz = { towar: t.towar, kod: w.kod, ex: w.ex, od: w.od, zakres: w.zakres, wylaczenia: w.wylaczenia,
+      kody: w.kody.map(k => kody.get(k)!), wygasle: w.wygasle.map(k => wygasle.get(k)!) };
+    for (const k of [...wiersz.kody, ...wiersz.wygasle]) k.eudr = wiersz;
+    return wiersz;
+  }),
+}));
 
 // ---------- CBAM ----------
 /** Sektory CBAM z wierszami załącznika I i kodami CN, w kolejności załącznika. */

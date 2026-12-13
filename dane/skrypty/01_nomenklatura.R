@@ -231,6 +231,46 @@ if (any(is.na(wyg$opis))) stop("Kod wygasający bez polskiego opisu: ", paste(wy
 # CBAM dla kodów wygasających: obowiązuje już w 2026 r., więc oznaczamy też je.
 wyg[, cbam := vapply(k, function(x) { r <- cbam_dla(x); if (is.null(r)) NA_character_ else r$sektor }, "")]
 
+# ---------- EUDR (wylesianie): załącznik I do rozporządzenia (UE) 2023/1115 ----------
+# reczne/eudr_zalacznik_i.csv: wiersze załącznika I w wersji skonsolidowanej z 18.09.2026 (po rozporządzeniu delegowanym
+# (UE) 2026/2102). Kolumny: kod z załącznika (2–8 cyfr); prefiksy, gdy przypis zawęża kod (bydło żywe: tylko 0102 21 i 0102 29);
+# ex („tak”, gdy wiersz obejmuje tylko część towarów z kodu, np. wyroby z palmy olejowej); towar (jeden z 7); od (data
+# stosowania: 30.12.2026, a dla towarów dodanych w 2026 r. 30.12.2027); zakres (opis z załącznika, skrócony);
+# wylaczenia (skróty, pełny tekst niżej). Kod CN 2027 przypisujemy do najdłuższego pasującego wiersza.
+# Kontrola: każdy kod z pliku musi występować w tekście załącznika I (pobiera 00) i obejmować co najmniej jeden kod CN 2027.
+EUDR_WYLACZENIA <- c(
+  O = "odpadów w rozumieniu dyrektywy 2008/98/WE",
+  U = "produktów używanych i z drugiej ręki",
+  R = "makulatury i odpadów oraz produktów z nich wytworzonych",
+  P1 = "opakowań jednorazowych służących wyłącznie do ochrony lub transportu innego produktu",
+  PW = "opakowań wielokrotnego użytku służących do ochrony lub transportu innego produktu, od chwili użycia ich w tym celu",
+  L = "produktów wykorzystywanych do wytwarzania produktów leczniczych (dla ludzi i weterynaryjnych)",
+  K = "korespondencji oraz materiałów marketingowych i informacyjnych dołączonych do innego produktu"
+)
+eudr_zal <- czytaj_csv(file.path(RECZNE, "eudr_zalacznik_i.csv"))
+eudr_zal[, wiersz := .I]
+eudr_tekst <- local({
+  t <- xml_text(read_html(najnowszy("ue", "eudr_2023_1115_skonsolidowany_20260918_pl.xhtml")))
+  t <- gsub("[[:space:]\u00a0]+", " ", t)
+  substr(t, regexpr("ZAŁĄCZNIK I Odnośne", t, fixed = TRUE), regexpr("ZAŁĄCZNIK II", t, fixed = TRUE))
+})
+brak_w_zal <- eudr_zal$kod[!vapply(eudr_zal$kod, function(k) grepl(paste0("(^| )", cbam_zapis(k), "( [A-ZĄĆĘŁŃÓŚŹŻ]| ?,| i )"), eudr_tekst), logical(1))]
+if (length(brak_w_zal)) stop("Kody z eudr_zalacznik_i.csv nieobecne w załączniku I: ", paste(brak_w_zal, collapse = " "))
+zle_wyl <- setdiff(unlist(strsplit(na.omit(eudr_zal$wylaczenia), " ")), names(EUDR_WYLACZENIA))
+if (length(zle_wyl)) stop("Nieznane skróty wyłączeń EUDR: ", paste(zle_wyl, collapse = " "))
+eudr_prefiksy <- eudr_zal[, .(p = if (is.na(prefiksy)) kod else strsplit(prefiksy, " ")[[1]]), by = wiersz]
+eudr_dla <- function(k) {
+  w <- eudr_prefiksy[startsWith(k, p)]
+  if (!nrow(w)) NA_integer_ else w[which.max(nchar(p)), wiersz]
+}
+k8[, eudr := vapply(k, eudr_dla, 1L)]
+wyg[, eudr := vapply(k, eudr_dla, 1L)]
+puste <- eudr_zal[!wiersz %in% k8$eudr, kod]
+if (length(puste)) stop("Wiersze EUDR bez żadnego kodu CN ", ROK, ": ", paste(puste, collapse = " "))
+message("EUDR: ", k8[, sum(!is.na(eudr))], " kodów CN ", ROK, " (",
+        paste(names(table(eudr_zal$towar[k8$eudr])), table(eudr_zal$towar[k8$eudr]), collapse = ", "), "), w tym od 30.12.2027: ",
+        k8[, sum(eudr_zal$od[eudr] == "2027-12-30", na.rm = TRUE)])
+
 # ---------- kontrole ----------
 stopifnot(all(nowe %in% k8$k), !any(wyg$k %in% k8$k))
 dz_kodow <- unique(substr(k8$k, 1, 2))
@@ -260,7 +300,8 @@ wynik <- list(
     rozp = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, tekst polski (nowe kody 2027), w układzie opisów GUS",
     jednostki = "Eurostat Comext, CN8-SUPPL_UNIT",
     clo = "Rozporządzenie wykonawcze Komisji (UE) 2026/2163, część druga (tabela stawek celnych), stawki konwencyjne",
-    cbam = "Rozporządzenie (UE) 2023/956 (CBAM), załącznik I, wersja skonsolidowana z 20.10.2025"
+    cbam = "Rozporządzenie (UE) 2023/956 (CBAM), załącznik I, wersja skonsolidowana z 20.10.2025",
+    eudr = "Rozporządzenie (UE) 2023/1115 (EUDR), załącznik I, wersja skonsolidowana z 18.09.2026"
   ),
   sekcje = lapply(names(sekcje), function(s) list(
     nr = s, nazwa = sekcje[[s]], krotka = krotkie_sek$krotka[match(s, krotkie_sek$sekcja)],
@@ -278,6 +319,16 @@ wynik <- list(
     kody = I(k8[cbam == s, k]),
     ex = I(k8[cbam == s & cbam_ex, k]),
     wygasle = I(wyg[cbam == s, k]))),
+  eudr = list(
+    towary = lapply(unique(eudr_zal$towar), function(t) list(
+      towar = t,
+      wiersze = lapply(eudr_zal[towar == t, wiersz], function(w) {
+        z <- eudr_zal[w]
+        list(kod = z$kod, ex = z$ex == "tak", od = z$od, zakres = z$zakres,
+             wylaczenia = I(if (is.na(z$wylaczenia)) character() else unname(EUDR_WYLACZENIA[strsplit(z$wylaczenia, " ")[[1]]])),
+             kody = I(k8[eudr == w, k]), wygasle = I(wyg[eudr == w, k]))
+      })))
+  ),
   synonimy = lapply(split(syn, syn$kod), function(r) I(strsplit(r$synonimy, "|", fixed = TRUE)[[1]])),
   jednostki = JEDNOSTKI[, .(skrot, nazwa)]
 )
@@ -298,7 +349,9 @@ lista <- k8[, .(
   `Źródło opisu` = fifelse(zr == "gus", "GUS 2026", fifelse(zr == "rozp", "rozporządzenie (UE) 2026/2163", "angielski (brak polskiego)")),
   `Stawka celna konwencyjna` = clo,
   `Uwagi do stawki` = vapply(clo_uw, function(u) paste(u, collapse = " | "), ""),
-  `CBAM` = fifelse(is.na(cbam), "", paste0(cbam, fifelse(cbam_ex, " (częściowo)", "")))
+  `CBAM` = fifelse(is.na(cbam), "", paste0(cbam, fifelse(cbam_ex, " (częściowo)", ""))),
+  `EUDR` = fifelse(is.na(eudr), "", paste0(eudr_zal$towar[eudr], fifelse(eudr_zal$od[eudr] == "2027-12-30", ", od 30.12.2027", ""))),
+  `EUDR zakres` = fifelse(is.na(eudr), "", eudr_zal$zakres[eudr])
 )]
 katalog <- file.path(WYJSCIE, "kodcn", "pliki")
 dir.create(katalog, recursive = TRUE, showWarnings = FALSE)
